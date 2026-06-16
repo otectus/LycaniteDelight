@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:butchery",
+  "bonus": "lycanitesdelight:yale_shank",
+  "byproduct": "lycanitesdelight:yale_shank",
+  "byproduct_chance": 0.0,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "lycanitesmobs:entities/yale"
+    }
+  ]
+}

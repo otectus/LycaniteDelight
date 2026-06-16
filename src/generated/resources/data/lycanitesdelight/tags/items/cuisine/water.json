@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:water_marinated_cut",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:stormwatch_chowder",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:seashell_maki",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:caecilian_ramen",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:ika_tentacle",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:krake_steak",
+      "required": false
+    }
+  ]
+}

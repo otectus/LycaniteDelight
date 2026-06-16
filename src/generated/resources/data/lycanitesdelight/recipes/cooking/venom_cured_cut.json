@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "item": "minecraft:bucket"
+  },
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredients": [
+    {
+      "item": "lycanitesdelight:venom_reduction"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "lycanitesdelight:monster_stock"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "lycanitesdelight:venom_cured_cut"
+  }
+}

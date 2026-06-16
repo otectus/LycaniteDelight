@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:aspid_cutlet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:venom_reduction",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:venom_cured_cut",
+      "required": false
+    }
+  ]
+}

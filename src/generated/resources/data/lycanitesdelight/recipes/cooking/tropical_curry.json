@@ -1,0 +1,26 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmersdelight:rice"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "tag": "lycanitesdelight:foods/prepared_monster_meat"
+    },
+    {
+      "item": "lycanitesdelight:elemental_spice"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "lycanitesmobs:tropical_curry"
+  }
+}

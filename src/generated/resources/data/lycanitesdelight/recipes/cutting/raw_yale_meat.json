@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:raw_yale_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:yale_shank"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

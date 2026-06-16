@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:mushroom_rice",
+      "required": false
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:venom_cured_cut",
+      "required": false
+    }
+  ]
+}

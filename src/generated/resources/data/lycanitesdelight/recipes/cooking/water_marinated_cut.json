@@ -1,0 +1,20 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredients": [
+    {
+      "tag": "lycanitesdelight:foods/prepared_monster_meat"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "lycanitesdelight:monster_stock"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "lycanitesdelight:water_marinated_cut"
+  }
+}

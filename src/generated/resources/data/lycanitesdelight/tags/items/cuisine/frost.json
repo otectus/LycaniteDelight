@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:frost_marinated_cut",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:bobeko_chop",
+      "required": false
+    }
+  ]
+}

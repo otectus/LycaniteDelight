@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:raw_bobeko_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:bobeko_chop"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

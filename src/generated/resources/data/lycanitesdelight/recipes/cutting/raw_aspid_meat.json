@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:raw_aspid_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:aspid_cutlet"
+    },
+    {
+      "chance": 0.25,
+      "item": "lycanitesdelight:venom_reduction"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

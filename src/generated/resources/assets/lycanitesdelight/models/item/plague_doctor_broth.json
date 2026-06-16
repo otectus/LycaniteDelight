@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lycanitesdelight:item/plague_doctor_broth"
+  }
+}

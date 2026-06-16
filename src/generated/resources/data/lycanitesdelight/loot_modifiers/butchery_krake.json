@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:butchery",
+  "bonus": "lycanitesdelight:krake_steak",
+  "byproduct": "lycanitesdelight:krake_steak",
+  "byproduct_chance": 0.15,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "lycanitesmobs:entities/krake"
+    }
+  ]
+}

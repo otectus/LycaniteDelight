@@ -1,0 +1,112 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ')')
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            // Farmer's Delight (and Lycanites) ship SRG-named mixin refmaps. As deobf deps in
+            // a Parchment-mapped dev env, those refmaps must be remapped at runtime or their
+            // @Inject targets (e.g. Player.m_36391_) won't resolve. FG6 emits the SRG->MCP map.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client { property 'forge.enabledGameTestNamespaces', mod_id }
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all',
+                 '--output', file('src/generated/resources/'),
+                 '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    // Local Maven-layout repo for the pinned hard-dep jars. fg.deobf needs a real
+    // module identity (group:name:version) to produce the _mapped_ variant — flatDir
+    // and files(...) both fail at that. metadataSources{artifact()} lets it resolve
+    // a bare jar with no .pom. Built by tools/build-deps.sh under group 'local'.
+    maven {
+        url = uri("${project.projectDir}/localdeps")
+        metadataSources { artifact() }
+    }
+    maven { url = 'https://maven.blamejared.com' }       // CraftTweaker (soft)
+    maven { url = 'https://modmaven.dev' }               // JEI / AppleSkin mirrors (soft)
+    maven { url = 'https://maven.terraformersmc.com' }   // EMI (soft)
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // ---- HARD dependencies: local pinned deobf jars (localdeps/, group 'local') ----
+    implementation fg.deobf("local:farmersdelight:${farmersdelight_jar_version}")
+    implementation fg.deobf("local:lycanitesmobs:${lycanites_jar_version}")
+
+    // ---- SOFT dependencies: compile against API, never required at runtime ----
+    // (uncomment as integrations are implemented in compat/*)
+    // compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:...")
+    // runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:...")
+    // compileOnly fg.deobf("dev.emi:emi-forge:...:api")
+    // compileOnly "com.blamejared.crafttweaker:CraftTweaker-forge-1.20.1:..."
+    // compileOnly fg.deobf("curse.maven:appleskin-248787:...")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+        minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+        forge_version: forge_version, forge_version_range: forge_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id, mod_name: mod_name, mod_authors: mod_authors,
+        mod_description: mod_description, mod_version: mod_version,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title'     : mod_id,
+            'Specification-Vendor'    : mod_authors,
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : project.name,
+            'Implementation-Version'  : project.jar.archiveVersion,
+            'Implementation-Vendor'   : mod_authors,
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

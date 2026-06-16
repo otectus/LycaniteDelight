@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:butchery",
+  "bonus": "lycanitesdelight:silex_fillet",
+  "byproduct": "lycanitesdelight:silex_fillet",
+  "byproduct_chance": 0.2,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "lycanitesmobs:entities/silex"
+    }
+  ]
+}

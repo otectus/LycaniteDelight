@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:fire_marinated_cut",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:emberguard_roast",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:blood_chili",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tropical_curry",
+      "required": false
+    }
+  ]
+}

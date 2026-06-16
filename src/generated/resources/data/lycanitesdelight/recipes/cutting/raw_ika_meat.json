@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:raw_ika_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:ika_tentacle"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

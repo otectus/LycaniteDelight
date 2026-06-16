@@ -1,0 +1,20 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredients": [
+    {
+      "tag": "lycanitesdelight:foods/prepared_monster_meat"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "lycanitesdelight:elemental_spice"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "lycanitesdelight:fire_marinated_cut"
+  }
+}

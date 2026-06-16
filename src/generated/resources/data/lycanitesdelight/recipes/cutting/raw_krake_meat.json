@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:raw_krake_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:krake_steak"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

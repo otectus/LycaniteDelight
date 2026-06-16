@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_silex_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_ika_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_krake_meat",
+      "required": false
+    }
+  ]
+}

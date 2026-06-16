@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:tomato",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:blood_chili",
+      "required": false
+    }
+  ]
+}

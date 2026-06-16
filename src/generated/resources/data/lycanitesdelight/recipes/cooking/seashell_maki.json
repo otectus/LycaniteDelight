@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmersdelight:rice"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "lycanitesdelight:ika_tentacle"
+    },
+    {
+      "item": "lycanitesdelight:veshoney_glaze"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "lycanitesmobs:seashell_maki"
+  }
+}

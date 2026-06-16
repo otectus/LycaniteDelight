@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_arisaur_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_jouste_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_kathoga_meat",
+      "required": false
+    }
+  ]
+}

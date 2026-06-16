@@ -1,0 +1,91 @@
+package com.lycanitedelight.data;
+
+import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.registry.LDEffects;
+import com.lycanitedelight.registry.LDItems;
+import net.minecraft.data.PackOutput;
+import net.minecraftforge.common.data.LanguageProvider;
+
+/**
+ * en_us strings (spec §12.4). Also emits the dark-culinary flavor lines (§3) that
+ * the client tooltip handler renders — kept in lang so they stay translatable.
+ */
+public final class LDLangProvider extends LanguageProvider {
+    public LDLangProvider(PackOutput output) {
+        super(output, LycaniteDelight.MOD_ID, "en_us");
+    }
+
+    @Override
+    protected void addTranslations() {
+        add("itemGroup.lycanitesdelight", "Lycanite Delight");
+        addEffect(LDEffects.WELL_FED, "Well Fed");
+
+        // Item display names.
+        add(LDItems.MAKA_RIBS.get(), "Maka Ribs");
+        add(LDItems.YALE_SHANK.get(), "Yale Shank");
+        add(LDItems.BOBEKO_CHOP.get(), "Bobeko Chop");
+        add(LDItems.ARISAUR_STEAK.get(), "Arisaur Steak");
+        add(LDItems.JOUSTE_HAUNCH.get(), "Jouste Haunch");
+        add(LDItems.SILEX_FILLET.get(), "Silex Fillet");
+        add(LDItems.IKA_TENTACLE.get(), "Ika Tentacle");
+        add(LDItems.KRAKE_STEAK.get(), "Krake Steak");
+        add(LDItems.CONCAPEDE_SEGMENT.get(), "Concapede Segment");
+        add(LDItems.ASPID_CUTLET.get(), "Aspid Cutlet");
+        add(LDItems.MONSTER_STOCK.get(), "Monster Stock");
+        add(LDItems.VENOM_REDUCTION.get(), "Venom Reduction");
+        add(LDItems.VESHONEY_GLAZE.get(), "Veshoney Glaze");
+        add(LDItems.ELEMENTAL_SPICE.get(), "Elemental Spice");
+
+        // Dark-culinary flavor lines (§3) — rendered by LDTooltipHandler.
+        flavor("maka_ribs", "Stripped clean from a grazing beast. Honest meat for an honest hunger.");
+        flavor("yale_shank", "Highland muscle, gamey and tough. It rewards a long, slow pot.");
+        flavor("bobeko_chop", "Cold to the touch even off the bone. Best seared before the frost wakes.");
+        flavor("arisaur_steak", "Ancient reptile, ancient flavor. The tomatoes barely tame it.");
+        flavor("jouste_haunch", "Desert-lean and stringy. Travelers swear by it over a low fire.");
+        flavor("silex_fillet", "Glassy flesh that weeps brine. The river gives nothing freely.");
+        flavor("ika_tentacle", "It still curls when the knife touches it. Cook it and do not look back.");
+        flavor("krake_steak", "A slab from something the deep should have kept. Hearty, if you dare.");
+        flavor("concapede_segment", "Chitin and meat in one. Crack it, skewer it, try not to think.");
+        flavor("aspid_cutlet", "Venom pools in the marbling. Neutralize it, or it neutralizes you.");
+        flavor("monster_stock", "Rendered from bone and beast. The base of every brave kitchen.");
+        flavor("venom_reduction", "Concentrated toxin, reduced to a bead. Not food. Not yet.");
+        flavor("veshoney_glaze", "Hive-sweet and faintly wrong. It makes the monstrous palatable.");
+        flavor("elemental_spice", "Ground from things that should not burn so cold. A pinch themes a dish.");
+
+        // Wave A — marinades + event platters.
+        add(LDItems.FIRE_MARINATED_CUT.get(), "Fire-Marinated Cut");
+        add(LDItems.FROST_MARINATED_CUT.get(), "Frost-Marinated Cut");
+        add(LDItems.WATER_MARINATED_CUT.get(), "Brine-Marinated Cut");
+        add(LDItems.SHADOW_MARINATED_CUT.get(), "Shade-Marinated Cut");
+        add(LDItems.VENOM_CURED_CUT.get(), "Venom-Cured Cut");
+        add(LDItems.EMBERGUARD_ROAST.get(), "Emberguard Roast");
+        add(LDItems.STORMWATCH_CHOWDER.get(), "Stormwatch Chowder");
+        add(LDItems.NIGHTWATCH_CUSTARD.get(), "Nightwatch Custard");
+        add(LDItems.PLAGUE_DOCTOR_BROTH.get(), "Plague Doctor's Broth");
+
+        flavor("fire_marinated_cut", "Steeped in blaze and spice. The pot can barely hold its heat.");
+        flavor("frost_marinated_cut", "Packed in rime. It numbs the tongue before it feeds the gut.");
+        flavor("water_marinated_cut", "Brined deep and kelp-wrapped. It tastes of the cold below.");
+        flavor("shadow_marinated_cut", "Cured in glow and gloom. Eat it before the dark games begin.");
+        flavor("venom_cured_cut", "Milk-drawn and broth-washed. The toxin is gone. Probably.");
+        flavor("emberguard_roast", "Set out before the Roasting. Courage you can carve.");
+        flavor("stormwatch_chowder", "A bowl against the tide. The watch eats before the wave.");
+        flavor("nightwatch_custard", "Glows faintly in the dark. So do the things it wards.");
+        flavor("plague_doctor_broth", "Bitter, cleansing, certain. The broth that walks among the sick.");
+
+        // Attunement palate + quality tooltips (rendered by LDTooltipHandler).
+        add("tooltip.lycanitesdelight.palate.fire", "Builds Fire palate");
+        add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate");
+        add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate");
+        add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate");
+        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate");
+        add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate");
+        add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate");
+        add("tooltip.lycanitesdelight.quality.prime", "Prime cut");
+        add("tooltip.lycanitesdelight.quality.pristine", "Pristine cut");
+    }
+
+    private void flavor(String item, String text) {
+        add("tooltip.lycanitesdelight." + item + ".flavor", text);
+    }
+}

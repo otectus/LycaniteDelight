@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:cabbage",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:frost_marinated_cut",
+      "required": false
+    }
+  ]
+}

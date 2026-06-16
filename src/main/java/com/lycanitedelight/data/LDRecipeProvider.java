@@ -1,0 +1,204 @@
+package com.lycanitedelight.data;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.lycanitedelight.LycaniteDelight;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Emits Farmer's Delight cutting + cooking recipes as raw JSON (spec §5.1, §6.5, §20).
+ * Raw JSON keeps the bridge decoupled from FD's builder API — important because the
+ * datapack-only edition (spec §12.3) ships exactly these files, and because we target
+ * a fast-moving alpha. Schemas verified against Farmer's Delight 1.20 source.
+ */
+public final class LDRecipeProvider implements DataProvider {
+    private static final String FD = "farmersdelight";
+    private static final String LM = "lycanitesmobs";
+    private static final String LD = LycaniteDelight.MOD_ID;
+
+    private final PackOutput.PathProvider recipes;
+    private final List<Entry> entries = new ArrayList<>();
+
+    public LDRecipeProvider(PackOutput output) {
+        this.recipes = output.createPathProvider(PackOutput.Target.DATA_PACK, "recipes");
+        buildCutting();
+        buildCooking();
+    }
+
+    private record Entry(ResourceLocation id, JsonObject json) {}
+
+    // ---------------------------------------------------------------- cutting
+    private void buildCutting() {
+        // Every raw Lycanites meat gets a knife cutting path (spec §19 Definition of Done).
+        // 10 dedicated cuts; chupacabra/kathoga reuse a family cut (spec §6.1 broad equivalence).
+        cut("raw_maka_meat",      result(ld("maka_ribs"), 2), chance(fd("minced_beef"), 1, 0.35));
+        cut("raw_yale_meat",      result(ld("yale_shank"), 2));
+        cut("raw_bobeko_meat",    result(ld("bobeko_chop"), 2));
+        cut("raw_arisaur_meat",   result(ld("arisaur_steak"), 2));
+        cut("raw_jouste_meat",    result(ld("jouste_haunch"), 2));
+        cut("raw_kathoga_meat",   result(ld("arisaur_steak"), 2));          // reptile family cut
+        cut("raw_silex_meat",     result(ld("silex_fillet"), 2));
+        cut("raw_ika_meat",       result(ld("ika_tentacle"), 2));
+        cut("raw_krake_meat",     result(ld("krake_steak"), 2));
+        cut("raw_concapede_meat", result(ld("concapede_segment"), 2));
+        cut("raw_aspid_meat",     result(ld("aspid_cutlet"), 2), chance(ld("venom_reduction"), 1, 0.25));
+        cut("raw_chupacabra_meat", result(ld("aspid_cutlet"), 2));         // predator family cut
+    }
+
+    private void cut(String rawMeat, JsonObject... results) {
+        JsonObject o = new JsonObject();
+        o.addProperty("type", FD + ":cutting");
+        JsonArray ingredients = new JsonArray();
+        ingredients.add(item(LM + ":" + rawMeat));
+        o.add("ingredients", ingredients);
+        o.add("tool", knifeTool());
+        JsonArray res = new JsonArray();
+        for (JsonObject r : results) res.add(r);
+        o.add("result", res);
+        entries.add(new Entry(new ResourceLocation(LD, "cutting/" + rawMeat), o));
+    }
+
+    private static JsonObject knifeTool() {
+        // FD 1.20 accepts either the knife tool action or the forge knife tag.
+        JsonObject action = new JsonObject();
+        action.addProperty("type", FD + ":tool_action");
+        action.addProperty("action", "knife_dig");
+        JsonObject tag = new JsonObject();
+        tag.addProperty("tag", "forge:tools/knives");
+        // FD's `tool` accepts a single ingredient; an array is treated as OR via forge.
+        JsonArray arr = new JsonArray();
+        arr.add(action);
+        arr.add(tag);
+        JsonObject wrap = new JsonObject();
+        wrap.add("value", arr);
+        // FD expects a plain ingredient for `tool`; we use the tag form which is the safe subset.
+        return tag;
+    }
+
+    // ---------------------------------------------------------------- cooking
+    private void buildCooking() {
+        // Keystone stock (spec §17.1) — base for soups, ramen, treats, platters.
+        cooking("monster_stock", 200, 1.0f, "misc", null, ld("monster_stock"), 2,
+                tag(LD + ":foods/prepared_monster_meat"), item("minecraft:bone"), item(FD + ":onion"));
+
+        // The seven hero foods become FD cooking-pot routes (spec §20 item 3). Outputs are the
+        // existing Lycanites food items — we add the preparation path, not new foods.
+        cooking("battle_burrito", 200, 1.0f, "meals", null, lm("battle_burrito"), 1,
+                tag(LD + ":foods/prepared_monster_meat"), item(FD + ":tomato"), item(FD + ":onion"),
+                item(FD + ":wheat_dough"), item(LD + ":elemental_spice"));
+
+        cooking("seashell_maki", 200, 1.0f, "meals", null, lm("seashell_maki"), 1,
+                item(FD + ":rice"), item("minecraft:kelp"), item(LD + ":ika_tentacle"), item(LD + ":veshoney_glaze"));
+
+        cooking("caecilian_ramen", 200, 1.0f, "meals", "minecraft:bowl", lm("caecilian_ramen"), 1,
+                item(FD + ":raw_pasta"), item(LD + ":monster_stock"), item(LD + ":silex_fillet"), item("minecraft:egg"));
+
+        cooking("blood_chili", 200, 1.0f, "meals", "minecraft:bowl", lm("blood_chili"), 1,
+                item(FD + ":tomato_sauce"), item(FD + ":onion"), item(LD + ":monster_stock"),
+                tag(LD + ":foods/prepared_monster_meat"));
+
+        cooking("tropical_curry", 200, 1.0f, "meals", "minecraft:bowl", lm("tropical_curry"), 1,
+                item(FD + ":rice"), item("minecraft:sweet_berries"), tag(LD + ":foods/prepared_monster_meat"),
+                item(LD + ":elemental_spice"));
+
+        cooking("moss_pie", 200, 1.0f, "meals", null, lm("moss_pie"), 1,
+                item(FD + ":pie_crust"), item("minecraft:brown_mushroom"), item("minecraft:red_mushroom"));
+
+        cooking("pale_soup", 200, 1.0f, "meals", "minecraft:bowl", lm("pale_soup"), 1,
+                item(LD + ":monster_stock"), item("minecraft:bone"), item("minecraft:brown_mushroom"), item(FD + ":onion"));
+
+        // Elemental marinades (spec §17.3) — convert a prepared cut into an element-attuned cut.
+        cooking("fire_marinated_cut", 200, 0.5f, "misc", null, ld("fire_marinated_cut"), 1,
+                tag(LD + ":foods/prepared_monster_meat"), item("minecraft:blaze_powder"), item(LD + ":elemental_spice"));
+        cooking("frost_marinated_cut", 200, 0.5f, "misc", null, ld("frost_marinated_cut"), 1,
+                tag(LD + ":foods/prepared_monster_meat"), item("minecraft:snowball"), item(LD + ":elemental_spice"));
+        cooking("water_marinated_cut", 200, 0.5f, "misc", null, ld("water_marinated_cut"), 1,
+                tag(LD + ":foods/prepared_monster_meat"), item("minecraft:kelp"), item(LD + ":monster_stock"));
+        cooking("shadow_marinated_cut", 200, 0.5f, "misc", null, ld("shadow_marinated_cut"), 1,
+                tag(LD + ":foods/prepared_monster_meat"), item("minecraft:glow_berries"), item(LD + ":monster_stock"));
+        cooking("venom_cured_cut", 200, 0.5f, "misc", "minecraft:bucket", ld("venom_cured_cut"), 1,
+                item(LD + ":venom_reduction"), item("minecraft:milk_bucket"), item(LD + ":monster_stock"));
+
+        // Event platters (spec §5.8) — cooked ahead of an event, eaten for the counter buff.
+        cooking("emberguard_roast", 400, 2.0f, "meals", "minecraft:bowl", ld("emberguard_roast"), 2,
+                item(LD + ":fire_marinated_cut"), item(LD + ":monster_stock"), item(FD + ":tomato_sauce"), item("minecraft:blaze_powder"));
+        cooking("stormwatch_chowder", 400, 2.0f, "meals", "minecraft:bowl", ld("stormwatch_chowder"), 2,
+                item(LD + ":water_marinated_cut"), item(LD + ":monster_stock"), item("minecraft:kelp"), item(FD + ":cooked_rice"));
+        cooking("nightwatch_custard", 400, 2.0f, "meals", "minecraft:bowl", ld("nightwatch_custard"), 2,
+                item(LD + ":shadow_marinated_cut"), item("minecraft:glow_berries"), item("minecraft:egg"), item("minecraft:sugar"));
+        cooking("plague_doctor_broth", 400, 2.0f, "meals", "minecraft:bowl", ld("plague_doctor_broth"), 2,
+                item(LD + ":venom_cured_cut"), item(LD + ":monster_stock"), item("minecraft:milk_bucket"), item("minecraft:brown_mushroom"));
+    }
+
+    private void cooking(String name, int time, float xp, String tab, String container,
+                         String resultId, int resultCount, JsonObject... ingredients) {
+        JsonObject o = new JsonObject();
+        o.addProperty("type", FD + ":cooking");
+        o.addProperty("cookingtime", time);
+        o.addProperty("experience", xp);
+        JsonArray ing = new JsonArray();
+        for (JsonObject i : ingredients) ing.add(i);
+        o.add("ingredients", ing);
+        o.addProperty("recipe_book_tab", tab);
+        JsonObject result = new JsonObject();
+        result.addProperty("item", resultId);
+        if (resultCount != 1) result.addProperty("count", resultCount);
+        o.add("result", result);
+        if (container != null) {
+            JsonObject c = new JsonObject();
+            c.addProperty("item", container);
+            o.add("container", c);
+        }
+        entries.add(new Entry(new ResourceLocation(LD, "cooking/" + name), o));
+    }
+
+    // ---------------------------------------------------------------- json helpers
+    private static String ld(String p) { return LD + ":" + p; }
+    private static String lm(String p) { return LM + ":" + p; }
+    private static String fd(String p) { return FD + ":" + p; }
+
+    private static JsonObject item(String id) {
+        JsonObject o = new JsonObject();
+        o.addProperty("item", id);
+        return o;
+    }
+
+    private static JsonObject tag(String id) {
+        JsonObject o = new JsonObject();
+        o.addProperty("tag", id);
+        return o;
+    }
+
+    private static JsonObject result(String id, int count) {
+        JsonObject o = new JsonObject();
+        o.addProperty("item", id);
+        if (count != 1) o.addProperty("count", count);
+        return o;
+    }
+
+    private static JsonObject chance(String id, int count, double chance) {
+        JsonObject o = result(id, count);
+        o.addProperty("chance", chance);
+        return o;
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput output) {
+        CompletableFuture<?>[] futures = entries.stream()
+                .map(e -> DataProvider.saveStable(output, e.json(), recipes.json(e.id())))
+                .toArray(CompletableFuture[]::new);
+        return CompletableFuture.allOf(futures);
+    }
+
+    @Override
+    public String getName() {
+        return "Lycanite Delight Recipes";
+    }
+}

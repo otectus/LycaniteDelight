@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:bacon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_bacon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:minced_beef",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pasta_with_meatballs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:bobeko_chop",
+      "required": false
+    }
+  ]
+}

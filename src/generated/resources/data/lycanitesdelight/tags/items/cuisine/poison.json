@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:venom_cured_cut",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:plague_doctor_broth",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:venom_reduction",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:aspid_cutlet",
+      "required": false
+    }
+  ]
+}

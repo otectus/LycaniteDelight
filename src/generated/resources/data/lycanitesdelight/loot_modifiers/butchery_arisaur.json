@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:butchery",
+  "bonus": "lycanitesdelight:arisaur_steak",
+  "byproduct": "lycanitesdelight:arisaur_steak",
+  "byproduct_chance": 0.0,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "lycanitesmobs:entities/arisaur"
+    }
+  ]
+}

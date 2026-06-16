@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_maka_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_yale_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_bobeko_meat",
+      "required": false
+    }
+  ]
+}

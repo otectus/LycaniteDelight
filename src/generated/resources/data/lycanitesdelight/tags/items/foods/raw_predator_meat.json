@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_chupacabra_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_aspid_meat",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Gradle / build
+.gradle/
+build/
+run/
+run-data/
+src/generated/resources/.cache/
+build-*.log
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.eclipse/
+.settings/
+.classpath
+.project
+bin/
+
+# Pinned hard-dep jars are large and locally built — keep out of VCS.
+# Rebuild with tools/build-deps.sh. Commit a checksum manifest instead if needed.
+libs/*.jar
+localdeps/

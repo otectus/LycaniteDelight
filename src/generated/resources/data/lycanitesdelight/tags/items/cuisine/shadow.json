@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:shadow_marinated_cut",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:nightwatch_custard",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:pale_soup",
+      "required": false
+    }
+  ]
+}
