@@ -4,7 +4,6 @@ import com.lycanitedelight.config.LDConfig;
 import com.lycanitedelight.registry.LDCreativeTabs;
 import com.lycanitedelight.registry.LDEffects;
 import com.lycanitedelight.registry.LDItems;
-import com.lycanitedelight.registry.LDLoot;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -35,7 +34,6 @@ public final class LycaniteDelight {
         LDEffects.REGISTRY.register(modBus);
         LDItems.REGISTRY.register(modBus);
         LDCreativeTabs.REGISTRY.register(modBus);
-        LDLoot.REGISTRY.register(modBus);
 
         LOG.info("[Lycanite Delight] Bridge initialising — pinned to Lycanites 0.0.9-alpha + Farmer's Delight 1.3.2 (MC 1.20.1).");
     }

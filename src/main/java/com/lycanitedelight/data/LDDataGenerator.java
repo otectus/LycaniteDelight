@@ -32,8 +32,6 @@ public final class LDDataGenerator {
                         new LDDietBridgeProvider(out, lookup, blockTags.contentsGetter(), efh));
         gen.addProvider(server,
                 (DataProvider.Factory<LDRecipeProvider>) LDRecipeProvider::new);
-        gen.addProvider(server,
-                (DataProvider.Factory<LDGlobalLootModifierProvider>) LDGlobalLootModifierProvider::new);
 
         // Client assets.
         gen.addProvider(client,

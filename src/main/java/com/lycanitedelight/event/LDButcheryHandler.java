@@ -10,7 +10,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Quality-graded cuts give a small eat bonus (spec §6.1). The grade rides on the
- * {@code ld_quality} NBT written by {@link com.lycanitedelight.loot.ButcheryModifier}.
+ * {@code ld_quality} NBT written by {@link LDButcheryDropHandler}.
  * Server-side only.
  */
 @Mod.EventBusSubscriber(modid = LycaniteDelight.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
