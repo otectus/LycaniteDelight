@@ -74,13 +74,14 @@ public final class LDLangProvider extends LanguageProvider {
         flavor("plague_doctor_broth", "Bitter, cleansing, certain. The broth that walks among the sick.");
 
         // Attunement palate + quality tooltips (rendered by LDTooltipHandler).
-        add("tooltip.lycanitesdelight.palate.fire", "Builds Fire palate");
-        add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate");
-        add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate");
-        add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate");
-        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate");
-        add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate");
-        add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate");
+        // Each line names the payoff so the mechanic is discoverable (spec §4.3).
+        add("tooltip.lycanitesdelight.palate.fire", "Builds Fire palate — resists fire when attuned");
+        add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate — resists freezing when attuned");
+        add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate — resists drowning when attuned");
+        add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate — resists withering when attuned");
+        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate — shrugs off poison when attuned");
+        add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate — slowly mends wounds when attuned");
+        add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate — resists stings when attuned");
         add("tooltip.lycanitesdelight.quality.prime", "Prime cut");
         add("tooltip.lycanitesdelight.quality.pristine", "Pristine cut");
     }
