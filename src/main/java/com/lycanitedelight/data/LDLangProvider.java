@@ -84,6 +84,20 @@ public final class LDLangProvider extends LanguageProvider {
         add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate — resists stings when attuned");
         add("tooltip.lycanitesdelight.quality.prime", "Prime cut");
         add("tooltip.lycanitesdelight.quality.pristine", "Pristine cut");
+
+        // Event-platter counter-buff hints (spec §5.2) — rendered when showEventFoodHints.
+        add("tooltip.lycanitesdelight.emberguard_roast.buff", "Feast buff: Fire Resistance (4:00)");
+        add("tooltip.lycanitesdelight.stormwatch_chowder.buff", "Feast buff: Water Breathing (4:00)");
+        add("tooltip.lycanitesdelight.nightwatch_custard.buff", "Feast buff: Night Vision (4:00)");
+        add("tooltip.lycanitesdelight.plague_doctor_broth.buff", "Feast buff: cleanses poison and wither, brief Regeneration");
+
+        // Favorite-food hints (spec §17.5) — rendered when showCreatureFoodHints.
+        add("tooltip.lycanitesdelight.favorite.maka", "A favorite food of Makas");
+        add("tooltip.lycanitesdelight.favorite.aspid", "A favorite food of Aspids");
+        add("tooltip.lycanitesdelight.favorite.silex", "A favorite food of Silexes");
+        add("tooltip.lycanitesdelight.favorite.ika", "A favorite food of Ikas");
+        add("tooltip.lycanitesdelight.favorite.bobeko", "A favorite food of Bobekos");
+        add("tooltip.lycanitesdelight.favorite.jouste", "A favorite food of Joustes");
     }
 
     private void flavor(String item, String text) {

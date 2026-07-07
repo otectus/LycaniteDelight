@@ -66,6 +66,10 @@ public final class LDTags {
         public static final TagKey<Item> IKA    = item("favorites/ika");
         public static final TagKey<Item> BOBEKO = item("favorites/bobeko");
         public static final TagKey<Item> JOUSTE = item("favorites/jouste");
+
+        public static final TagKey<Item>[] ALL = new TagKey[]{
+                MAKA, ASPID, SILEX, IKA, BOBEKO, JOUSTE
+        };
     }
 
     private static TagKey<Item> item(String path) {

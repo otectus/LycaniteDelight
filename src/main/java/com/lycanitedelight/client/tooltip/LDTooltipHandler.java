@@ -3,10 +3,13 @@ package com.lycanitedelight.client.tooltip;
 import com.lycanitedelight.LycaniteDelight;
 import com.lycanitedelight.config.LDConfig;
 import com.lycanitedelight.registry.LDElements;
+import com.lycanitedelight.util.LDTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,7 +30,22 @@ public final class LDTooltipHandler {
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
-        if (id == null || !LycaniteDelight.MOD_ID.equals(id.getNamespace())) return;
+        if (id == null) return;
+
+        // Favorite-food hint (spec §17.5) — favorites tags span FD/vanilla items too,
+        // so this runs before the namespace gate below.
+        if (LDConfig.CLIENT.showCreatureFoodHints.get()) {
+            for (TagKey<Item> fav : LDTags.Favorites.ALL) {
+                if (event.getItemStack().is(fav)) {
+                    String creature = fav.location().getPath().substring("favorites/".length());
+                    event.getToolTip().add(Component.translatable("tooltip.lycanitesdelight.favorite." + creature)
+                            .withStyle(ChatFormatting.GREEN));
+                    break;
+                }
+            }
+        }
+
+        if (!LycaniteDelight.MOD_ID.equals(id.getNamespace())) return;
 
         if (LDConfig.CLIENT.showFlavorTooltips.get()) {
             String key = "tooltip.lycanitesdelight." + id.getPath() + ".flavor";
@@ -46,6 +64,14 @@ public final class LDTooltipHandler {
                             .withStyle(ChatFormatting.BLUE));
                     break;
                 }
+            }
+        }
+
+        // Event-platter counter-buff hint (spec §5.2).
+        if (LDConfig.CLIENT.showEventFoodHints.get()) {
+            String buffKey = "tooltip.lycanitesdelight." + id.getPath() + ".buff";
+            if (I18n.exists(buffKey)) {
+                event.getToolTip().add(Component.translatable(buffKey).withStyle(ChatFormatting.AQUA));
             }
         }
 

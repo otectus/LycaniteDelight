@@ -1,8 +1,8 @@
 package com.lycanitedelight.event;
 
 import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.registry.LDEffects;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -24,7 +24,8 @@ public final class LDButcheryHandler {
         if (tag == null || !tag.contains("ld_quality")) return;
         int q = tag.getInt("ld_quality");
         if (q <= 0) return;
-        // Brief saturation top-up scaled by grade (prime -> I, pristine -> II).
-        p.addEffect(new MobEffectInstance(MobEffects.SATURATION, 1, q - 1));
+        // Feeding memory (§5.4): a visible Well Fed trickle scaled by grade
+        // (prime -> 30s, pristine -> 60s II) instead of an invisible saturation blip.
+        p.addEffect(new MobEffectInstance(LDEffects.WELL_FED.get(), q >= 2 ? 1200 : 600, q - 1));
     }
 }
