@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:veswax"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "lycanitesdelight:veshoney_glaze"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:tool_action",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "forge:tools/knives"
+    }
+  ]
+}

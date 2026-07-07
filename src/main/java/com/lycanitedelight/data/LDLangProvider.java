@@ -98,6 +98,17 @@ public final class LDLangProvider extends LanguageProvider {
         add("tooltip.lycanitesdelight.favorite.ika", "A favorite food of Ikas");
         add("tooltip.lycanitesdelight.favorite.bobeko", "A favorite food of Bobekos");
         add("tooltip.lycanitesdelight.favorite.jouste", "A favorite food of Joustes");
+        add("tooltip.lycanitesdelight.favorite.vespid", "A favorite food of Vespids");
+
+        // Advancements (spec §13).
+        add("advancements.lycanitesdelight.field_dressing.title", "Field Dressing");
+        add("advancements.lycanitesdelight.field_dressing.description", "Butcher a monster's raw meat into a prepared cut on the cutting board");
+        add("advancements.lycanitesdelight.stockmaker.title", "Stockmaker");
+        add("advancements.lycanitesdelight.stockmaker.description", "Render bone and beast into Monster Stock, the base of every brave kitchen");
+        add("advancements.lycanitesdelight.elemental_palate.title", "Elemental Palate");
+        add("advancements.lycanitesdelight.elemental_palate.description", "Eat an elemental marinated cut and let the attunement settle in");
+        add("advancements.lycanitesdelight.set_the_table.title", "Set the Table");
+        add("advancements.lycanitesdelight.set_the_table.description", "Cook an event platter — courage you can carve, before the horde arrives");
     }
 
     private void flavor(String item, String text) {

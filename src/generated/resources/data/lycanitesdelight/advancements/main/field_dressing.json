@@ -1,0 +1,47 @@
+{
+  "criteria": {
+    "has_any_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:maka_ribs",
+              "lycanitesdelight:yale_shank",
+              "lycanitesdelight:bobeko_chop",
+              "lycanitesdelight:arisaur_steak",
+              "lycanitesdelight:jouste_haunch",
+              "lycanitesdelight:silex_fillet",
+              "lycanitesdelight:ika_tentacle",
+              "lycanitesdelight:krake_steak",
+              "lycanitesdelight:concapede_segment",
+              "lycanitesdelight:aspid_cutlet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "minecraft:textures/gui/advancements/backgrounds/husbandry.png",
+    "description": {
+      "translate": "advancements.lycanitesdelight.field_dressing.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "lycanitesdelight:maka_ribs"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.lycanitesdelight.field_dressing.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_any_cut"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -23,10 +23,13 @@ public final class LDTags {
         public static final TagKey<Item> EXUDATIVORE_FD = item("diets/exudativore_fd");
         public static final TagKey<Item> DETRITIVORE_FD = item("diets/detritivore_fd");
         public static final TagKey<Item> VENEVORE_FD = item("diets/venevore_fd");
+        public static final TagKey<Item> GEOVORE_FD = item("diets/geovore_fd");
+        public static final TagKey<Item> INSECTIVORE_FD = item("diets/insectivore_fd");
 
         public static final TagKey<Item>[] ALL = new TagKey[]{
                 CARNIVORE_FD, PISCIVORE_FD, HERBIVORE_FD, FUNGIVORE_FD,
-                FRUGIVORE_FD, EXUDATIVORE_FD, DETRITIVORE_FD, VENEVORE_FD
+                FRUGIVORE_FD, EXUDATIVORE_FD, DETRITIVORE_FD, VENEVORE_FD,
+                GEOVORE_FD, INSECTIVORE_FD
         };
     }
 
@@ -66,9 +69,10 @@ public final class LDTags {
         public static final TagKey<Item> IKA    = item("favorites/ika");
         public static final TagKey<Item> BOBEKO = item("favorites/bobeko");
         public static final TagKey<Item> JOUSTE = item("favorites/jouste");
+        public static final TagKey<Item> VESPID = item("favorites/vespid");
 
         public static final TagKey<Item>[] ALL = new TagKey[]{
-                MAKA, ASPID, SILEX, IKA, BOBEKO, JOUSTE
+                MAKA, ASPID, SILEX, IKA, BOBEKO, JOUSTE, VESPID
         };
     }
 

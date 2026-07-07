@@ -1,10 +1,6 @@
 {
   "values": [
     {
-      "id": "lycanitesdelight:veshoney_glaze",
-      "required": false
-    },
-    {
       "id": "farmersdelight:honey_cookie",
       "required": false
     },

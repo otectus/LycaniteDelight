@@ -1,0 +1,38 @@
+{
+  "parent": "lycanitesdelight:main/field_dressing",
+  "criteria": {
+    "has_monster_stock": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:monster_stock"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.lycanitesdelight.stockmaker.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "lycanitesdelight:monster_stock"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.lycanitesdelight.stockmaker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_monster_stock"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

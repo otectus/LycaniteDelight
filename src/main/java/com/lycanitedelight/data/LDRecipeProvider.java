@@ -50,36 +50,41 @@ public final class LDRecipeProvider implements DataProvider {
         cut("raw_concapede_meat", result(ld("concapede_segment"), 2));
         cut("raw_aspid_meat",     result(ld("aspid_cutlet"), 2), chance(ld("venom_reduction"), 1, 0.25));
         cut("raw_chupacabra_meat", result(ld("aspid_cutlet"), 2));         // predator family cut
+
+        // Veshoney glaze's craftable source (spec §5.10): rendered down from hive veswax.
+        // Butchering vespids (LDButcheryDropHandler) is the other route.
+        cutting("veswax", lm("veswax"), result(ld("veshoney_glaze"), 2));
     }
 
     private void cut(String rawMeat, JsonObject... results) {
+        cutting(rawMeat, lm(rawMeat), results);
+    }
+
+    private void cutting(String name, String inputId, JsonObject... results) {
         JsonObject o = new JsonObject();
         o.addProperty("type", FD + ":cutting");
         JsonArray ingredients = new JsonArray();
-        ingredients.add(item(LM + ":" + rawMeat));
+        ingredients.add(item(inputId));
         o.add("ingredients", ingredients);
         o.add("tool", knifeTool());
         JsonArray res = new JsonArray();
         for (JsonObject r : results) res.add(r);
         o.add("result", res);
-        entries.add(new Entry(new ResourceLocation(LD, "cutting/" + rawMeat), o));
+        entries.add(new Entry(new ResourceLocation(LD, "cutting/" + name), o));
     }
 
-    private static JsonObject knifeTool() {
-        // FD 1.20 accepts either the knife tool action or the forge knife tag.
+    private static JsonArray knifeTool() {
+        // Same OR shape FD's own cutting recipes use (e.g. cutting/acacia_log.json):
+        // any tool exposing the knife_dig action, or anything in forge:tools/knives.
         JsonObject action = new JsonObject();
         action.addProperty("type", FD + ":tool_action");
         action.addProperty("action", "knife_dig");
         JsonObject tag = new JsonObject();
         tag.addProperty("tag", "forge:tools/knives");
-        // FD's `tool` accepts a single ingredient; an array is treated as OR via forge.
         JsonArray arr = new JsonArray();
         arr.add(action);
         arr.add(tag);
-        JsonObject wrap = new JsonObject();
-        wrap.add("value", arr);
-        // FD expects a plain ingredient for `tool`; we use the tag form which is the safe subset.
-        return tag;
+        return arr;
     }
 
     // ---------------------------------------------------------------- cooking
