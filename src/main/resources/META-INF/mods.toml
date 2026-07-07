@@ -37,7 +37,9 @@ ${mod_description}
 [[dependencies.${mod_id}]]
     modId="lycanitesmobs"
     mandatory=true
-    versionRange="[0.0.9,)"
+    # Pre-release qualifiers sort BELOW the bare version in maven ordering, so
+    # [0.0.9,) would reject the pinned 0.0.9-alpha jar. Anchor at the alpha.
+    versionRange="[0.0.9-alpha,)"
     ordering="AFTER"
     side="BOTH"
 

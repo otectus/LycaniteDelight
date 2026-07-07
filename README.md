@@ -17,21 +17,39 @@ a prepared cut, **cook** that cut in a cooking pot, and **eat** the result to su
 world throws at you next — then go hunt again. Lycanite Delight builds every edge of that loop:
 
 - **Butchery** — every Lycanites raw meat has a knife-gated cutting recipe into a prepared cut.
-  Knife kills also drop **quality-graded** cuts (Prime / Pristine) and creature byproducts.
+  A direct knife kill of a butcherable creature also drops a **quality-graded** cut
+  (Prime / Pristine, scaling with knife tier and Looting) plus creature byproducts.
 - **Cooking** — `monster_stock` plus Farmer's-Delight cooking-pot routes for Lycanites' own hero
   foods (Battle Burrito, Seashell Maki, Caecilian Ramen, Blood Chili, Tropical Curry, Moss Pie,
   Pale Soup) and new dishes of our own.
 - **Elemental Marinades** — convert a prepared cut into a fire / frost / brine / shade / venom-cured
   cut, both a safe-ification of risky meat and the gateway into a cuisine family.
-- **Elemental Attunement** — sustaining a diet from one element family builds a standing
-  resistance to that element (Fire⇄Frost also carries an opposite-element vulnerability),
-  turning meals into a strategic stance going into a mob event.
-- **Event Platters** — feast-tier dishes (Emberguard Roast, Stormwatch Chowder, Nightwatch
-  Custard, Plague Doctor's Broth) cooked ahead of an event for its counter-buff.
-- **Diet & ecology bridges** — Farmer's Delight crops and meals become valid Lycanites creature
-  food through auditable bridge tags, plus per-creature favorite-food tags.
+- **Elemental Attunement** — sustaining a diet from one element family builds a standing payoff
+  for that element. All seven cuisines are active: Fire/Frost/Tide/Shade/Hive give damage
+  resistance (fire, freezing, drowning, withering, stings), Toxin shrugs off poison, and Verdant
+  mends wounds. Fire⇄Frost also carries an opposite-element vulnerability. Attunement builds over
+  a couple of meals and fades over ~20 minutes.
+- **Event Platters** — feast-tier dishes cooked ahead of an event for a themed counter-buff:
+  Emberguard Roast (Fire Resistance), Stormwatch Chowder (Water Breathing), Nightwatch Custard
+  (Night Vision), Plague Doctor's Broth (cleanses poison/wither + Regeneration). Buffs run on a
+  shared cooldown; eating returns the bowl.
+- **Diet & ecology bridges** — Farmer's Delight crops and meals become valid food for all ten
+  Lycanites diets through auditable bridge tags, plus per-creature favorite-food tags.
+- **Advancements** — Field Dressing, Stockmaker, Elemental Palate, and Set the Table guide the loop.
 
 Everything is **datapack-driven where possible** and every behavior is **config-gated**.
+
+### Attunement at a glance
+
+| Cuisine | Palate | Tier-1 / Tier-2 payoff |
+|---|---|---|
+| Fire | Fire | −20% / −40% fire damage · vulnerable to frost at T2 |
+| Frost | Frost | −20% / −40% freezing damage · vulnerable to fire at T2 |
+| Water | Tide | −20% / −40% drowning damage |
+| Shadow | Shade | −20% / −40% wither damage |
+| Swarm | Hive | −20% / −40% sting damage *(minimal coverage today — more to come)* |
+| Poison | Toxin | 50% / 100% chance to shrug off the poison effect |
+| Nature | Verdant | slow Regeneration pulse while hurt (every 15s / 10s) |
 
 ## Requirements
 
@@ -50,24 +68,24 @@ content mod.
 
 1. Install Forge 47.2.20+ for Minecraft 1.20.1.
 2. Drop Lycanites Mobs (1.20.1) and Farmer's Delight `1.3.2` into your `mods/` folder.
-3. Drop `lycanitesdelight-1.20.1-0.1.0.jar` in alongside them.
+3. Drop `lycanitesdelight-1.20.1-0.2.0.jar` in alongside them.
 4. Launch. Recipes appear in JEI/EMI; server behavior is tunable in `config/lycanitesdelight-server.toml`.
 
 ## Status
 
-**This is an early (`0.1.0`) release.** The full content + data layer is built and verified;
-runtime behaviors are implemented but, due to an upstream issue, not yet play-tested on a
-dedicated server (see below). See [`CHANGELOG.md`](CHANGELOG.md) for the per-version breakdown.
+**This is an early (`0.2.0`) release.** The content and data layer is complete and verified,
+and every runtime mechanic the mod advertises now actually runs (`0.1.0` shipped several as
+non-functional scaffolding — see [`CHANGELOG.md`](CHANGELOG.md)). All item and registry ids are
+unchanged from `0.1.0`, so existing worlds are safe.
 
 Verified green on every build: `./gradlew build` (compile) + `./gradlew runData` (datagen) +
-`python3 tools/validate_recipe_ids.py` (no missing references — 65 data files, 86 item ids).
+`python3 tools/validate_recipe_ids.py` (no missing references — 71 data files, 89 item ids).
 
 **Known upstream limitation.** Lycanites Mobs `0.0.9-alpha` crashes during mod construction on
 a **dedicated server** (it loads a client-only class on the server dist). This aborts before our
-data loads, so dedicated-server playtesting of the runtime behaviors (attunement damage
-reduction, butchery loot drops, eat buffs) is blocked until the alpha is patched. The data layer
-(recipes, tags, loot tables) is schema-validated against Farmer's Delight's own working recipes
-and is unaffected.
+data loads, so dedicated-server playtesting is blocked until the alpha is patched; single-player
+and integrated-server behavior is unaffected. The data layer (recipes, tags, advancements) is
+schema-validated against Farmer's Delight's own working recipes.
 
 ## Building from source
 
@@ -90,13 +108,12 @@ git worktrees, so your working checkouts are untouched. JDK 17 must be at
 
 ```
 src/main/java/com/lycanitedelight/
-  registry/   DeferredRegisters — items, effects, creative tab, loot-modifier serializers, elements
-  content/    food model — tiers, effect families, elemental palate, harmonizer
-  event/      Forge-bus handlers — attunement, butchery eat bonus
-  loot/       ButcheryModifier global loot modifier
+  registry/   DeferredRegisters — items, effects, creative tab, elements
+  content/    food model — effect families, elemental palate, harmonizer, platter item
+  event/      Forge-bus handlers — attunement, butchery drops (kill event), butchery eat bonus
   config/     server + client ForgeConfigSpec
   client/     tooltip rendering
-  data/       datagen providers (recipes, tags, loot modifiers, models, lang)
+  data/       datagen providers (recipes, tags, damage-type tags, advancements, models, lang)
 src/main/resources/    mods.toml, textures
 src/generated/resources/   committed datagen output (the shipped datapack)
 docs/superpowers/      mechanic specs + implementation plans
@@ -114,9 +131,11 @@ Still deferred (see `LycaniteDelight.md` §16 Phases 2–4 and the specs under `
 
 - Creature **feeding bridge** + pet/horse-feed tags (blocked by the alpha server crash)
 - **Kitchen warmth**, crop/compost/Spriggan tuning
-- Placeable **feast blocks**, dungeon pantry loot, advancements
+- Placeable **feast blocks**, dungeon pantry loot
 - JEI/EMI/CraftTweaker dedicated integrations
-- Lycanites-typed elemental-damage coverage for Attunement (currently vanilla damage types only)
+- Attunement **HUD / client sync** (currently server-side with tooltip discoverability)
+- Lycanites-typed elemental-damage coverage for Attunement (currently vanilla damage types
+  and the `lycanitesdelight:is_shadow` / `is_swarm` datapack-overridable tags)
 
 ## Credits & license
 

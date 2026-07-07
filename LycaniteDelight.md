@@ -6,6 +6,13 @@ Working title: **Lycanite Delight**
 Recommended mod id: `lycanitesdelight`  
 Recommended namespace: `lycanitesdelight`
 
+> **Implementation status (as of `0.2.0`).** This is the design ground-truth — it describes the
+> *full envisioned* mod, most of which is still deferred. For what has actually shipped, see
+> [`CHANGELOG.md`](CHANGELOG.md); the shipped mod targets Forge 1.20.1 (not the 1.16.5/1.21.1
+> tracks discussed in §1) against Lycanites Mobs `0.0.9-alpha` and Farmer's Delight `1.3.2`.
+> Roadmap status markers are in §16. Where this document and the CHANGELOG disagree on what is
+> built, the CHANGELOG wins.
+
 ## 1. Source Context
 
 This strategy is based on the local repositories:
@@ -620,6 +627,12 @@ Add a food effect manager:
 
 ## 10. Configuration
 
+> **`0.2.0` note:** the list below is the *envisioned* config surface. Options for unshipped
+> features (pet/horse feeding, treats, kitchen warmth, crop/spawner, dungeon loot) were **not**
+> shipped as no-ops — they return with their features. The diet-tag bridge is static tag data,
+> retuned via datapack rather than a runtime toggle. See `CHANGELOG.md` (Removed) and the
+> generated `lycanitesdelight-server.toml` for the actual shipped keys.
+
 Server config:
 
 - `enableButcheryLoot`: default `true`.
@@ -857,7 +870,10 @@ Mob behavior budget:
 
 ## 16. Implementation Roadmap
 
-### Phase 0: Audit and Shared Data Model
+> **Status (`0.2.0`):** Phase 0 **done** · Phase 1 **done** · Phase 2 **partial** ·
+> Phase 3 **partial** · Phase 4 **partial**. Details per phase below.
+
+### Phase 0: Audit and Shared Data Model — **done**
 
 Deliverables:
 
@@ -873,7 +889,7 @@ Exit criteria:
 - No missing references.
 - Existing recipes remain valid.
 
-### Phase 1: Core Recipe and Tag Compatibility
+### Phase 1: Core Recipe and Tag Compatibility — **done**
 
 Deliverables:
 
@@ -888,44 +904,46 @@ Exit criteria:
 - Players can hunt, butcher, cook, and eat Lycanites foods using Farmer's Delight workstations.
 - No code behavior required beyond normal recipe loading.
 
-### Phase 2: Loot, Feeding, and Pet Bridges
+### Phase 2: Loot, Feeding, and Pet Bridges — **partial**
 
 Deliverables:
 
-- Knife-sensitive creature loot.
-- Feeding event bridge.
-- Dog food and horse feed compatibility.
-- Config for all behavior.
-- Tooltips for diets and butchery.
+- Knife-sensitive creature loot. — **done** (via a `LivingDeathEvent` handler, not global loot
+  modifiers: Lycanites bypasses the vanilla loot pipeline, so GLMs never fire).
+- Feeding event bridge. — **deferred**.
+- Dog food and horse feed compatibility. — **deferred**.
+- Config for all behavior. — **done** for shipped features.
+- Tooltips for diets and butchery. — **done**.
 
 Exit criteria:
 
 - Food affects Lycanites creatures in controlled, testable ways.
-- Dedicated server passes.
+- Dedicated server passes. — **blocked upstream**: Lycanites `0.0.9-alpha` loads a client-only
+  class on the server dist and crashes before this mod's data loads.
 
-### Phase 3: Dungeons and Mob Events
+### Phase 3: Dungeons and Mob Events — **partial**
 
 Deliverables:
 
-- Dungeon pantry loot.
-- Event response foods.
-- Event platters.
-- Advancements.
-- Themed loot/recipe documentation.
+- Dungeon pantry loot. — **deferred**.
+- Event response foods. — **done** (marinades + platters).
+- Event platters. — **done** (themed counter-buffs, cooldown, harmonizer, bowl return).
+- Advancements. — **done** (4: Field Dressing, Stockmaker, Elemental Palate, Set the Table).
+- Themed loot/recipe documentation. — **done** (README/CHANGELOG).
 
 Exit criteria:
 
 - Lycanites events and dungeons interact with food loops without becoming easier by default.
 
-### Phase 4: Advanced Ecology
+### Phase 4: Advanced Ecology — **partial**
 
 Deliverables:
 
-- Kitchen warmth.
-- Crop/compost/Spriggan tuning.
-- Elemental cuisine system.
-- Optional Create/IE integrations.
-- Feast blocks.
+- Kitchen warmth. — **deferred**.
+- Crop/compost/Spriggan tuning. — **deferred**.
+- Elemental cuisine system. — **done** (all seven elements carry a payoff; marinades + attunement).
+- Optional Create/IE integrations. — **deferred**.
+- Feast blocks. — **deferred** (platters ship as feast-tier food items, no placeable block yet).
 
 Exit criteria:
 

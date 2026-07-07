@@ -69,13 +69,16 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
                 fd("rotten_tomato"), fd("organic_compost"), item("minecraft:rotten_flesh"));
         food(LDTags.Diets.VENEVORE_FD,
                 ld("aspid_cutlet"), ld("venom_reduction"), ld("venom_cured_cut"));
+        food(LDTags.Diets.GEOVORE_FD,
+                item("minecraft:amethyst_shard"), item("minecraft:quartz"));
+        food(LDTags.Diets.INSECTIVORE_FD,
+                ld("concapede_segment"));
 
         // ---- Connect the bridge into Lycanites' real diet system (spec §5.3, §7.3) ----
         // Each lycanitesmobs:diet_* tag *includes* our bridge tag. Tag files merge across
         // datapacks, so this augments Lycanites' diet without editing its files. This is the
         // single seam that makes FD foods count as creature food, and pack authors edit the
-        // bridge tag (not this) to retune. Detritivore/exudativore have no base Lycanites diet
-        // item-tag entry we rely on here beyond the canonical ten.
+        // bridge tag (not this) to retune. All ten Lycanites diet tags are bridged.
         includeIntoDiet("diet_carnivore",   LDTags.Diets.CARNIVORE_FD);
         includeIntoDiet("diet_piscivore",   LDTags.Diets.PISCIVORE_FD);
         includeIntoDiet("diet_herbivore",   LDTags.Diets.HERBIVORE_FD);
@@ -84,6 +87,8 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
         includeIntoDiet("diet_exudativore", LDTags.Diets.EXUDATIVORE_FD);
         includeIntoDiet("diet_detritivore", LDTags.Diets.DETRITIVORE_FD);
         includeIntoDiet("diet_venevore",    LDTags.Diets.VENEVORE_FD);
+        includeIntoDiet("diet_geovore",     LDTags.Diets.GEOVORE_FD);
+        includeIntoDiet("diet_insectivore", LDTags.Diets.INSECTIVORE_FD);
 
         // ---- Cuisine families drive Elemental Attunement (spec §4.2) ----
         food(LDTags.Cuisine.FIRE,   ld("fire_marinated_cut"), ld("emberguard_roast"), lm("blood_chili"), lm("tropical_curry"));
@@ -91,9 +96,11 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
         food(LDTags.Cuisine.WATER,  ld("water_marinated_cut"), ld("stormwatch_chowder"), lm("seashell_maki"), lm("caecilian_ramen"),
                                     ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"));
         food(LDTags.Cuisine.SHADOW, ld("shadow_marinated_cut"), ld("nightwatch_custard"), lm("pale_soup"));
-        food(LDTags.Cuisine.POISON, ld("venom_cured_cut"), ld("plague_doctor_broth"), ld("venom_reduction"), ld("aspid_cutlet"));
+        // Only edible members: inedible ingredients (venom_reduction, veshoney_glaze) can't
+        // be eaten, so they can't build palate and would only mislead in tooltips.
+        food(LDTags.Cuisine.POISON, ld("venom_cured_cut"), ld("plague_doctor_broth"), ld("aspid_cutlet"));
         food(LDTags.Cuisine.NATURE, lm("moss_pie"), fd("mixed_salad"), fd("vegetable_soup"), fd("cabbage_rolls"));
-        food(LDTags.Cuisine.SWARM,  ld("veshoney_glaze"), fd("honey_cookie"), fd("honey_glazed_ham"));
+        food(LDTags.Cuisine.SWARM,  fd("honey_cookie"), fd("honey_glazed_ham"));
 
         // Quality tag exists for pack authors; populated at runtime via NBT, not by items (spec §6.1).
         food(LDTags.Quality.PRIME);
@@ -105,6 +112,7 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
         food(LDTags.Favorites.IKA,    fd("rice"), item("minecraft:kelp"), fd("kelp_roll"));
         food(LDTags.Favorites.BOBEKO, fd("cabbage"), ld("frost_marinated_cut"));
         food(LDTags.Favorites.JOUSTE, fd("tomato"), ld("jouste_haunch"), lm("blood_chili"));
+        food(LDTags.Favorites.VESPID, ld("veshoney_glaze"), item("minecraft:honey_bottle"), fd("honey_cookie"));
     }
 
     /** Merge our bridge tag into a Lycanites diet item-tag (non-invasive; files merge at load). */

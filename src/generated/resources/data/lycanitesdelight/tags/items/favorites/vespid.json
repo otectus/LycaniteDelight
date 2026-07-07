@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:veshoney_glaze",
+      "required": false
+    },
+    {
+      "id": "minecraft:honey_bottle",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:honey_cookie",
+      "required": false
+    }
+  ]
+}

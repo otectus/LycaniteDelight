@@ -1,6 +1,10 @@
 package com.lycanitedelight.registry;
 
 import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.content.food.EffectFamily;
+import com.lycanitedelight.content.food.LDPlatterItem;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -53,19 +57,25 @@ public final class LDItems {
     public static final RegistryObject<Item> VENOM_CURED_CUT      = marinade("venom_cured_cut");
 
     // ---- Event platters (feast-tier food items; placeable block deferred, spec §5.2) ----
-    public static final RegistryObject<Item> EMBERGUARD_ROAST    = platter("emberguard_roast");
-    public static final RegistryObject<Item> STORMWATCH_CHOWDER  = platter("stormwatch_chowder");
-    public static final RegistryObject<Item> NIGHTWATCH_CUSTARD  = platter("nightwatch_custard");
-    public static final RegistryObject<Item> PLAGUE_DOCTOR_BROTH = platter("plague_doctor_broth");
+    // Each grants one themed counter-buff via LDPlatterItem (cooldown + harmonizer gated).
+    public static final RegistryObject<Item> EMBERGUARD_ROAST    = platter("emberguard_roast",
+            EffectFamily.ELEMENTAL, false, () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 4800));
+    public static final RegistryObject<Item> STORMWATCH_CHOWDER  = platter("stormwatch_chowder",
+            EffectFamily.ELEMENTAL, false, () -> new MobEffectInstance(MobEffects.WATER_BREATHING, 4800));
+    public static final RegistryObject<Item> NIGHTWATCH_CUSTARD  = platter("nightwatch_custard",
+            EffectFamily.ELEMENTAL, false, () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 4800));
+    public static final RegistryObject<Item> PLAGUE_DOCTOR_BROTH = platter("plague_doctor_broth",
+            EffectFamily.CLEANSE, true, () -> new MobEffectInstance(MobEffects.REGENERATION, 300));
 
     private static RegistryObject<Item> marinade(String name) {
         return REGISTRY.register(name, () -> new Item(new Item.Properties().food(
                 new FoodProperties.Builder().nutrition(6).saturationMod(0.6f).build())));
     }
 
-    private static RegistryObject<Item> platter(String name) {
-        return REGISTRY.register(name, () -> new Item(new Item.Properties().stacksTo(16).food(
-                new FoodProperties.Builder().nutrition(8).saturationMod(0.8f).build())));
+    private static RegistryObject<Item> platter(String name, EffectFamily family, boolean cleanse,
+                                                Supplier<MobEffectInstance> buff) {
+        return REGISTRY.register(name, () -> new LDPlatterItem(new Item.Properties().stacksTo(16).food(
+                new FoodProperties.Builder().nutrition(8).saturationMod(0.8f).build()), family, cleanse, buff));
     }
 
     private static RegistryObject<Item> cut(String name, int nutrition, float sat) {

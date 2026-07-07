@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rebuild the pinned hard-dependency jars into libs/ from the sibling repos'
-# 1.20.1 branches, without disturbing their working checkouts (uses worktrees).
-# Strategy: "local jars in libs/" — re-run this when you deliberately bump a dep.
+# Rebuild the pinned hard-dependency jars into localdeps/local/ (the maven-layout
+# repo build.gradle consumes) from the sibling repos' 1.20.1 branches, without
+# disturbing their working checkouts (uses worktrees). Re-run when bumping a dep.
 set -euo pipefail
 
 JAVA17="${JAVA17:-/usr/lib/jvm/java-17-openjdk}"

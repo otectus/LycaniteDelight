@@ -16,8 +16,9 @@ them feel like one ecosystem instead of two mods sharing a world.
 
 **🔪 Butchery**
 Every Lycanites raw meat has a knife cutting recipe into a prepared cut — Maka Ribs, Krake Steak,
-Ika Tentacle, Aspid Cutlet, and more. Land a clean knife kill and you'll field-dress
-**quality-graded** cuts (Prime / Pristine) and creature byproducts like venom glands and veshoney.
+Ika Tentacle, Aspid Cutlet, and more. Land a clean **knife kill** and you'll field-dress
+**quality-graded** cuts (Prime / Pristine, better with a sharper knife and Looting) plus creature
+byproducts like venom reductions and veshoney.
 
 **🍲 Cooking**
 A keystone **Monster Stock** anchors a web of cooking-pot recipes, including proper Farmer's
@@ -29,17 +30,22 @@ Turn a prepared cut into a **Fire**, **Frost**, **Brine**, **Shade**, or **Venom
 Marinades make risky meats safe and unlock elemental cuisine.
 
 **🧭 Elemental Attunement**
-Eat from one elemental cuisine and your palate **attunes** — gaining standing resistance to that
-element. Lean too hard into fire and the cold bites deeper. Your menu becomes a strategy you carry
-into a mob event.
+Eat from one elemental cuisine and your palate **attunes** — a standing payoff that builds over a
+couple of meals and fades over ~20 minutes. All seven cuisines are active: Fire, Frost, Tide,
+Shade, and Hive resist their damage (fire, freezing, drowning, wither, stings); Toxin shrugs off
+poison; Verdant mends your wounds. Lean too hard into fire and the cold bites deeper. Your menu
+becomes a strategy you carry into a mob event.
 
 **🛡 Event Platters**
-Cook **Emberguard Roast**, **Stormwatch Chowder**, **Nightwatch Custard**, or **Plague Doctor's
-Broth** ahead of an event and eat a serving for the counter-buff when the horde arrives.
+Cook a feast ahead of an event and eat a serving for its counter-buff: **Emberguard Roast**
+(Fire Resistance), **Stormwatch Chowder** (Water Breathing), **Nightwatch Custard** (Night Vision),
+or **Plague Doctor's Broth** (cleanses poison and wither, then Regeneration). Buffs share a
+cooldown so no single meal is a complete boss kit — and you get the bowl back.
 
 **🌱 Diet & Ecology**
-Farmer's Delight crops and meals become real food for Lycanites creatures through clean,
-pack-overridable bridge tags — plus per-creature favorite foods.
+Farmer's Delight crops and meals become real food for all ten Lycanites diets through clean,
+pack-overridable bridge tags — plus per-creature favorite foods and a handful of advancements
+to guide the loop.
 
 ---
 
@@ -66,9 +72,10 @@ Both required mods must be installed. Lycanite Delight adds the connective tissu
 
 ## ✦ Early release notice
 
-This is an early **0.1.0** release. The full content and data layer is complete and verified.
-A known **upstream** issue in the current Lycanites Mobs alpha prevents dedicated-server boot, so
-some runtime behaviors are not yet server-tested — single-player and recipe/tag content are
-unaffected. See the changelog and GitHub for details.
+This is an early **0.2.0** release. The content and data layer is complete and verified, and every
+mechanic listed above actually runs (`0.1.0` shipped several as non-functional scaffolding). A
+known **upstream** issue in the current Lycanites Mobs alpha prevents dedicated-server boot, so
+server playtesting is still pending — single-player and integrated-server play are unaffected.
+See the changelog and GitHub for details.
 
 **Source & issues:** https://github.com/otectus/LycaniteDelight

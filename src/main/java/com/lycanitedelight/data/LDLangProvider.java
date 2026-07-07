@@ -74,15 +74,41 @@ public final class LDLangProvider extends LanguageProvider {
         flavor("plague_doctor_broth", "Bitter, cleansing, certain. The broth that walks among the sick.");
 
         // Attunement palate + quality tooltips (rendered by LDTooltipHandler).
-        add("tooltip.lycanitesdelight.palate.fire", "Builds Fire palate");
-        add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate");
-        add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate");
-        add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate");
-        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate");
-        add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate");
-        add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate");
+        // Each line names the payoff so the mechanic is discoverable (spec §4.3).
+        add("tooltip.lycanitesdelight.palate.fire", "Builds Fire palate — resists fire when attuned");
+        add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate — resists freezing when attuned");
+        add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate — resists drowning when attuned");
+        add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate — resists withering when attuned");
+        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate — shrugs off poison when attuned");
+        add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate — slowly mends wounds when attuned");
+        add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate — resists stings when attuned");
         add("tooltip.lycanitesdelight.quality.prime", "Prime cut");
         add("tooltip.lycanitesdelight.quality.pristine", "Pristine cut");
+
+        // Event-platter counter-buff hints (spec §5.2) — rendered when showEventFoodHints.
+        add("tooltip.lycanitesdelight.emberguard_roast.buff", "Feast buff: Fire Resistance (4:00)");
+        add("tooltip.lycanitesdelight.stormwatch_chowder.buff", "Feast buff: Water Breathing (4:00)");
+        add("tooltip.lycanitesdelight.nightwatch_custard.buff", "Feast buff: Night Vision (4:00)");
+        add("tooltip.lycanitesdelight.plague_doctor_broth.buff", "Feast buff: cleanses poison and wither, brief Regeneration");
+
+        // Favorite-food hints (spec §17.5) — rendered when showCreatureFoodHints.
+        add("tooltip.lycanitesdelight.favorite.maka", "A favorite food of Makas");
+        add("tooltip.lycanitesdelight.favorite.aspid", "A favorite food of Aspids");
+        add("tooltip.lycanitesdelight.favorite.silex", "A favorite food of Silexes");
+        add("tooltip.lycanitesdelight.favorite.ika", "A favorite food of Ikas");
+        add("tooltip.lycanitesdelight.favorite.bobeko", "A favorite food of Bobekos");
+        add("tooltip.lycanitesdelight.favorite.jouste", "A favorite food of Joustes");
+        add("tooltip.lycanitesdelight.favorite.vespid", "A favorite food of Vespids");
+
+        // Advancements (spec §13).
+        add("advancements.lycanitesdelight.field_dressing.title", "Field Dressing");
+        add("advancements.lycanitesdelight.field_dressing.description", "Butcher a monster's raw meat into a prepared cut on the cutting board");
+        add("advancements.lycanitesdelight.stockmaker.title", "Stockmaker");
+        add("advancements.lycanitesdelight.stockmaker.description", "Render bone and beast into Monster Stock, the base of every brave kitchen");
+        add("advancements.lycanitesdelight.elemental_palate.title", "Elemental Palate");
+        add("advancements.lycanitesdelight.elemental_palate.description", "Eat an elemental marinated cut and let the attunement settle in");
+        add("advancements.lycanitesdelight.set_the_table.title", "Set the Table");
+        add("advancements.lycanitesdelight.set_the_table.description", "Cook an event platter — courage you can carve, before the horde arrives");
     }
 
     private void flavor(String item, String text) {

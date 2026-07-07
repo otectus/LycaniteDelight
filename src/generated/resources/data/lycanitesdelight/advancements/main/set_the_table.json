@@ -1,0 +1,41 @@
+{
+  "parent": "lycanitesdelight:main/stockmaker",
+  "criteria": {
+    "has_platter": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:emberguard_roast",
+              "lycanitesdelight:stormwatch_chowder",
+              "lycanitesdelight:nightwatch_custard",
+              "lycanitesdelight:plague_doctor_broth"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.lycanitesdelight.set_the_table.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "lycanitesdelight:emberguard_roast"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.lycanitesdelight.set_the_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_platter"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
