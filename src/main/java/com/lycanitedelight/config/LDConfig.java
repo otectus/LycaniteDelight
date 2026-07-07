@@ -52,7 +52,7 @@ public final class LDConfig {
         public final ForgeConfigSpec.DoubleValue attunementDecayPerSecond;
         public final ForgeConfigSpec.IntValue attunementThresholdT1;
         public final ForgeConfigSpec.IntValue attunementThresholdT2;
-        public final ForgeConfigSpec.IntValue attunementPerMeal;
+        public final ForgeConfigSpec.DoubleValue attunementGainPerNutrition;
         public final ForgeConfigSpec.IntValue attunementMax;
 
         Server(ForgeConfigSpec.Builder b) {
@@ -86,10 +86,12 @@ public final class LDConfig {
             enableElementalAttunement = b.define("enableElementalAttunement", true);
             attunementVulnerability = b.comment("Fire/Frost opposite-element vulnerability at T2.")
                     .define("attunementVulnerability", true);
-            attunementDecayPerSecond = b.defineInRange("attunementDecayPerSecond", 1.0, 0.0, 100.0);
+            attunementDecayPerSecond = b.comment("Default 0.1 fades a full palate (120) over ~20 minutes (spec §4.1).")
+                    .defineInRange("attunementDecayPerSecond", 0.1, 0.0, 100.0);
             attunementThresholdT1 = b.defineInRange("attunementThresholdT1", 30, 1, 100000);
             attunementThresholdT2 = b.defineInRange("attunementThresholdT2", 80, 1, 100000);
-            attunementPerMeal = b.defineInRange("attunementPerMeal", 15, 1, 100000);
+            attunementGainPerNutrition = b.comment("Palate gained per point of nutrition eaten — richer meals attune faster (spec §4.3).")
+                    .defineInRange("attunementGainPerNutrition", 4.0, 0.0, 1000.0);
             attunementMax = b.defineInRange("attunementMax", 120, 1, 100000);
             b.pop();
         }
@@ -97,6 +99,7 @@ public final class LDConfig {
 
     /** Client tooltip toggles (spec §10 client block). */
     public static final class Client {
+        public final ForgeConfigSpec.BooleanValue showFlavorTooltips;
         public final ForgeConfigSpec.BooleanValue showDietTooltips;
         public final ForgeConfigSpec.BooleanValue showCreatureFoodHints;
         public final ForgeConfigSpec.BooleanValue showEventFoodHints;
@@ -104,6 +107,7 @@ public final class LDConfig {
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("tooltips");
+            showFlavorTooltips = b.define("showFlavorTooltips", true);
             showDietTooltips = b.define("showDietTooltips", true);
             showCreatureFoodHints = b.define("showCreatureFoodHints", true);
             showEventFoodHints = b.define("showEventFoodHints", true);

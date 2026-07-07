@@ -26,9 +26,13 @@ public final class LDAttunementHandler {
         if (!LDConfig.SERVER.enableElementalAttunement.get()) return;
         if (!(event.getEntity() instanceof Player p) || p.level().isClientSide) return;
         ItemStack stack = event.getItem();
-        int perMeal = LDConfig.SERVER.attunementPerMeal.get();
+        var food = stack.getFoodProperties(p);
+        if (food == null) return;
+        // Richer meals attune faster: gain scales with the food's nutrition (spec §4.3).
+        float gain = (float) (food.getNutrition() * LDConfig.SERVER.attunementGainPerNutrition.get());
+        if (gain <= 0f) return;
         for (LDElements e : LDElements.values()) {
-            if (stack.is(e.cuisineTag())) ElementalPalate.add(p, e, perMeal);
+            if (stack.is(e.cuisineTag())) ElementalPalate.add(p, e, gain);
         }
     }
 

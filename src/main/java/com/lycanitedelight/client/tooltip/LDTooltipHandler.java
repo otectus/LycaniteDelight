@@ -2,20 +2,23 @@ package com.lycanitedelight.client.tooltip;
 
 import com.lycanitedelight.LycaniteDelight;
 import com.lycanitedelight.config.LDConfig;
+import com.lycanitedelight.registry.LDElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Injects dark-culinary flavor lines into tooltips for LD items (spec §3, §11).
- * Client-only, gated by {@code showButcheryTooltips}. Flavor strings live in lang so
- * they stay translatable; missing keys are skipped rather than shown raw.
+ * Client-only. Each tooltip block has its own config toggle: flavor lines
+ * ({@code showFlavorTooltips}), palate hints ({@code showDietTooltips}), and
+ * butchery quality grades ({@code showButcheryTooltips}). Flavor strings live in
+ * lang so they stay translatable; missing keys are skipped rather than shown raw.
  */
 @Mod.EventBusSubscriber(modid = LycaniteDelight.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class LDTooltipHandler {
@@ -23,20 +26,21 @@ public final class LDTooltipHandler {
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
-        if (!LDConfig.CLIENT.showButcheryTooltips.get()) return;
-
-        ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
         if (id == null || !LycaniteDelight.MOD_ID.equals(id.getNamespace())) return;
 
-        String key = "tooltip.lycanitesdelight." + id.getPath() + ".flavor";
-        if (I18n.exists(key)) {
-            event.getToolTip().add(Component.translatable(key)
-                    .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        if (LDConfig.CLIENT.showFlavorTooltips.get()) {
+            String key = "tooltip.lycanitesdelight." + id.getPath() + ".flavor";
+            if (I18n.exists(key)) {
+                event.getToolTip().add(Component.translatable(key)
+                        .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+            }
         }
 
-        // Elemental palate hint on cuisine foods (spec §4.3).
-        if (LDConfig.CLIENT.showDietTooltips.get()) {
-            for (com.lycanitedelight.registry.LDElements e : com.lycanitedelight.registry.LDElements.values()) {
+        // Elemental palate hint on cuisine foods (spec §4.3). Only edible items can
+        // actually build palate, so inedible tag members (glaze, reduction) show nothing.
+        if (LDConfig.CLIENT.showDietTooltips.get() && event.getItemStack().getItem().isEdible()) {
+            for (LDElements e : LDElements.values()) {
                 if (event.getItemStack().is(e.cuisineTag())) {
                     event.getToolTip().add(Component.translatable("tooltip.lycanitesdelight.palate." + e.id)
                             .withStyle(ChatFormatting.BLUE));
