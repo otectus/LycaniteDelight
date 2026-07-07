@@ -35,15 +35,6 @@ public final class LDConfig {
     public static final class Server {
         public final ForgeConfigSpec.BooleanValue enableButcheryLoot;
         public final ForgeConfigSpec.DoubleValue knifeLootMultiplier;
-        public final ForgeConfigSpec.BooleanValue enableDietTagBridge;
-        public final ForgeConfigSpec.BooleanValue enableTreatRecipes;
-        public final ForgeConfigSpec.BooleanValue enablePetFoodBridge;
-        public final ForgeConfigSpec.BooleanValue enableHorseFeedBridge;
-        public final ForgeConfigSpec.BooleanValue enableKitchenWarmth;
-        public final ForgeConfigSpec.BooleanValue enableCropSpawnerCompatibility;
-        public final ForgeConfigSpec.DoubleValue richSoilSprigganChanceMultiplier;
-        public final ForgeConfigSpec.BooleanValue stovesTriggerFireSpawners;
-        public final ForgeConfigSpec.BooleanValue enableDungeonFoodLoot;
         public final ForgeConfigSpec.BooleanValue enableEventPlatters;
         public final ForgeConfigSpec.EnumValue<StackingMode> foodEffectStackingMode;
         public final ForgeConfigSpec.IntValue bossFoodCooldownSeconds;
@@ -55,31 +46,24 @@ public final class LDConfig {
         public final ForgeConfigSpec.DoubleValue attunementGainPerNutrition;
         public final ForgeConfigSpec.IntValue attunementMax;
 
+        // Options for unshipped features (pet/horse feeding, treats, kitchen warmth,
+        // crop/spawner ecology, dungeon loot) were removed rather than left as no-ops
+        // that mislead pack devs; they return alongside their features. The diet-tag
+        // bridge is static tag data and can only be retuned via datapack, not config.
+
         Server(ForgeConfigSpec.Builder b) {
             b.push("butchery");
             enableButcheryLoot = b.define("enableButcheryLoot", true);
-            knifeLootMultiplier = b.defineInRange("knifeLootMultiplier", 1.0, 0.0, 16.0);
-            b.pop();
-
-            b.push("diet_and_feeding");
-            enableDietTagBridge = b.define("enableDietTagBridge", true);
-            enableTreatRecipes = b.define("enableTreatRecipes", true);
-            enablePetFoodBridge = b.define("enablePetFoodBridge", true);
-            enableHorseFeedBridge = b.define("enableHorseFeedBridge", true);
-            b.pop();
-
-            b.push("world");
-            enableKitchenWarmth = b.define("enableKitchenWarmth", true);
-            enableCropSpawnerCompatibility = b.define("enableCropSpawnerCompatibility", true);
-            richSoilSprigganChanceMultiplier = b.defineInRange("richSoilSprigganChanceMultiplier", 0.5, 0.0, 1.0);
-            stovesTriggerFireSpawners = b.define("stovesTriggerFireSpawners", false);
-            enableDungeonFoodLoot = b.define("enableDungeonFoodLoot", true);
-            enableEventPlatters = b.define("enableEventPlatters", true);
+            knifeLootMultiplier = b.comment("Scales butchery byproduct chance only; the bonus cut is guaranteed.")
+                    .defineInRange("knifeLootMultiplier", 1.0, 0.0, 16.0);
             b.pop();
 
             b.push("balance");
+            enableEventPlatters = b.comment("Whether event platters grant their counter-buff on eating (nutrition always applies).")
+                    .define("enableEventPlatters", true);
             foodEffectStackingMode = b.defineEnum("foodEffectStackingMode", StackingMode.MODERATE);
-            bossFoodCooldownSeconds = b.defineInRange("bossFoodCooldownSeconds", 180, 0, 6000);
+            bossFoodCooldownSeconds = b.comment("Shared cooldown before another platter buff can be gained.")
+                    .defineInRange("bossFoodCooldownSeconds", 180, 0, 6000);
             b.pop();
 
             b.push("attunement");
