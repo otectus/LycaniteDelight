@@ -52,9 +52,13 @@ public class LDPlatterItem extends Item {
     }
 
     private void applyPlatterBuff(ServerPlayer p) {
-        if (!LDConfig.SERVER.enableEventPlatters.get()) return;
+        if (!LDConfig.SERVER.eventPlattersEnabled()) return;
         long now = p.level().getGameTime();
-        CompoundTag data = p.getPersistentData();
+        // Store on the PERSISTED_NBT_TAG sub-tag: Forge copies only that across a respawn clone,
+        // so the cooldown and harmonizer budget survive death instead of resetting (exploit fix).
+        CompoundTag root = p.getPersistentData();
+        CompoundTag data = root.getCompound(Player.PERSISTED_NBT_TAG);
+        root.put(Player.PERSISTED_NBT_TAG, data); // attach if freshly created
         if (now < data.getLong(COOLDOWN_KEY)) return; // nutrition applied, buff on cooldown
 
         if (!FoodEffectHarmonizer.allows(activeFamilies(data, now), family)) return;

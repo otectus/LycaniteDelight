@@ -22,8 +22,11 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -45,28 +48,46 @@ public final class LDButcheryDropHandler {
     private static final TagKey<Item> KNIVES =
             TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/knives"));
 
-    /** Per-creature butchery table. Byproducts reuse existing items to avoid item sprawl. */
-    private record ButcheryEntry(Supplier<Item> cut, Supplier<Item> byproduct, float byproductChance) {}
+    /** Per-creature butchery table. A creature yields a guaranteed {@code cut}, and optionally
+     *  either a distinct {@code byproduct} (its own chance) or a chance of an extra duplicate cut
+     *  ({@code extraCutChance}) — kept independent so neither has to masquerade as the other. */
+    private record ButcheryEntry(Supplier<Item> cut, @Nullable Supplier<Item> byproduct,
+                                 float byproductChance, float extraCutChance) {}
 
     // RegistryObject is a lazy Supplier, so building this at classload is registry-safe.
     private static final Map<ResourceLocation, ButcheryEntry> ENTRIES = Map.ofEntries(
-            entry("maka",      LDItems.MAKA_RIBS,         LDItems.MAKA_RIBS,         0.00f),
-            entry("aspid",     LDItems.ASPID_CUTLET,      LDItems.VENOM_REDUCTION,   0.25f),
-            entry("silex",     LDItems.SILEX_FILLET,      LDItems.SILEX_FILLET,      0.20f),
-            entry("ika",       LDItems.IKA_TENTACLE,      LDItems.IKA_TENTACLE,      0.20f),
-            entry("krake",     LDItems.KRAKE_STEAK,       LDItems.KRAKE_STEAK,       0.15f),
-            entry("yale",      LDItems.YALE_SHANK,        LDItems.YALE_SHANK,        0.00f),
-            entry("jouste",    LDItems.JOUSTE_HAUNCH,     LDItems.JOUSTE_HAUNCH,     0.00f),
-            entry("arisaur",   LDItems.ARISAUR_STEAK,     LDItems.ARISAUR_STEAK,     0.00f),
-            entry("bobeko",    LDItems.BOBEKO_CHOP,       LDItems.BOBEKO_CHOP,       0.00f),
-            entry("concapede", LDItems.CONCAPEDE_SEGMENT, LDItems.CONCAPEDE_SEGMENT, 0.00f),
+            entry("maka",          LDItems.MAKA_RIBS),
+            entry("aspid",         LDItems.ASPID_CUTLET,      LDItems.VENOM_REDUCTION, 0.25f),
+            entryExtraCut("silex", LDItems.SILEX_FILLET,      0.20f),
+            entryExtraCut("ika",   LDItems.IKA_TENTACLE,      0.20f),
+            entryExtraCut("krake", LDItems.KRAKE_STEAK,       0.15f),
+            entry("yale",          LDItems.YALE_SHANK),
+            entry("jouste",        LDItems.JOUSTE_HAUNCH),
+            entry("arisaur",       LDItems.ARISAUR_STEAK),
+            entry("bobeko",        LDItems.BOBEKO_CHOP),
+            entry("concapede",     LDItems.CONCAPEDE_SEGMENT),
             // Insect-family cut; the glaze byproduct is vespid's survival source (spec §6.2).
-            entry("vespid",    LDItems.CONCAPEDE_SEGMENT, LDItems.VESHONEY_GLAZE,    0.35f));
+            entry("vespid",        LDItems.CONCAPEDE_SEGMENT, LDItems.VESHONEY_GLAZE, 0.35f));
 
+    /** Guaranteed cut only. */
+    private static Map.Entry<ResourceLocation, ButcheryEntry> entry(String creature, Supplier<Item> cut) {
+        return Map.entry(rl(creature), new ButcheryEntry(cut, null, 0f, 0f));
+    }
+
+    /** Cut plus a distinct byproduct at the given chance. */
     private static Map.Entry<ResourceLocation, ButcheryEntry> entry(
             String creature, Supplier<Item> cut, Supplier<Item> byproduct, float chance) {
-        return Map.entry(new ResourceLocation("lycanitesmobs", creature),
-                new ButcheryEntry(cut, byproduct, chance));
+        return Map.entry(rl(creature), new ButcheryEntry(cut, byproduct, chance, 0f));
+    }
+
+    /** Cut plus a chance of a second, duplicate cut. */
+    private static Map.Entry<ResourceLocation, ButcheryEntry> entryExtraCut(
+            String creature, Supplier<Item> cut, float extraCutChance) {
+        return Map.entry(rl(creature), new ButcheryEntry(cut, null, 0f, extraCutChance));
+    }
+
+    private static ResourceLocation rl(String creature) {
+        return new ResourceLocation("lycanitesmobs", creature);
     }
 
     @SubscribeEvent
@@ -91,22 +112,42 @@ public final class LDButcheryDropHandler {
         if (quality > 0) cut.getOrCreateTag().putInt("ld_quality", quality);
         mob.spawnAtLocation(cut);
 
-        // knifeLootMultiplier scales byproduct chance only; the cut itself is guaranteed.
+        // knifeLootMultiplier scales the byproduct/extra-cut chances; the primary cut is guaranteed.
         double mult = LDConfig.SERVER.knifeLootMultiplier.get();
-        float chance = (float) Math.min(1.0, e.byproductChance() * mult + 0.05 * looting);
-        if (e.byproductChance() > 0f && random.nextFloat() < chance) {
-            mob.spawnAtLocation(new ItemStack(e.byproduct().get()));
+        if (e.byproduct() != null) {
+            float chance = (float) Math.min(1.0, e.byproductChance() * mult + 0.05 * looting);
+            if (random.nextFloat() < chance) mob.spawnAtLocation(new ItemStack(e.byproduct().get()));
+        }
+        if (e.extraCutChance() > 0f) {
+            float chance = (float) Math.min(1.0, e.extraCutChance() * mult + 0.05 * looting);
+            if (random.nextFloat() < chance) mob.spawnAtLocation(new ItemStack(e.cut().get()));
         }
     }
+
+    // getTiersLowerThan rebuilds a List per call, and the tier graph is final after registration,
+    // so memoize the two vanilla anchors we test membership against. Populated on first knife kill.
+    private static Set<Tier> tiersBelowDiamond;
+    private static Set<Tier> tiersBelowIron;
 
     private static int qualityFromKnife(ItemStack knife, int looting, RandomSource random) {
         int q = 0;
         if (knife.getItem() instanceof TieredItem ti) {
-            // TierSortingRegistry replaces the deprecated harvest-level int and also
-            // slots registered modded tiers correctly between the vanilla ones.
             Tier t = ti.getTier();
-            if (!TierSortingRegistry.getTiersLowerThan(Tiers.DIAMOND).contains(t)) q = 2; // pristine
-            else if (!TierSortingRegistry.getTiersLowerThan(Tiers.IRON).contains(t)) q = 1; // prime
+            // TierSortingRegistry slots registered modded tiers between the vanilla ones, but a
+            // tier that was never registered is in NEITHER "lower-than" list — so fall back to its
+            // harvest level, else an unregistered knife tier (e.g. FD flint) is misread as diamond.
+            int level;
+            if (TierSortingRegistry.isTierSorted(t)) {
+                if (tiersBelowDiamond == null) {
+                    tiersBelowDiamond = new HashSet<>(TierSortingRegistry.getTiersLowerThan(Tiers.DIAMOND));
+                    tiersBelowIron = new HashSet<>(TierSortingRegistry.getTiersLowerThan(Tiers.IRON));
+                }
+                level = !tiersBelowDiamond.contains(t) ? 3 : !tiersBelowIron.contains(t) ? 2 : 0;
+            } else {
+                level = t.getLevel();
+            }
+            if (level >= 3) q = 2;      // diamond-or-above → pristine
+            else if (level >= 2) q = 1; // iron-or-above → prime
         }
         if (q < 2 && random.nextFloat() < 0.15f + 0.10f * looting) q++; // looting-fed jitter
         return q;

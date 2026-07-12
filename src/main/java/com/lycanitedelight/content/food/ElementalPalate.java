@@ -16,9 +16,17 @@ public final class ElementalPalate {
     private static final String ROOT = LycaniteDelight.MOD_ID + ":palate";
 
     private static CompoundTag tag(Player p) {
-        CompoundTag persisted = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        p.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted); // attach if freshly created
-        if (!persisted.contains(ROOT)) persisted.put(ROOT, new CompoundTag());
+        CompoundTag root = p.getPersistentData();
+        CompoundTag persisted = root.getCompound(Player.PERSISTED_NBT_TAG);
+        if (!root.contains(Player.PERSISTED_NBT_TAG)) root.put(Player.PERSISTED_NBT_TAG, persisted);
+        if (!persisted.contains(ROOT)) {
+            if (root.contains(ROOT)) {                 // migrate 0.1.x root-stored palate once
+                persisted.put(ROOT, root.getCompound(ROOT).copy());
+                root.remove(ROOT);
+            } else {
+                persisted.put(ROOT, new CompoundTag());
+            }
+        }
         return persisted.getCompound(ROOT);
     }
 

@@ -47,8 +47,7 @@ vanilla = {f"minecraft:{n}" for n in [
     "bone","egg","kelp","sweet_berries","brown_mushroom","red_mushroom","honey_bottle",
     "sugar","rotten_flesh","mushroom_stew","apple","bowl",
     "blaze_powder","snowball","glow_berries","milk_bucket","bucket",
-    "amethyst_shard","quartz","coal","lapis_lazuli","diamond","emerald",
-    "spider_eye","fermented_spider_eye"]}
+    "amethyst_shard","quartz"]}
 
 known = fd | lm | ld | vanilla
 
