@@ -36,6 +36,7 @@ public final class LDConfig {
         public final ForgeConfigSpec.BooleanValue enableButcheryLoot;
         public final ForgeConfigSpec.DoubleValue knifeLootMultiplier;
         public final ForgeConfigSpec.BooleanValue enableEventPlatters;
+        public final ForgeConfigSpec.BooleanValue enableEventPlattersLegacy;
         public final ForgeConfigSpec.EnumValue<StackingMode> foodEffectStackingMode;
         public final ForgeConfigSpec.IntValue bossFoodCooldownSeconds;
         public final ForgeConfigSpec.BooleanValue enableElementalAttunement;
@@ -78,6 +79,21 @@ public final class LDConfig {
                     .defineInRange("attunementGainPerNutrition", 4.0, 0.0, 1000.0);
             attunementMax = b.defineInRange("attunementMax", 120, 1, 100000);
             b.pop();
+
+            // Deprecated 0.1.x location for enableEventPlatters (relocated to `balance`). Read-only
+            // migration shim: default true, honored only via AND in eventPlattersEnabled() so an
+            // upgraded world's `world.enableEventPlatters=false` still disables platters. Remove in
+            // a future release once 0.1.x upgrades are unlikely.
+            b.push("world");
+            enableEventPlattersLegacy = b.comment("Deprecated — use balance.enableEventPlatters. Kept only so a 0.1.x setting of false still disables event platters.")
+                    .define("enableEventPlatters", true);
+            b.pop();
+        }
+
+        /** Event platters run only if enabled at the canonical `balance` path AND not disabled at
+         *  the deprecated `world` path (0.1.x migration shim, see constructor). */
+        public boolean eventPlattersEnabled() {
+            return enableEventPlatters.get() && enableEventPlattersLegacy.get();
         }
     }
 
