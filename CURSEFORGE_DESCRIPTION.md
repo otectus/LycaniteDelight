@@ -72,7 +72,7 @@ Both required mods must be installed. Lycanite Delight adds the connective tissu
 
 ## ✦ Early release notice
 
-This is an early **0.2.0** release. The content and data layer is complete and verified, and every
+This is an early **0.2.1** release. The content and data layer is complete and verified, and every
 mechanic listed above actually runs (`0.1.0` shipped several as non-functional scaffolding). A
 known **upstream** issue in the current Lycanites Mobs alpha prevents dedicated-server boot, so
 server playtesting is still pending — single-player and integrated-server play are unaffected.

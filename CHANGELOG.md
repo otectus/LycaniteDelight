@@ -18,6 +18,39 @@ Deferred / planned (see `LycaniteDelight.md` §16 and `docs/superpowers/`):
   types only; the `lycanitesdelight:is_shadow` / `is_swarm` damage-type tags are the seam).
 - Attunement HUD / client sync (attunement is currently server-side with tooltip discoverability).
 
+## [0.2.1] - 2026-07-12
+
+Post-0.2.0 correctness pass: fixes surfaced by a high-effort code review of the 0.2.0 diff, plus
+backward-compatible migration for worlds upgraded from 0.1.x. Item and registry ids are unchanged,
+so existing worlds are safe.
+
+### Fixed
+
+- Event-platter buff cooldown and the effect-harmonizer budget now persist across death. They were
+  written to the root persistent-data tag, which Forge does not copy across a respawn clone, so a
+  player could die and immediately re-eat a platter to bypass the shared cooldown. They now live on
+  the `PlayerPersisted` sub-tag that survives cloning.
+- Butchery quality grading no longer mis-grades knives whose tier is not registered in
+  `TierSortingRegistry` (e.g. Farmer's Delight's flint knife), which were graded as diamond-tier
+  "pristine". Grading now falls back to the tool's harvest level for unregistered tiers, restoring
+  the intended progression.
+- Pre-0.2.0 elemental attunement is preserved on upgrade. Palate NBT moved to the `PlayerPersisted`
+  sub-tag in 0.2.0, orphaning any palate stored by 0.1.x; the accessor now migrates a root-stored
+  palate to the new location once, on first read.
+- `enableEventPlatters` moved from the `world` config section to `balance` in 0.2.0; the old path is
+  now still honored, so `world.enableEventPlatters=false` set under 0.1.x keeps platters disabled
+  after upgrade instead of silently re-enabling. `balance.enableEventPlatters` remains canonical.
+
+### Changed
+
+- Attunement decay default is `0.1`/s (down from `1.0` in 0.1.x). **Worlds upgraded from 0.1.x keep
+  the stored `1.0`** — Forge preserves existing config values — which decays a palate ~10× too fast;
+  regenerate `lycanitesdelight-server.toml` or set `attunementDecayPerSecond=0.1` to adopt the new
+  pacing.
+- The single `showButcheryTooltips` master toggle no longer hides all LD tooltip lines; tooltip
+  visibility is now per-line (`showFlavorTooltips`, `showDietTooltips`, `showCreatureFoodHints`,
+  `showEventFoodHints`, `showButcheryTooltips`). Disable the individual toggles to silence each.
+
 ## [0.2.0] - 2026-07-07
 
 Correctness and loop-closing release: every mechanic the mod advertises now actually runs.
@@ -143,6 +176,7 @@ First release. Targets Minecraft 1.20.1 / Forge 47.2.20 / Java 17, against Lycan
 - Lycanites loot-table paths used by the butchery loot modifiers are a best guess against the
   alpha; a mismatch is non-fatal (the modifier simply does not fire for that creature).
 
-[Unreleased]: https://github.com/otectus/LycaniteDelight/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/otectus/LycaniteDelight/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/otectus/LycaniteDelight/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/otectus/LycaniteDelight/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/otectus/LycaniteDelight/releases/tag/v0.1.0
