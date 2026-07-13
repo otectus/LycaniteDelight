@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "item": "lycanitesdelight:stormwatch_chowder"
+    },
+    {
+      "item": "lycanitesdelight:ika_tentacle"
+    },
+    {
+      "item": "lycanitesdelight:krake_steak"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "lycanitesdelight:abyssal_seafood_platter"
+  }
+}

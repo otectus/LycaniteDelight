@@ -1,9 +1,12 @@
 package com.lycanitedelight;
 
 import com.lycanitedelight.config.LDConfig;
+import com.lycanitedelight.net.LDNetwork;
+import com.lycanitedelight.registry.LDBlocks;
 import com.lycanitedelight.registry.LDCreativeTabs;
 import com.lycanitedelight.registry.LDEffects;
 import com.lycanitedelight.registry.LDItems;
+import com.lycanitedelight.registry.LDLoot;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -30,10 +33,16 @@ public final class LycaniteDelight {
         // Config first — it gates every behavior feature (spec §10).
         LDConfig.register();
 
-        // DeferredRegisters. Effects/Blocks classload before Items (food props reference effects).
+        // DeferredRegisters. Effects/Blocks classload before Items (food props reference effects;
+        // LDBlocks queues its feast BlockItems into the item register during classload).
         LDEffects.REGISTRY.register(modBus);
+        LDBlocks.REGISTRY.register(modBus);
         LDItems.REGISTRY.register(modBus);
         LDCreativeTabs.REGISTRY.register(modBus);
+        LDLoot.REGISTRY.register(modBus);
+
+        // Networking for the attunement HUD (server → client palate sync).
+        LDNetwork.register();
 
         LOG.info("[Lycanite Delight] Bridge initialising — pinned to Lycanites 0.0.9-alpha + Farmer's Delight 1.3.2 (MC 1.20.1).");
     }

@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:maka",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:aspid",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:warg",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:barghest",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:kobold",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cinder",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:gnekk",
+      "required": false
+    }
+  ]
+}

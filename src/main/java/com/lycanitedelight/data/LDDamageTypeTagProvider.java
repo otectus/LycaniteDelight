@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -31,5 +32,10 @@ public final class LDDamageTypeTagProvider extends TagsProvider<DamageType> {
                 .add(DamageTypes.WITHER_SKULL);
         tag(LDElements.SWARM.resistsDamage)
                 .add(DamageTypes.STING);
+        // Toxin coverage extends onto Lycanites' own damage types (the only two the alpha
+        // defines). addOptional keeps generation non-fatal if the alpha renames/removes them.
+        tag(LDElements.POISON.resistsDamage)
+                .addOptional(new ResourceLocation("lycanitesmobs", "acid"))
+                .addOptional(new ResourceLocation("lycanitesmobs", "ooze"));
     }
 }

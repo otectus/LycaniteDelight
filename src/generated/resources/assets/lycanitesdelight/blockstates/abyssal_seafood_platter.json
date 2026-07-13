@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "lycanitesdelight:block/abyssal_seafood_platter"
+    },
+    "servings=2": {
+      "model": "lycanitesdelight:block/abyssal_seafood_platter"
+    },
+    "servings=3": {
+      "model": "lycanitesdelight:block/abyssal_seafood_platter"
+    },
+    "servings=4": {
+      "model": "lycanitesdelight:block/abyssal_seafood_platter"
+    }
+  }
+}

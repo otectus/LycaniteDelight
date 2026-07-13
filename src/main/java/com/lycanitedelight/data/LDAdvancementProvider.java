@@ -1,6 +1,7 @@
 package com.lycanitedelight.data;
 
 import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.registry.LDBlocks;
 import com.lycanitedelight.registry.LDItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
@@ -77,6 +78,31 @@ public final class LDAdvancementProvider extends ForgeAdvancementProvider {
                                 LDItems.EMBERGUARD_ROAST.get(), LDItems.STORMWATCH_CHOWDER.get(),
                                 LDItems.NIGHTWATCH_CUSTARD.get(), LDItems.PLAGUE_DOCTOR_BROTH.get()).build()))
                 .save(saver, id("main/set_the_table"), efh);
+
+        // Dungeon pantry loot (spec §13) — obtaining a themed portion left in a chest.
+        Advancement.Builder.advancement()
+                .parent(root)
+                .display(LDItems.NIGHTWATCH_CUSTARD.get(),
+                        title("dungeon_pantry"), description("dungeon_pantry"),
+                        null, FrameType.TASK, true, true, false)
+                .addCriterion("has_pantry_food", InventoryChangeTrigger.TriggerInstance.hasItems(
+                        ItemPredicate.Builder.item().of(
+                                LDItems.MONSTER_STOCK.get(), LDItems.JOUSTE_HAUNCH.get(),
+                                LDItems.SHADOW_MARINATED_CUT.get(), LDItems.NIGHTWATCH_CUSTARD.get(),
+                                LDItems.VENOM_CURED_CUT.get(), LDItems.EMBERGUARD_ROAST.get()).build()))
+                .save(saver, id("main/dungeon_pantry"), efh);
+
+        // Placeable feast (spec §13) — obtaining a feast to set out before a fight.
+        Advancement.Builder.advancement()
+                .parent(root)
+                .display(LDBlocks.DRAGONFIRE_BANQUET.get(),
+                        title("feast_before_fury"), description("feast_before_fury"),
+                        null, FrameType.GOAL, true, true, false)
+                .addCriterion("has_feast", InventoryChangeTrigger.TriggerInstance.hasItems(
+                        ItemPredicate.Builder.item().of(
+                                LDBlocks.DRAGONFIRE_BANQUET.get(), LDBlocks.ABYSSAL_SEAFOOD_PLATTER.get(),
+                                LDBlocks.SHADOW_SUPPER.get(), LDBlocks.LUSHSTONE_GARDEN_PIE.get()).build()))
+                .save(saver, id("main/feast_before_fury"), efh);
     }
 
     private static ResourceLocation id(String path) {

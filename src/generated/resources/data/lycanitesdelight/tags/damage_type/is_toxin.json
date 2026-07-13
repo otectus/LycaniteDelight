@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:acid",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:ooze",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "item": "lycanitesdelight:emberguard_roast"
+    },
+    {
+      "item": "lycanitesdelight:fire_marinated_cut"
+    },
+    {
+      "item": "lycanitesdelight:monster_stock"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "lycanitesdelight:dragonfire_banquet"
+  }
+}
