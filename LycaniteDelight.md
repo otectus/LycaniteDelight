@@ -6,7 +6,7 @@ Working title: **Lycanite Delight**
 Recommended mod id: `lycanitesdelight`  
 Recommended namespace: `lycanitesdelight`
 
-> **Implementation status (as of `0.2.1`).** This is the design ground-truth — it describes the
+> **Implementation status (as of `0.3.0`).** This is the design ground-truth — it describes the
 > *full envisioned* mod, most of which is still deferred. For what has actually shipped, see
 > [`CHANGELOG.md`](CHANGELOG.md); the shipped mod targets Forge 1.20.1 (not the 1.16.5/1.21.1
 > tracks discussed in §1) against Lycanites Mobs `0.0.9-alpha` and Farmer's Delight `1.3.2`.
@@ -912,8 +912,10 @@ Deliverables:
 
 - Knife-sensitive creature loot. — **done** (via a `LivingDeathEvent` handler, not global loot
   modifiers: Lycanites bypasses the vanilla loot pipeline, so GLMs never fire).
-- Feeding event bridge. — **deferred**.
-- Dog food and horse feed compatibility. — **deferred**.
+- Feeding event bridge. — **done** (0.3.0, EXPERIMENTAL / runtime-unverified): heal + soothe on
+  feeding a diet-matching meal, never taming.
+- Dog food and horse feed compatibility. — **done** (0.3.0): pets/mounts join FD's
+  `dog_food_users` / `horse_feed_users` entity-type tags; diet-themed treat recipes added.
 - Config for all behavior. — **done** for shipped features.
 - Tooltips for diets and butchery. — **done**.
 
@@ -923,14 +925,17 @@ Exit criteria:
 - Dedicated server passes. — **blocked upstream**: Lycanites `0.0.9-alpha` loads a client-only
   class on the server dist and crashes before this mod's data loads.
 
-### Phase 3: Dungeons and Mob Events — **partial**
+### Phase 3: Dungeons and Mob Events — **done**
 
 Deliverables:
 
-- Dungeon pantry loot. — **deferred**.
+- Dungeon pantry loot. — **done** (0.3.0, EXPERIMENTAL): themed food injected into vanilla
+  dungeon-family chests via a global loot modifier (Lycanites ships no dungeon loot tables yet;
+  datapack-retargetable).
 - Event response foods. — **done** (marinades + platters).
 - Event platters. — **done** (themed counter-buffs, cooldown, harmonizer, bowl return).
-- Advancements. — **done** (4: Field Dressing, Stockmaker, Elemental Palate, Set the Table).
+- Advancements. — **done** (6: Field Dressing, Stockmaker, Elemental Palate, Set the Table,
+  Dungeon Pantry, Feast Before Fury).
 - Themed loot/recipe documentation. — **done** (README/CHANGELOG).
 
 Exit criteria:
@@ -941,11 +946,15 @@ Exit criteria:
 
 Deliverables:
 
-- Kitchen warmth. — **deferred**.
-- Crop/compost/Spriggan tuning. — **deferred**.
-- Elemental cuisine system. — **done** (all seven elements carry a payoff; marinades + attunement).
-- Optional Create/IE integrations. — **deferred**.
-- Feast blocks. — **deferred** (platters ship as feast-tier food items, no placeable block yet).
+- Kitchen warmth. — **done** (0.3.0, EXPERIMENTAL): a full-kitchen scan on eating grants a short
+  nourishment extension.
+- Crop/compost/Spriggan tuning. — **done** (0.3.0, EXPERIMENTAL): Rich Soil thins Spriggan nuisance
+  spawns via `richSoilSprigganChanceMultiplier`.
+- Elemental cuisine system. — **done** (all seven elements carry a payoff; marinades + attunement;
+  0.3.0 adds Toxin coverage of Lycanites `acid`/`ooze` damage and an optional attunement HUD).
+- Optional Create/IE integrations. — **deferred** (behind a stable core, §11.4).
+- Feast blocks. — **done** (0.3.0): four placeable, servable feast blocks (Dragonfire Banquet,
+  Abyssal Seafood Platter, Shadow Supper, Lushstone Garden Pie).
 
 Exit criteria:
 

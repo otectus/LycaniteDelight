@@ -1,0 +1,41 @@
+{
+  "parent": "lycanitesdelight:main/field_dressing",
+  "criteria": {
+    "has_feast": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:dragonfire_banquet",
+              "lycanitesdelight:abyssal_seafood_platter",
+              "lycanitesdelight:shadow_supper",
+              "lycanitesdelight:lushstone_garden_pie"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.lycanitesdelight.feast_before_fury.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "lycanitesdelight:dragonfire_banquet"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.lycanitesdelight.feast_before_fury.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_feast"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

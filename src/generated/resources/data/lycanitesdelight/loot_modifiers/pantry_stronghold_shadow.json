@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:pantry",
+  "chance": 0.35,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/stronghold_corridor"
+    }
+  ],
+  "food": "lycanitesdelight:shadow_marinated_cut",
+  "max_extra": 0
+}

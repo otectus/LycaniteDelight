@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "item": "lycanitesdelight:nightwatch_custard"
+    },
+    {
+      "item": "lycanitesdelight:shadow_marinated_cut"
+    },
+    {
+      "item": "lycanitesdelight:monster_stock"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "lycanitesdelight:shadow_supper"
+  }
+}

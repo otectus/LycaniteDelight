@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:pantry",
+  "chance": 0.15,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/stronghold_crossing"
+    }
+  ],
+  "food": "lycanitesdelight:nightwatch_custard",
+  "max_extra": 0
+}

@@ -34,14 +34,23 @@ public final class LDDataGenerator {
                 (DataProvider.Factory<LDDamageTypeTagProvider>) out ->
                         new LDDamageTypeTagProvider(out, lookup, efh));
         gen.addProvider(server,
+                (DataProvider.Factory<LDEntityTypeTagProvider>) out ->
+                        new LDEntityTypeTagProvider(out, lookup, efh));
+        gen.addProvider(server,
                 (DataProvider.Factory<LDAdvancementProvider>) out ->
                         new LDAdvancementProvider(out, lookup, efh));
+        gen.addProvider(server,
+                (DataProvider.Factory<LDGlobalLootModifierProvider>) LDGlobalLootModifierProvider::new);
+        gen.addProvider(server,
+                (DataProvider.Factory<net.minecraft.data.loot.LootTableProvider>) LDBlockLootProvider::create);
         gen.addProvider(server,
                 (DataProvider.Factory<LDRecipeProvider>) LDRecipeProvider::new);
 
         // Client assets.
         gen.addProvider(client,
                 (DataProvider.Factory<LDItemModelProvider>) out -> new LDItemModelProvider(out, efh));
+        gen.addProvider(client,
+                (DataProvider.Factory<LDBlockStateProvider>) out -> new LDBlockStateProvider(out, efh));
         gen.addProvider(client,
                 (DataProvider.Factory<LDLangProvider>) LDLangProvider::new);
     }

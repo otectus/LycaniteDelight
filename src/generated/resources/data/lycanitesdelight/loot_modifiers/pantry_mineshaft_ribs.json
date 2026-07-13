@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:pantry",
+  "chance": 0.4,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+    }
+  ],
+  "food": "lycanitesdelight:maka_ribs",
+  "max_extra": 1
+}

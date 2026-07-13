@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "lycanitesdelight:block/shadow_supper"
+    },
+    "servings=2": {
+      "model": "lycanitesdelight:block/shadow_supper"
+    },
+    "servings=3": {
+      "model": "lycanitesdelight:block/shadow_supper"
+    },
+    "servings=4": {
+      "model": "lycanitesdelight:block/shadow_supper"
+    }
+  }
+}

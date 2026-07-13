@@ -13,16 +13,17 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Element families for cuisine + attunement (spec §4.2). Single source of truth.
  * Damage resistance is tag-driven: vanilla tags where they exist, our own datagen'd
- * damage-type tags (is_shadow, is_swarm) otherwise — datapacks can retarget both.
- * POISON (effect shrug-off) and NATURE (regen pulse) act through the attunement
- * handler instead of damage reduction.
+ * damage-type tags (is_shadow, is_swarm, is_toxin) otherwise — datapacks can retarget all.
+ * POISON additionally shrugs off the poison <em>effect</em> and NATURE grants a regen
+ * pulse through the attunement handler; is_toxin gives POISON typed coverage of Lycanites'
+ * own acid/ooze damage. NATURE has no damage type and stays handler-only.
  */
 public enum LDElements {
     FIRE  ("fire",   DamageTypeTags.IS_FIRE,     "frost"),
     FROST ("frost",  DamageTypeTags.IS_FREEZING, "fire"),
     WATER ("water",  DamageTypeTags.IS_DROWNING, null),
     SHADOW("shadow", damageTag("is_shadow"),     null),
-    POISON("poison", null,                       null),
+    POISON("poison", damageTag("is_toxin"),      null),
     NATURE("nature", null,                       null),
     SWARM ("swarm",  damageTag("is_swarm"),      null);
 

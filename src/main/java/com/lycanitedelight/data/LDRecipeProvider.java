@@ -140,6 +140,35 @@ public final class LDRecipeProvider implements DataProvider {
                 item(LD + ":shadow_marinated_cut"), item("minecraft:glow_berries"), item("minecraft:egg"), item("minecraft:sugar"));
         cooking("plague_doctor_broth", 400, 2.0f, "meals", "minecraft:bowl", ld("plague_doctor_broth"), 2,
                 item(LD + ":venom_cured_cut"), item(LD + ":monster_stock"), item("minecraft:milk_bucket"), item("minecraft:brown_mushroom"));
+
+        // Diet-themed treats (spec §5.5, §17.2). Outputs are the existing Lycanites treat items —
+        // we add a Farmer's Delight preparation route (monster_stock + a diet-matching ingredient),
+        // never lowering the vanilla treat cost or granting a taming shortcut. Feeding a treat/food
+        // to an owned creature is handled at runtime by LDFeedingHandler, gated by config.
+        cooking("treat_beast",   200, 0.5f, "misc", null, lm("treat_beast"), 1,
+                item(LD + ":monster_stock"), tag(LD + ":foods/raw_red_meat"), item("minecraft:bone"));
+        cooking("treat_reptile", 200, 0.5f, "misc", null, lm("treat_reptile"), 1,
+                item(LD + ":monster_stock"), tag(LD + ":foods/raw_reptile_meat"), item("minecraft:egg"));
+        cooking("treat_aquatic", 200, 0.5f, "misc", null, lm("treat_aquatic"), 1,
+                item(LD + ":monster_stock"), tag(LD + ":foods/raw_seafood"), item("minecraft:kelp"));
+        cooking("treat_insect",  200, 0.5f, "misc", null, lm("treat_insect"), 1,
+                item(LD + ":monster_stock"), tag(LD + ":foods/raw_insect_meat"), item("minecraft:honey_bottle"));
+        cooking("treat_plant",   200, 0.5f, "misc", null, lm("treat_plant"), 1,
+                item(LD + ":monster_stock"), item(FD + ":cabbage"), item(FD + ":onion"));
+        cooking("treat_dragon",  200, 0.5f, "misc", null, lm("treat_dragon"), 1,
+                item(LD + ":monster_stock"), item(LD + ":elemental_spice"), item("minecraft:blaze_powder"));
+        cooking("treat_demon",   200, 0.5f, "misc", null, lm("treat_demon"), 1,
+                item(LD + ":monster_stock"), item("minecraft:blaze_powder"), item("minecraft:rotten_flesh"));
+
+        // Placeable feasts (spec §6.3) — cooked from platter-tier ingredients into a servable block.
+        cooking("dragonfire_banquet", 600, 3.0f, "meals", null, ld("dragonfire_banquet"), 1,
+                item(LD + ":emberguard_roast"), item(LD + ":fire_marinated_cut"), item(LD + ":monster_stock"), item("minecraft:blaze_powder"));
+        cooking("abyssal_seafood_platter", 600, 3.0f, "meals", null, ld("abyssal_seafood_platter"), 1,
+                item(LD + ":stormwatch_chowder"), item(LD + ":ika_tentacle"), item(LD + ":krake_steak"), item("minecraft:kelp"));
+        cooking("shadow_supper", 600, 3.0f, "meals", null, ld("shadow_supper"), 1,
+                item(LD + ":nightwatch_custard"), item(LD + ":shadow_marinated_cut"), item(LD + ":monster_stock"), item("minecraft:glow_berries"));
+        cooking("lushstone_garden_pie", 600, 3.0f, "meals", null, ld("lushstone_garden_pie"), 1,
+                item(FD + ":pie_crust"), item(FD + ":cabbage"), item(LD + ":monster_stock"), item("minecraft:brown_mushroom"));
     }
 
     private void cooking(String name, int time, float xp, String tab, String container,

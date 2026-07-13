@@ -1,6 +1,7 @@
 package com.lycanitedelight.data;
 
 import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.registry.LDBlocks;
 import com.lycanitedelight.registry.LDEffects;
 import com.lycanitedelight.registry.LDItems;
 import net.minecraft.data.PackOutput;
@@ -109,6 +110,16 @@ public final class LDLangProvider extends LanguageProvider {
         add("advancements.lycanitesdelight.elemental_palate.description", "Eat an elemental marinated cut and let the attunement settle in");
         add("advancements.lycanitesdelight.set_the_table.title", "Set the Table");
         add("advancements.lycanitesdelight.set_the_table.description", "Cook an event platter — courage you can carve, before the horde arrives");
+        add("advancements.lycanitesdelight.dungeon_pantry.title", "Dungeon Pantry");
+        add("advancements.lycanitesdelight.dungeon_pantry.description", "Find a themed portion of food left behind in a dungeon larder");
+        add("advancements.lycanitesdelight.feast_before_fury.title", "Feast Before Fury");
+        add("advancements.lycanitesdelight.feast_before_fury.description", "Set out a feast — a table laid against whatever comes next");
+
+        // Feast blocks (spec §6.3).
+        add(LDBlocks.DRAGONFIRE_BANQUET.get(), "Dragonfire Banquet");
+        add(LDBlocks.ABYSSAL_SEAFOOD_PLATTER.get(), "Abyssal Seafood Platter");
+        add(LDBlocks.SHADOW_SUPPER.get(), "Shadow Supper");
+        add(LDBlocks.LUSHSTONE_GARDEN_PIE.get(), "Lushstone Garden Pie");
     }
 
     private void flavor(String item, String text) {

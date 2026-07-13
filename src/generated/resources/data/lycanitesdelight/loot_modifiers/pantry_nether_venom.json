@@ -1,0 +1,12 @@
+{
+  "type": "lycanitesdelight:pantry",
+  "chance": 0.35,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/nether_bridge"
+    }
+  ],
+  "food": "lycanitesdelight:venom_cured_cut",
+  "max_extra": 0
+}

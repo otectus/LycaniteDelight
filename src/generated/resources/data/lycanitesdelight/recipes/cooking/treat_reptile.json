@@ -1,0 +1,20 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredients": [
+    {
+      "item": "lycanitesdelight:monster_stock"
+    },
+    {
+      "tag": "lycanitesdelight:foods/raw_reptile_meat"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "lycanitesmobs:treat_reptile"
+  }
+}

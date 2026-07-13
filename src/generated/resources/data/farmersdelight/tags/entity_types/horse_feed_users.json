@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:jouste",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:yale",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:serpix",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tremor",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:ventoraptor",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:uvaraptor",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:zoataur",
+      "required": false
+    }
+  ]
+}

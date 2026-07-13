@@ -68,12 +68,12 @@ content mod.
 
 1. Install Forge 47.2.20+ for Minecraft 1.20.1.
 2. Drop Lycanites Mobs (1.20.1) and Farmer's Delight `1.3.2` into your `mods/` folder.
-3. Drop `lycanitesdelight-1.20.1-0.2.1.jar` in alongside them.
+3. Drop `lycanitesdelight-1.20.1-0.3.0.jar` in alongside them.
 4. Launch. Recipes appear in JEI/EMI; server behavior is tunable in `config/lycanitesdelight-server.toml`.
 
 ## Status
 
-**This is an early (`0.2.1`) release.** The content and data layer is complete and verified,
+**This is an early (`0.3.0`) release.** The content and data layer is complete and verified,
 and every runtime mechanic the mod advertises now actually runs (`0.1.0` shipped several as
 non-functional scaffolding — see [`CHANGELOG.md`](CHANGELOG.md)). All item and registry ids are
 unchanged from `0.1.0`, so existing worlds are safe.
@@ -127,15 +127,17 @@ direct API use.)
 
 ## Roadmap
 
-Still deferred (see `LycaniteDelight.md` §16 Phases 2–4 and the specs under `docs/`):
+`0.3.0` builds out most of the remaining roadmap — feeding & pet/mount feed bridges, diet treats,
+kitchen warmth, crop/Spriggan tuning, placeable feast blocks, dungeon pantry loot, a server→client
+attunement HUD, Lycanites-typed toxin damage coverage, and a CraftTweaker butchery seam. Several of
+those hook a moving Lycanites alpha and are flagged **experimental** (compile/datagen/review-verified
+only — the dedicated server is still blocked upstream). See `CHANGELOG.md` for the full list.
 
-- Creature **feeding bridge** + pet/horse-feed tags (blocked by the alpha server crash)
-- **Kitchen warmth**, crop/compost/Spriggan tuning
-- Placeable **feast blocks**, dungeon pantry loot
-- JEI/EMI/CraftTweaker dedicated integrations
-- Attunement **HUD / client sync** (currently server-side with tooltip discoverability)
-- Lycanites-typed elemental-damage coverage for Attunement (currently vanilla damage types
-  and the `lycanitesdelight:is_shadow` / `is_swarm` datapack-overridable tags)
+Still deferred (see `LycaniteDelight.md` §16):
+
+- JEI / EMI dedicated plugin surfaces (recipes already show via standard recipe types)
+- Create / Immersive Engineering processing integration (behind a stable core)
+- The dedicated-server pass, blocked upstream by the Lycanites `0.0.9-alpha` client-class crash
 
 ## Credits & license
 

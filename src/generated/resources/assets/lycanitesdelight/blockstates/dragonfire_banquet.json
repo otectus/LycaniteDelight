@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "lycanitesdelight:block/dragonfire_banquet"
+    },
+    "servings=2": {
+      "model": "lycanitesdelight:block/dragonfire_banquet"
+    },
+    "servings=3": {
+      "model": "lycanitesdelight:block/dragonfire_banquet"
+    },
+    "servings=4": {
+      "model": "lycanitesdelight:block/dragonfire_banquet"
+    }
+  }
+}

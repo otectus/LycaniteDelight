@@ -27,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
@@ -47,6 +48,19 @@ public final class LDButcheryDropHandler {
 
     private static final TagKey<Item> KNIVES =
             TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/knives"));
+
+    /** Per-creature butchery-loot overrides set by CraftTweaker scripts (see compat/crafttweaker). */
+    private static final Set<ResourceLocation> SCRIPT_DISABLED = ConcurrentHashMap.newKeySet();
+
+    /** Enable/disable butchery loot for one creature id (CraftTweaker seam). */
+    public static void setCreatureDisabled(ResourceLocation creatureId, boolean disabled) {
+        if (disabled) SCRIPT_DISABLED.add(creatureId);
+        else SCRIPT_DISABLED.remove(creatureId);
+    }
+
+    public static boolean isCreatureDisabled(ResourceLocation creatureId) {
+        return SCRIPT_DISABLED.contains(creatureId);
+    }
 
     /** Per-creature butchery table. A creature yields a guaranteed {@code cut}, and optionally
      *  either a distinct {@code byproduct} (its own chance) or a chance of an extra duplicate cut
@@ -100,7 +114,9 @@ public final class LDButcheryDropHandler {
                 || player instanceof FakePlayer) return;
         ItemStack knife = player.getMainHandItem();
         if (!knife.is(KNIVES)) return;
-        ButcheryEntry e = ENTRIES.get(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
+        ResourceLocation creatureId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        if (SCRIPT_DISABLED.contains(creatureId)) return; // CraftTweaker per-creature override
+        ButcheryEntry e = ENTRIES.get(creatureId);
         if (e == null) return;
 
         RandomSource random = mob.getRandom();

@@ -22,6 +22,9 @@ public final class LDCreativeTabs {
                         for (var item : LDItems.ALL.get()) {
                             output.accept(item.get());
                         }
+                        for (var item : LDBlocks.items()) {
+                            output.accept(item.get());
+                        }
                     })
                     .build());
 }

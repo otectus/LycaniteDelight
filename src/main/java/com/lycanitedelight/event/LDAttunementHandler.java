@@ -3,7 +3,10 @@ package com.lycanitedelight.event;
 import com.lycanitedelight.LycaniteDelight;
 import com.lycanitedelight.config.LDConfig;
 import com.lycanitedelight.content.food.ElementalPalate;
+import com.lycanitedelight.net.LDNetwork;
+import com.lycanitedelight.net.PalateSyncPacket;
 import com.lycanitedelight.registry.LDElements;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -50,6 +53,14 @@ public final class LDAttunementHandler {
         Player p = event.player;
         if (p.tickCount % 20 != 0) return; // once per second
         ElementalPalate.decay(p, LDConfig.SERVER.attunementDecayPerSecond.get().floatValue());
+
+        // Push the palate snapshot to the owning client for the attunement HUD (spec §4).
+        if (p instanceof ServerPlayer sp) {
+            LDElements[] elements = LDElements.values();
+            float[] snapshot = new float[elements.length];
+            for (int i = 0; i < elements.length; i++) snapshot[i] = ElementalPalate.get(p, elements[i]);
+            LDNetwork.toPlayer(sp, new PalateSyncPacket(snapshot));
+        }
 
         // NATURE payoff: a slow mending pulse while hurt (T1 every 15s, T2 every 10s).
         int nature = ElementalPalate.tier(p, LDElements.NATURE);
