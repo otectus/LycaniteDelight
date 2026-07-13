@@ -5,19 +5,6 @@ All notable changes to **Lycanite Delight** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-Deferred / planned (see `LycaniteDelight.md` §16 and `docs/superpowers/`):
-
-- Creature feeding bridge and pet/horse-feed entity tags (blocked by the upstream Lycanites alpha
-  dedicated-server crash).
-- Kitchen warmth, crop/compost/Spriggan tuning.
-- Placeable feast blocks, dungeon pantry loot.
-- JEI/EMI/CraftTweaker dedicated integrations.
-- Lycanites-typed elemental-damage coverage for Elemental Attunement (currently vanilla damage
-  types only; the `lycanitesdelight:is_shadow` / `is_swarm` damage-type tags are the seam).
-- Attunement HUD / client sync (attunement is currently server-side with tooltip discoverability).
-
 ## [0.2.1] - 2026-07-12
 
 Post-0.2.0 correctness pass: fixes surfaced by a high-effort code review of the 0.2.0 diff, plus
@@ -50,6 +37,17 @@ so existing worlds are safe.
 - The single `showButcheryTooltips` master toggle no longer hides all LD tooltip lines; tooltip
   visibility is now per-line (`showFlavorTooltips`, `showDietTooltips`, `showCreatureFoodHints`,
   `showEventFoodHints`, `showButcheryTooltips`). Disable the individual toggles to silence each.
+
+Deferred / planned (see `LycaniteDelight.md` §16 and `docs/superpowers/`):
+
+- Creature feeding bridge and pet/horse-feed entity tags (blocked by the upstream Lycanites alpha
+  dedicated-server crash).
+- Kitchen warmth, crop/compost/Spriggan tuning.
+- Placeable feast blocks, dungeon pantry loot.
+- JEI/EMI/CraftTweaker dedicated integrations.
+- Lycanites-typed elemental-damage coverage for Elemental Attunement (currently vanilla damage
+  types only; the `lycanitesdelight:is_shadow` / `is_swarm` damage-type tags are the seam).
+- Attunement HUD / client sync (attunement is currently server-side with tooltip discoverability).
 
 ## [0.2.0] - 2026-07-07
 
@@ -176,7 +174,6 @@ First release. Targets Minecraft 1.20.1 / Forge 47.2.20 / Java 17, against Lycan
 - Lycanites loot-table paths used by the butchery loot modifiers are a best guess against the
   alpha; a mismatch is non-fatal (the modifier simply does not fire for that creature).
 
-[Unreleased]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.1...HEAD
 [0.2.1]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/MythicModder/LycaniteDelight/releases/tag/v0.1.0
