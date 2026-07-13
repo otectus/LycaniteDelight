@@ -78,4 +78,4 @@ known **upstream** issue in the current Lycanites Mobs alpha prevents dedicated-
 server playtesting is still pending — single-player and integrated-server play are unaffected.
 See the changelog and GitHub for details.
 
-**Source & issues:** https://github.com/otectus/LycaniteDelight
+**Source & issues:** https://github.com/MythicModder/LycaniteDelight

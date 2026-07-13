@@ -176,7 +176,7 @@ First release. Targets Minecraft 1.20.1 / Forge 47.2.20 / Java 17, against Lycan
 - Lycanites loot-table paths used by the butchery loot modifiers are a best guess against the
   alpha; a mismatch is non-fatal (the modifier simply does not fire for that creature).
 
-[Unreleased]: https://github.com/otectus/LycaniteDelight/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/otectus/LycaniteDelight/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/otectus/LycaniteDelight/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/otectus/LycaniteDelight/releases/tag/v0.1.0
+[Unreleased]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/MythicModder/LycaniteDelight/releases/tag/v0.1.0

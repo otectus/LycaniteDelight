@@ -146,6 +146,6 @@ redistributed in this repository.
 - **Lycanites Mobs** by Lycanite — creatures, meats, and the elemental/event systems this mod cooks with.
 - **Farmer's Delight** by vectorwing — the cutting board, cooking pot, and culinary framework.
 
-Original code and assets in this repository © 2026 otectus. All rights reserved unless a
+Original code and assets in this repository © 2026 MythicModder. All rights reserved unless a
 `LICENSE` file states otherwise. Item textures are derived recolors/composites of the required
 mods' assets for in-development placeholder use.

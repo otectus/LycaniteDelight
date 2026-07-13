@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="All Rights Reserved"
-issueTrackerURL="https://github.com/otectus/LycaniteDelight/issues"
+issueTrackerURL="https://github.com/MythicModder/LycaniteDelight/issues"
 
 [[mods]]
 modId="${mod_id}"
