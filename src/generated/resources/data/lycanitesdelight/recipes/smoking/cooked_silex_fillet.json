@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "lycanitesdelight:silex_fillet"
+  },
+  "result": "lycanitesdelight:cooked_silex_fillet"
+}

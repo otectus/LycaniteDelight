@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:jouste_haunch"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_cut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:smelting/cooked_jouste_haunch",
+      "lycanitesdelight:smoking/cooked_jouste_haunch",
+      "lycanitesdelight:campfire_cooking/cooked_jouste_haunch"
+    ]
+  }
+}

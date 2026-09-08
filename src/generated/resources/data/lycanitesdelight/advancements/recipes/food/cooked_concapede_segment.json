@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:concapede_segment"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_cut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:smelting/cooked_concapede_segment",
+      "lycanitesdelight:smoking/cooked_concapede_segment",
+      "lycanitesdelight:campfire_cooking/cooked_concapede_segment"
+    ]
+  }
+}

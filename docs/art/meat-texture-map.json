@@ -1,0 +1,146 @@
+{
+  "source_directory": "C:\\Users\\crims\\Downloads\\meats\\lycanite delight",
+  "description": "User-supplied 16x16 textures copied byte-identically. Source spelling is mapped to existing registry IDs; raw IDs remain compatible.",
+  "textures": [
+    {
+      "source": "raw_maka_ribs.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/maka_ribs.png",
+      "sha256": "2f2959fdcb55ca4818de44814f872eff6473a1bfa34557663bbb7ba50d8cac08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_maka_ribs.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_maka_ribs.png",
+      "sha256": "e720210ce7435b39e6ffce3c308708bfe0c222c74c1c06fd54fcddceb7b0ec52",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_yale_shank.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/yale_shank.png",
+      "sha256": "f0269936567b0acb394baf0ab5200bef3803f20c8ea92ea2c7aa29583403442d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_yale_shank.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_yale_shank.png",
+      "sha256": "ebab2547a4e9b80500fc08c4729c4d0cc46b17bf9271d54c24346f837b7195e4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_bobeko_chop.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/bobeko_chop.png",
+      "sha256": "0be146487d50221fc98a89d421b25740cd52d56d01038d1bf3b69e8d79468bd8",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_bobeko_chop.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_bobeko_chop.png",
+      "sha256": "d4355d8eea3edb3da013f7a9a767678ec925e01bd0330a9fb56e45cea7211101",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_arisaur_steak.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/arisaur_steak.png",
+      "sha256": "824c779261b42d860fc4819bc0a6ad8f517f7d2f9badb6399b2651236d723a7a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_arisaur_steak.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_arisaur_steak.png",
+      "sha256": "b571fa11366631ede412c091db6d126905a2e9a74309fd429ce2ebc6c3392e26",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_jouste_haunch.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/jouste_haunch.png",
+      "sha256": "c65e509ce9b53e75b9a3b02a6a1b552f54563ae6e0bc3fafac88d3db5220f42f",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_jouste_haunch.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_jouste_haunch.png",
+      "sha256": "cb59815b585dc4d82e5e74482b6ecdba60eea05a0d390157147c823fca16f400",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_silex_fillet.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/silex_fillet.png",
+      "sha256": "6c963f464a043ba68fa90ac826efaafb8cb02b2c6bd9920d79dad421d46654bf",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_silex_fillet.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_silex_fillet.png",
+      "sha256": "79431b94665cf2cc0ef44a360a5358e176487114aafcc1a75bf0b8643523fa3d",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_ika_tentacle.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/ika_tentacle.png",
+      "sha256": "ad9da4f52f00f24895ee69862030a52095962d01ec7a03f76757b511a592e3a4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_ika_tentacle.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_ika_tentacle.png",
+      "sha256": "057aaf027ef61ffb031b2fad4fd00c28adf56c5930404de2b1c67f525a5ca393",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_krake_meat.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/krake_steak.png",
+      "sha256": "5a03d1967342cae2fce6e951df83f8892461978ba303c608d1de13b76320ce71",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_krake_meat.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_krake_steak.png",
+      "sha256": "6e0621301f284eb1c485b50ca2c1456003f11e07082415af6c0cbfa8379ca406",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_concepate_segment.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/concapede_segment.png",
+      "sha256": "57de91c51d203e888470a9831432735717eb4de7ba82521fbbc0626220c42da8",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_concepate_segment.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_concapede_segment.png",
+      "sha256": "26e6c5dca90cb91f41a0fe28b44a9058524d963a997ef37e6544c5ba107ce1eb",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "raw_aspite_cutlet.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/aspid_cutlet.png",
+      "sha256": "7c34bc80693f362bf056e10f5b20b30ed9616ccd546e36c1972065f3bdf5dca9",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "source": "cooked_aspite_cutlet.png",
+      "destination": "src/main/resources/assets/lycanitesdelight/textures/item/cooked_aspid_cutlet.png",
+      "sha256": "b276b1788662079990613e3f972931f76e4ac4644e79279985eec7862aa78a21",
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

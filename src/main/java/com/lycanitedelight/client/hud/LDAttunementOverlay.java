@@ -36,12 +36,13 @@ public final class LDAttunementOverlay implements IGuiOverlay {
         if (!LDConfig.CLIENT.enableAttunementHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
+        if (!LDConfig.SERVER.enableElementalAttunement.get()) return;
 
         float[] palate = PalateClientState.palate();
         if (palate.length == 0) return;
 
         int t1 = LDConfig.SERVER.attunementThresholdT1.get();
-        int t2 = LDConfig.SERVER.attunementThresholdT2.get();
+        int t2 = Math.max(t1, LDConfig.SERVER.attunementThresholdT2.get());
         LDElements[] elements = LDElements.values();
 
         List<String> lines = new ArrayList<>();

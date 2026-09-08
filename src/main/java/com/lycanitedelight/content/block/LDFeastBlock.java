@@ -14,11 +14,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.function.Supplier;
 
@@ -43,8 +47,9 @@ public class LDFeastBlock extends Block {
     private final Supplier<MobEffectInstance> buff;
     private final int nutrition;
     private final float saturation;
+    private final VoxelShape[] shapes = new VoxelShape[MAX_SERVINGS + 1];
 
-    public LDFeastBlock(Properties props, EffectFamily family, boolean cleanse,
+    public LDFeastBlock(String name, Properties props, EffectFamily family, boolean cleanse,
                         Supplier<MobEffectInstance> buff, int nutrition, float saturation) {
         super(props);
         this.family = family;
@@ -52,7 +57,21 @@ public class LDFeastBlock extends Block {
         this.buff = buff;
         this.nutrition = nutrition;
         this.saturation = saturation;
+        for (int servings = 1; servings <= MAX_SERVINGS; servings++) {
+            VoxelShape shape = Shapes.empty();
+            for (var box : FeastGeometry.create(name, servings)) {
+                shape = Shapes.or(shape, Block.box(box.x1(), box.y1(), box.z1(),
+                        box.x2(), box.y2(), box.z2()));
+            }
+            shapes[servings] = shape.optimize();
+        }
         registerDefaultState(defaultBlockState().setValue(SERVINGS, MAX_SERVINGS));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return shapes[state.getValue(SERVINGS)];
     }
 
     @Override

@@ -7,6 +7,10 @@
     {
       "id": "lycanitesdelight:bobeko_chop",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_bobeko_chop",
+      "required": false
     }
   ]
 }

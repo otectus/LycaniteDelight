@@ -9,6 +9,10 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:cooked_jouste_haunch",
+      "required": false
+    },
+    {
       "id": "lycanitesmobs:blood_chili",
       "required": false
     }

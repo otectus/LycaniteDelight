@@ -23,6 +23,18 @@
     {
       "id": "lycanitesdelight:krake_steak",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_ika_tentacle",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_krake_steak",
+      "required": false
     }
   ]
 }

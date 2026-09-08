@@ -13,10 +13,11 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Entity-type bridge tags for Farmer's Delight's feed items (spec §9.2). Adds loyal
- * Lycanites combat pets to {@code farmersdelight:dog_food_users} and rideable Lycanites
- * mounts to {@code farmersdelight:horse_feed_users}, so FD dog food / horse feed can heal
- * and soothe already-owned creatures. Membership is a best guess against the alpha (which
+ * Eligibility tags for Farmer's Delight's feed items (spec §9.2). Loyal Lycanites pets
+ * and rideable mounts are listed in our own namespace, so only our ownership-aware
+ * feeding handler applies dog food / horse feed to them. FD's native handlers check
+ * ownership only for vanilla animal classes and must not receive these memberships.
+ * Membership is a best guess against the alpha (which
  * exposes tame/mount status only in code, not data) and every entry is {@code addOptional},
  * so a renamed/absent creature never fails generation; datapacks retune the lists.
  *
@@ -24,8 +25,6 @@ import java.util.concurrent.CompletableFuture;
  * with Lycanites' own taming flow (spec §9.2 "only where it doesn't conflict with taming").
  */
 public final class LDEntityTypeTagProvider extends TagsProvider<EntityType<?>> {
-    private static final String FD = "farmersdelight";
-
     public LDEntityTypeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                                    ExistingFileHelper efh) {
         super(output, Registries.ENTITY_TYPE, lookup, LycaniteDelight.MOD_ID, efh);
@@ -34,9 +33,9 @@ public final class LDEntityTypeTagProvider extends TagsProvider<EntityType<?>> {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         // Loyal combat pets tamed & fought alongside — eligible for dog food.
-        add(fdTag("dog_food_users"), "maka", "aspid", "warg", "barghest", "kobold", "cinder", "gnekk");
+        add(feedTag("dog_food_users"), "maka", "aspid", "warg", "barghest", "kobold", "cinder", "gnekk");
         // Rideable mounts — eligible for horse feed (heal/soothe, never tame).
-        add(fdTag("horse_feed_users"), "jouste", "yale", "serpix", "tremor", "ventoraptor", "uvaraptor", "zoataur");
+        add(feedTag("horse_feed_users"), "jouste", "yale", "serpix", "tremor", "ventoraptor", "uvaraptor", "zoataur");
     }
 
     private void add(TagKey<EntityType<?>> tag, String... creatures) {
@@ -44,7 +43,7 @@ public final class LDEntityTypeTagProvider extends TagsProvider<EntityType<?>> {
         for (String c : creatures) appender.addOptional(new ResourceLocation("lycanitesmobs", c));
     }
 
-    private static TagKey<EntityType<?>> fdTag(String path) {
-        return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(FD, path));
+    private static TagKey<EntityType<?>> feedTag(String path) {
+        return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(LycaniteDelight.MOD_ID, path));
     }
 }

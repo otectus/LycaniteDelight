@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:bobeko_chop"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_cut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:smelting/cooked_bobeko_chop",
+      "lycanitesdelight:smoking/cooked_bobeko_chop",
+      "lycanitesdelight:campfire_cooking/cooked_bobeko_chop"
+    ]
+  }
+}

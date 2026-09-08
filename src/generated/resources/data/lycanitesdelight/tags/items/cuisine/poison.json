@@ -11,6 +11,10 @@
     {
       "id": "lycanitesdelight:aspid_cutlet",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_aspid_cutlet",
+      "required": false
     }
   ]
 }

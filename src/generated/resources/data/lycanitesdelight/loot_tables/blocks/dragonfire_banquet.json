@@ -10,8 +10,26 @@
       ],
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "lycanitesdelight:dragonfire_banquet"
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "lycanitesdelight:dragonfire_banquet",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "servings": "4"
+                  }
+                }
+              ],
+              "name": "lycanitesdelight:dragonfire_banquet"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:bowl"
+            }
+          ]
         }
       ],
       "rolls": 1.0

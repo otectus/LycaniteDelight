@@ -41,6 +41,46 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:cooked_maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_bobeko_chop",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_arisaur_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_ika_tentacle",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_krake_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_concapede_segment",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_aspid_cutlet",
+      "required": false
+    },
+    {
       "id": "lycanitesdelight:fire_marinated_cut",
       "required": false
     },

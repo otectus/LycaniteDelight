@@ -6,6 +6,7 @@ run-data/
 src/generated/resources/.cache/
 build-*.log
 *.hprof
+__pycache__/
 
 # IDE
 .idea/

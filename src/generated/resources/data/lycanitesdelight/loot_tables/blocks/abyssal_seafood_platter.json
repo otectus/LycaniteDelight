@@ -10,8 +10,26 @@
       ],
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "lycanitesdelight:abyssal_seafood_platter"
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "lycanitesdelight:abyssal_seafood_platter",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "servings": "4"
+                  }
+                }
+              ],
+              "name": "lycanitesdelight:abyssal_seafood_platter"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:bowl"
+            }
+          ]
         }
       ],
       "rolls": 1.0

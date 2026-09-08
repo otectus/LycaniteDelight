@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:aspid_cutlet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_cut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:smelting/cooked_aspid_cutlet",
+      "lycanitesdelight:smoking/cooked_aspid_cutlet",
+      "lycanitesdelight:campfire_cooking/cooked_aspid_cutlet"
+    ]
+  }
+}

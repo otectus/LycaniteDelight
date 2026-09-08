@@ -25,6 +25,11 @@ A keystone **Monster Stock** anchors a web of cooking-pot recipes, including pro
 Delight routes for Lycanites' own legendary foods — Battle Burrito, Seashell Maki, Caecilian
 Ramen, Blood Chili, Tropical Curry, Moss Pie, and Pale Soup.
 
+**🥩 Cuts & Serving Dishes**
+Ten raw and cooked meat pairs share coordinated 16×16 art, with furnace, smoker, and campfire
+recipes for the cooked cuts. Four placeable 3D feasts have matching hitboxes and visible portions
+that disappear as you eat. All 37 food textures follow the same 16×16 style.
+
 **🔥❄ Elemental Marinades**
 Turn a prepared cut into a **Fire**, **Frost**, **Brine**, **Shade**, or **Venom-Cured** cut.
 Marinades make risky meats safe and unlock elemental cuisine.
@@ -72,10 +77,8 @@ Both required mods must be installed. Lycanite Delight adds the connective tissu
 
 ## ✦ Early release notice
 
-This is an early **0.3.0** release. The content and data layer is complete and verified, and every
-mechanic listed above actually runs (`0.1.0` shipped several as non-functional scaffolding). A
-known **upstream** issue in the current Lycanites Mobs alpha prevents dedicated-server boot, so
-server playtesting is still pending — single-player and integrated-server play are unaffected.
-See the changelog and GitHub for details.
+This is an early **0.4.0** release. Build, data generation, recipe validation, and asset validation
+passed; no in-game playtesting was run for this release. A known **upstream** issue in the pinned
+Lycanites Mobs alpha prevents dedicated-server boot. See the changelog and GitHub for details.
 
-**Source & issues:** https://github.com/MythicModder/LycaniteDelight
+**Source & issues:** https://github.com/otectus/LycaniteDelight

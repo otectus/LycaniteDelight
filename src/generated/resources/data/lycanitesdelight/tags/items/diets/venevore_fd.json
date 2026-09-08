@@ -5,6 +5,10 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:cooked_aspid_cutlet",
+      "required": false
+    },
+    {
       "id": "lycanitesdelight:venom_reduction",
       "required": false
     },

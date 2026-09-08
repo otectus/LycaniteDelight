@@ -44,16 +44,21 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
                 ld("maka_ribs"), ld("yale_shank"), ld("bobeko_chop"), ld("arisaur_steak"),
                 ld("jouste_haunch"), ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"),
                 ld("concapede_segment"), ld("aspid_cutlet"),
+                ld("cooked_maka_ribs"), ld("cooked_yale_shank"), ld("cooked_bobeko_chop"), ld("cooked_arisaur_steak"),
+                ld("cooked_jouste_haunch"), ld("cooked_silex_fillet"), ld("cooked_ika_tentacle"), ld("cooked_krake_steak"),
+                ld("cooked_concapede_segment"), ld("cooked_aspid_cutlet"),
                 ld("fire_marinated_cut"), ld("frost_marinated_cut"), ld("water_marinated_cut"),
                 ld("shadow_marinated_cut"), ld("venom_cured_cut"));
 
         // ---- Diet bridges: Farmer's Delight foods mapped by ecology (spec §5.3) ----
         food(LDTags.Diets.CARNIVORE_FD,
                 fd("bacon"), fd("cooked_bacon"), fd("minced_beef"), fd("bacon_sandwich"), fd("pasta_with_meatballs"),
-                ld("maka_ribs"), ld("yale_shank"), ld("bobeko_chop"));
+                ld("maka_ribs"), ld("yale_shank"), ld("bobeko_chop"),
+                ld("cooked_maka_ribs"), ld("cooked_yale_shank"), ld("cooked_bobeko_chop"));
         food(LDTags.Diets.PISCIVORE_FD,
                 fd("fish_stew"), fd("kelp_roll"), fd("kelp_roll_slice"),
-                ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"));
+                ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"),
+                ld("cooked_silex_fillet"), ld("cooked_ika_tentacle"), ld("cooked_krake_steak"));
         food(LDTags.Diets.HERBIVORE_FD,
                 fd("cabbage"), fd("tomato"), fd("onion"), fd("rice"), fd("cabbage_leaf"),
                 fd("mixed_salad"), fd("cabbage_rolls"));
@@ -68,11 +73,11 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
         food(LDTags.Diets.DETRITIVORE_FD,
                 fd("rotten_tomato"), fd("organic_compost"), item("minecraft:rotten_flesh"));
         food(LDTags.Diets.VENEVORE_FD,
-                ld("aspid_cutlet"), ld("venom_reduction"), ld("venom_cured_cut"));
+                ld("aspid_cutlet"), ld("cooked_aspid_cutlet"), ld("venom_reduction"), ld("venom_cured_cut"));
         food(LDTags.Diets.GEOVORE_FD,
                 item("minecraft:amethyst_shard"), item("minecraft:quartz"));
         food(LDTags.Diets.INSECTIVORE_FD,
-                ld("concapede_segment"));
+                ld("concapede_segment"), ld("cooked_concapede_segment"));
 
         // ---- Connect the bridge into Lycanites' real diet system (spec §5.3, §7.3) ----
         // Each lycanitesmobs:diet_* tag *includes* our bridge tag. Tag files merge across
@@ -92,13 +97,14 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
 
         // ---- Cuisine families drive Elemental Attunement (spec §4.2) ----
         food(LDTags.Cuisine.FIRE,   ld("fire_marinated_cut"), ld("emberguard_roast"), lm("blood_chili"), lm("tropical_curry"));
-        food(LDTags.Cuisine.FROST,  ld("frost_marinated_cut"), ld("bobeko_chop"));
+        food(LDTags.Cuisine.FROST,  ld("frost_marinated_cut"), ld("bobeko_chop"), ld("cooked_bobeko_chop"));
         food(LDTags.Cuisine.WATER,  ld("water_marinated_cut"), ld("stormwatch_chowder"), lm("seashell_maki"), lm("caecilian_ramen"),
-                                    ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"));
+                                    ld("silex_fillet"), ld("ika_tentacle"), ld("krake_steak"),
+                                    ld("cooked_silex_fillet"), ld("cooked_ika_tentacle"), ld("cooked_krake_steak"));
         food(LDTags.Cuisine.SHADOW, ld("shadow_marinated_cut"), ld("nightwatch_custard"), lm("pale_soup"));
         // Only edible members: inedible ingredients (venom_reduction, veshoney_glaze) can't
         // be eaten, so they can't build palate and would only mislead in tooltips.
-        food(LDTags.Cuisine.POISON, ld("venom_cured_cut"), ld("plague_doctor_broth"), ld("aspid_cutlet"));
+        food(LDTags.Cuisine.POISON, ld("venom_cured_cut"), ld("plague_doctor_broth"), ld("aspid_cutlet"), ld("cooked_aspid_cutlet"));
         food(LDTags.Cuisine.NATURE, lm("moss_pie"), fd("mixed_salad"), fd("vegetable_soup"), fd("cabbage_rolls"));
         food(LDTags.Cuisine.SWARM,  fd("honey_cookie"), fd("honey_glazed_ham"));
 
@@ -111,7 +117,7 @@ public final class LDDietBridgeProvider extends ItemTagsProvider {
         food(LDTags.Favorites.SILEX,  fd("rice"), item("minecraft:kelp"), fd("fish_stew"));
         food(LDTags.Favorites.IKA,    fd("rice"), item("minecraft:kelp"), fd("kelp_roll"));
         food(LDTags.Favorites.BOBEKO, fd("cabbage"), ld("frost_marinated_cut"));
-        food(LDTags.Favorites.JOUSTE, fd("tomato"), ld("jouste_haunch"), lm("blood_chili"));
+        food(LDTags.Favorites.JOUSTE, fd("tomato"), ld("jouste_haunch"), ld("cooked_jouste_haunch"), lm("blood_chili"));
         food(LDTags.Favorites.VESPID, ld("veshoney_glaze"), item("minecraft:honey_bottle"), fd("honey_cookie"));
     }
 

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "lycanitesdelight:maka_ribs"
+  },
+  "result": "lycanitesdelight:cooked_maka_ribs"
+}

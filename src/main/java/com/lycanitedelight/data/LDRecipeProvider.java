@@ -1,6 +1,7 @@
 package com.lycanitedelight.data;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.lycanitedelight.LycaniteDelight;
 import net.minecraft.data.CachedOutput;
@@ -24,11 +25,15 @@ public final class LDRecipeProvider implements DataProvider {
     private static final String LD = LycaniteDelight.MOD_ID;
 
     private final PackOutput.PathProvider recipes;
+    private final PackOutput.PathProvider advancements;
     private final List<Entry> entries = new ArrayList<>();
+    private final List<Entry> recipeUnlocks = new ArrayList<>();
 
     public LDRecipeProvider(PackOutput output) {
         this.recipes = output.createPathProvider(PackOutput.Target.DATA_PACK, "recipes");
+        this.advancements = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
         buildCutting();
+        buildCookedCuts();
         buildCooking();
     }
 
@@ -88,9 +93,63 @@ public final class LDRecipeProvider implements DataProvider {
     }
 
     // ---------------------------------------------------------------- cooking
+    private void buildCookedCuts() {
+        for (String cut : List.of("maka_ribs", "yale_shank", "bobeko_chop", "arisaur_steak", "jouste_haunch",
+                "silex_fillet", "ika_tentacle", "krake_steak", "concapede_segment", "aspid_cutlet")) {
+            heatCut("smelting", cut, 200);
+            heatCut("smoking", cut, 100);
+            heatCut("campfire_cooking", cut, 600);
+            unlockCookedCut(cut);
+        }
+    }
+
+    private void heatCut(String type, String cut, int time) {
+        JsonObject o = new JsonObject();
+        o.addProperty("type", "minecraft:" + type);
+        o.addProperty("category", "food");
+        o.addProperty("cookingtime", time);
+        o.addProperty("experience", 0.35f);
+        o.add("ingredient", item(ld(cut)));
+        o.addProperty("result", ld("cooked_" + cut));
+        entries.add(new Entry(new ResourceLocation(LD, type + "/cooked_" + cut), o));
+    }
+
+    /** Picking up a raw cut teaches all three cooking methods in the recipe book. */
+    private void unlockCookedCut(String cut) {
+        JsonObject o = new JsonObject();
+        o.addProperty("parent", "minecraft:recipes/root");
+        JsonArray itemIds = new JsonArray();
+        itemIds.add(ld(cut));
+        JsonObject predicate = new JsonObject();
+        predicate.add("items", itemIds);
+        JsonArray items = new JsonArray();
+        items.add(predicate);
+        JsonObject conditions = new JsonObject();
+        conditions.add("items", items);
+        JsonObject trigger = new JsonObject();
+        trigger.addProperty("trigger", "minecraft:inventory_changed");
+        trigger.add("conditions", conditions);
+        JsonObject criteria = new JsonObject();
+        criteria.add("has_raw_cut", trigger);
+        o.add("criteria", criteria);
+        JsonArray requirement = new JsonArray();
+        requirement.add("has_raw_cut");
+        JsonArray requirements = new JsonArray();
+        requirements.add(requirement);
+        o.add("requirements", requirements);
+        JsonArray unlockedRecipes = new JsonArray();
+        for (String type : List.of("smelting", "smoking", "campfire_cooking")) {
+            unlockedRecipes.add(ld(type + "/cooked_" + cut));
+        }
+        JsonObject rewards = new JsonObject();
+        rewards.add("recipes", unlockedRecipes);
+        o.add("rewards", rewards);
+        recipeUnlocks.add(new Entry(new ResourceLocation(LD, "recipes/food/cooked_" + cut), o));
+    }
+
     private void buildCooking() {
         // Keystone stock (spec §17.1) — base for soups, ramen, treats, platters.
-        cooking("monster_stock", 200, 1.0f, "misc", null, ld("monster_stock"), 2,
+        cooking("monster_stock", 200, 1.0f, "misc", "minecraft:bowl", ld("monster_stock"), 2,
                 tag(LD + ":foods/prepared_monster_meat"), item("minecraft:bone"), item(FD + ":onion"));
 
         // The seven hero foods become FD cooking-pot routes (spec §20 item 3). Outputs are the
@@ -100,10 +159,10 @@ public final class LDRecipeProvider implements DataProvider {
                 item(FD + ":wheat_dough"), item(LD + ":elemental_spice"));
 
         cooking("seashell_maki", 200, 1.0f, "meals", null, lm("seashell_maki"), 1,
-                item(FD + ":rice"), item("minecraft:kelp"), item(LD + ":ika_tentacle"), item(LD + ":veshoney_glaze"));
+                item(FD + ":rice"), item("minecraft:kelp"), preparedCut("ika_tentacle"), item(LD + ":veshoney_glaze"));
 
         cooking("caecilian_ramen", 200, 1.0f, "meals", "minecraft:bowl", lm("caecilian_ramen"), 1,
-                item(FD + ":raw_pasta"), item(LD + ":monster_stock"), item(LD + ":silex_fillet"), item("minecraft:egg"));
+                item(FD + ":raw_pasta"), item(LD + ":monster_stock"), preparedCut("silex_fillet"), item("minecraft:egg"));
 
         cooking("blood_chili", 200, 1.0f, "meals", "minecraft:bowl", lm("blood_chili"), 1,
                 item(FD + ":tomato_sauce"), item(FD + ":onion"), item(LD + ":monster_stock"),
@@ -128,7 +187,7 @@ public final class LDRecipeProvider implements DataProvider {
                 tag(LD + ":foods/prepared_monster_meat"), item("minecraft:kelp"), item(LD + ":monster_stock"));
         cooking("shadow_marinated_cut", 200, 0.5f, "misc", null, ld("shadow_marinated_cut"), 1,
                 tag(LD + ":foods/prepared_monster_meat"), item("minecraft:glow_berries"), item(LD + ":monster_stock"));
-        cooking("venom_cured_cut", 200, 0.5f, "misc", "minecraft:bucket", ld("venom_cured_cut"), 1,
+        cooking("venom_cured_cut", 200, 0.5f, "misc", null, ld("venom_cured_cut"), 1,
                 item(LD + ":venom_reduction"), item("minecraft:milk_bucket"), item(LD + ":monster_stock"));
 
         // Event platters (spec §5.8) — cooked ahead of an event, eaten for the counter buff.
@@ -164,7 +223,7 @@ public final class LDRecipeProvider implements DataProvider {
         cooking("dragonfire_banquet", 600, 3.0f, "meals", null, ld("dragonfire_banquet"), 1,
                 item(LD + ":emberguard_roast"), item(LD + ":fire_marinated_cut"), item(LD + ":monster_stock"), item("minecraft:blaze_powder"));
         cooking("abyssal_seafood_platter", 600, 3.0f, "meals", null, ld("abyssal_seafood_platter"), 1,
-                item(LD + ":stormwatch_chowder"), item(LD + ":ika_tentacle"), item(LD + ":krake_steak"), item("minecraft:kelp"));
+                item(LD + ":stormwatch_chowder"), preparedCut("ika_tentacle"), preparedCut("krake_steak"), item("minecraft:kelp"));
         cooking("shadow_supper", 600, 3.0f, "meals", null, ld("shadow_supper"), 1,
                 item(LD + ":nightwatch_custard"), item(LD + ":shadow_marinated_cut"), item(LD + ":monster_stock"), item("minecraft:glow_berries"));
         cooking("lushstone_garden_pie", 600, 3.0f, "meals", null, ld("lushstone_garden_pie"), 1,
@@ -172,13 +231,13 @@ public final class LDRecipeProvider implements DataProvider {
     }
 
     private void cooking(String name, int time, float xp, String tab, String container,
-                         String resultId, int resultCount, JsonObject... ingredients) {
+                         String resultId, int resultCount, JsonElement... ingredients) {
         JsonObject o = new JsonObject();
         o.addProperty("type", FD + ":cooking");
         o.addProperty("cookingtime", time);
         o.addProperty("experience", xp);
         JsonArray ing = new JsonArray();
-        for (JsonObject i : ingredients) ing.add(i);
+        for (JsonElement i : ingredients) ing.add(i);
         o.add("ingredients", ing);
         o.addProperty("recipe_book_tab", tab);
         JsonObject result = new JsonObject();
@@ -197,6 +256,14 @@ public final class LDRecipeProvider implements DataProvider {
     private static String ld(String p) { return LD + ":" + p; }
     private static String lm(String p) { return LM + ":" + p; }
     private static String fd(String p) { return FD + ":" + p; }
+
+    /** One ingredient slot accepts either preparation of the same meat family. */
+    private static JsonArray preparedCut(String cut) {
+        JsonArray alternatives = new JsonArray();
+        alternatives.add(item(ld(cut)));
+        alternatives.add(item(ld("cooked_" + cut)));
+        return alternatives;
+    }
 
     private static JsonObject item(String id) {
         JsonObject o = new JsonObject();
@@ -225,10 +292,10 @@ public final class LDRecipeProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
-        CompletableFuture<?>[] futures = entries.stream()
-                .map(e -> DataProvider.saveStable(output, e.json(), recipes.json(e.id())))
-                .toArray(CompletableFuture[]::new);
-        return CompletableFuture.allOf(futures);
+        List<CompletableFuture<?>> futures = new ArrayList<>();
+        entries.forEach(e -> futures.add(DataProvider.saveStable(output, e.json(), recipes.json(e.id()))));
+        recipeUnlocks.forEach(e -> futures.add(DataProvider.saveStable(output, e.json(), advancements.json(e.id()))));
+        return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
     }
 
     @Override

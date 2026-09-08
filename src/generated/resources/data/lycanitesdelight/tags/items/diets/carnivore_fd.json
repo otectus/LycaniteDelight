@@ -31,6 +31,18 @@
     {
       "id": "lycanitesdelight:bobeko_chop",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_bobeko_chop",
+      "required": false
     }
   ]
 }

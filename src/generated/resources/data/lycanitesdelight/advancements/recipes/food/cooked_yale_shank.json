@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cut": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:yale_shank"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_cut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:smelting/cooked_yale_shank",
+      "lycanitesdelight:smoking/cooked_yale_shank",
+      "lycanitesdelight:campfire_cooking/cooked_yale_shank"
+    ]
+  }
+}

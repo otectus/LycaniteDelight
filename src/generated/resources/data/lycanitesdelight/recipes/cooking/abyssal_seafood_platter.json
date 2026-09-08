@@ -6,12 +6,22 @@
     {
       "item": "lycanitesdelight:stormwatch_chowder"
     },
-    {
-      "item": "lycanitesdelight:ika_tentacle"
-    },
-    {
-      "item": "lycanitesdelight:krake_steak"
-    },
+    [
+      {
+        "item": "lycanitesdelight:ika_tentacle"
+      },
+      {
+        "item": "lycanitesdelight:cooked_ika_tentacle"
+      }
+    ],
+    [
+      {
+        "item": "lycanitesdelight:krake_steak"
+      },
+      {
+        "item": "lycanitesdelight:cooked_krake_steak"
+      }
+    ],
     {
       "item": "minecraft:kelp"
     }

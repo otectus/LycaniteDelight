@@ -3,6 +3,10 @@
     {
       "id": "lycanitesdelight:concapede_segment",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_concapede_segment",
+      "required": false
     }
   ]
 }

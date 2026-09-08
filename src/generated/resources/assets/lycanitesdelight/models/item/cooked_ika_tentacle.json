@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lycanitesdelight:item/cooked_ika_tentacle"
+  }
+}

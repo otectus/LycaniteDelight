@@ -2,6 +2,7 @@ package com.lycanitedelight.registry;
 
 import com.lycanitedelight.LycaniteDelight;
 import com.lycanitedelight.content.food.EffectFamily;
+import com.lycanitedelight.content.food.LDBowlFoodItem;
 import com.lycanitedelight.content.food.LDPlatterItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -15,8 +16,8 @@ import java.util.function.Supplier;
 
 /**
  * Ingredient and food items (spec §6.1). First-release set. Broad equivalence is
- * carried by tags (LDTags), so we mint one prepared cut per meat family rather than
- * a unique slice for every meat (§6.1).
+ * carried by tags (LDTags), with one prepared cut per meat family in raw and cooked
+ * form rather than a unique slice for every meat (§6.1).
  */
 public final class LDItems {
     private LDItems() {}
@@ -36,10 +37,22 @@ public final class LDItems {
     public static final RegistryObject<Item> CONCAPEDE_SEGMENT = cut("concapede_segment", 3, 0.2f);
     public static final RegistryObject<Item> ASPID_CUTLET      = cut("aspid_cutlet", 4, 0.3f);
 
+    // Simple cooked cuts: vanilla-scale meals, also usable in prepared-meat recipes.
+    public static final RegistryObject<Item> COOKED_MAKA_RIBS         = cut("cooked_maka_ribs", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_YALE_SHANK        = cut("cooked_yale_shank", 6, 0.8f);
+    public static final RegistryObject<Item> COOKED_BOBEKO_CHOP       = cut("cooked_bobeko_chop", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_ARISAUR_STEAK     = cut("cooked_arisaur_steak", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_JOUSTE_HAUNCH     = cut("cooked_jouste_haunch", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_SILEX_FILLET      = cut("cooked_silex_fillet", 6, 0.8f);
+    public static final RegistryObject<Item> COOKED_IKA_TENTACLE      = cut("cooked_ika_tentacle", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_KRAKE_STEAK       = cut("cooked_krake_steak", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_CONCAPEDE_SEGMENT = cut("cooked_concapede_segment", 5, 0.6f);
+    public static final RegistryObject<Item> COOKED_ASPID_CUTLET      = cut("cooked_aspid_cutlet", 6, 0.6f);
+
     // ---- Base culinary ingredients ----
     /** Keystone ingredient (§6.1, §17.1): base for soups, ramen, treats, platters, antidotes. */
     public static final RegistryObject<Item> MONSTER_STOCK = REGISTRY.register("monster_stock",
-            () -> new Item(new Item.Properties().stacksTo(16).food(
+            () -> new LDBowlFoodItem(new Item.Properties().stacksTo(16).food(
                     new FoodProperties.Builder().nutrition(4).saturationMod(0.4f).build())));
 
     /** Risky venom concentrate — must be neutralised before eating (§5.10, §17.3). Not food. */
@@ -91,6 +104,8 @@ public final class LDItems {
     public static final Supplier<RegistryObject<Item>[]> ALL = () -> new RegistryObject[]{
             MAKA_RIBS, YALE_SHANK, BOBEKO_CHOP, ARISAUR_STEAK, JOUSTE_HAUNCH,
             SILEX_FILLET, IKA_TENTACLE, KRAKE_STEAK, CONCAPEDE_SEGMENT, ASPID_CUTLET,
+            COOKED_MAKA_RIBS, COOKED_YALE_SHANK, COOKED_BOBEKO_CHOP, COOKED_ARISAUR_STEAK, COOKED_JOUSTE_HAUNCH,
+            COOKED_SILEX_FILLET, COOKED_IKA_TENTACLE, COOKED_KRAKE_STEAK, COOKED_CONCAPEDE_SEGMENT, COOKED_ASPID_CUTLET,
             MONSTER_STOCK, VENOM_REDUCTION, VESHONEY_GLAZE, ELEMENTAL_SPICE,
             FIRE_MARINATED_CUT, FROST_MARINATED_CUT, WATER_MARINATED_CUT, SHADOW_MARINATED_CUT, VENOM_CURED_CUT,
             EMBERGUARD_ROAST, STORMWATCH_CHOWDER, NIGHTWATCH_CUSTARD, PLAGUE_DOCTOR_BROTH

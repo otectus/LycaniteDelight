@@ -15,11 +15,13 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.GameRules;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -104,11 +106,12 @@ public final class LDButcheryDropHandler {
         return new ResourceLocation("lycanitesmobs", creature);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!LDConfig.SERVER.enableButcheryLoot.get()) return;
         LivingEntity mob = event.getEntity();
         if (mob.level().isClientSide) return;
+        if (!mob.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) return;
         // Direct melee credit only — an arrow or pet kill while holding a knife is not butchery.
         if (!(event.getSource().getDirectEntity() instanceof ServerPlayer player)
                 || player instanceof FakePlayer) return;

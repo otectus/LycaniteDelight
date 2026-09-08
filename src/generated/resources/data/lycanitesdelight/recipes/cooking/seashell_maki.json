@@ -9,9 +9,14 @@
     {
       "item": "minecraft:kelp"
     },
-    {
-      "item": "lycanitesdelight:ika_tentacle"
-    },
+    [
+      {
+        "item": "lycanitesdelight:ika_tentacle"
+      },
+      {
+        "item": "lycanitesdelight:cooked_ika_tentacle"
+      }
+    ],
     {
       "item": "lycanitesdelight:veshoney_glaze"
     }

@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 final class CTButcheryToggleAction implements IUndoableAction {
     private final ResourceLocation creatureId;
     private final boolean disable;
+    private boolean previousDisabled;
 
     CTButcheryToggleAction(ResourceLocation creatureId, boolean disable) {
         this.creatureId = creatureId;
@@ -20,12 +21,13 @@ final class CTButcheryToggleAction implements IUndoableAction {
 
     @Override
     public void apply() {
+        previousDisabled = LDButcheryDropHandler.isCreatureDisabled(creatureId);
         LDButcheryDropHandler.setCreatureDisabled(creatureId, disable);
     }
 
     @Override
     public void undo() {
-        LDButcheryDropHandler.setCreatureDisabled(creatureId, !disable);
+        LDButcheryDropHandler.setCreatureDisabled(creatureId, previousDisabled);
     }
 
     @Override

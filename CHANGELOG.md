@@ -5,6 +5,39 @@ All notable changes to **Lycanite Delight** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-09-08
+
+Food art and feast refresh, cooked prepared cuts, and gameplay correctness fixes.
+Build, data generation, recipe validation, and asset validation passed; no in-game playtesting was run.
+
+### Added
+
+- Ten cooked prepared cuts with furnace, smoker, and campfire recipes and recipe-book unlocks.
+- Four detailed feast models with four visible serving states and matching collision/hit shapes.
+- Asset validation, reproducible texture/model previews, and texture provenance and generation prompts.
+
+### Changed
+
+- Used all 20 supplied 16×16 textures unchanged for the ten raw and cooked cut pairs.
+- Generated 17 coordinated replacements for the remaining food artwork: 13 item sprites and four
+  feast atlases. All 37 food textures are 16×16.
+- Prepared-meat and seafood recipes accept the corresponding cooked cuts; diet/cuisine tags include them.
+- Pinned build plugins to fixed versions for reproducible dependency resolution.
+
+### Fixed
+
+- Breaking and replacing a partly eaten feast no longer restores all of its servings.
+- Monster stock and bowl dishes return their bowls when eaten or used as ingredients; stock requires a bowl.
+- Pet feeding checks Lycanites ownership, diets, eligibility, and independent feature toggles, returns
+  containers, and uses local eligibility tags so Farmer's Delight cannot bypass these checks.
+- Unlit stoves no longer count as kitchen heat; kitchen caches reset across dimensions and logout.
+- Attunement HUD data clears on disconnect and respects the feature toggle.
+- Knife butchery respects `doMobLoot`; CraftTweaker undo restores the previous toggle state.
+- The declared Lycanites version range accepts the pinned alpha release.
+- Recipe-ID validation checks item tags on Windows and string results in furnace-style recipes.
+- Removed the extra bucket requirement when extracting venom-cured cuts from the cooking pot.
+- Java compilation, resource filtering, and mod metadata consistently use UTF-8 on Windows.
+
 ## [0.3.0] - 2026-07-12
 
 Roadmap build-out: the remaining deferred/planned systems land as a feature release. Item and
@@ -226,7 +259,8 @@ First release. Targets Minecraft 1.20.1 / Forge 47.2.20 / Java 17, against Lycan
 - Lycanites loot-table paths used by the butchery loot modifiers are a best guess against the
   alpha; a mismatch is non-fatal (the modifier simply does not fire for that creature).
 
-[0.3.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/MythicModder/LycaniteDelight/releases/tag/v0.1.0
+[0.4.0]: https://github.com/otectus/LycaniteDelight/compare/v0.3.0...main
+[0.3.0]: https://github.com/otectus/LycaniteDelight/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/otectus/LycaniteDelight/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/otectus/LycaniteDelight/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/otectus/LycaniteDelight/releases/tag/v0.1.0

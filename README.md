@@ -33,6 +33,11 @@ world throws at you next — then go hunt again. Lycanite Delight builds every e
   Emberguard Roast (Fire Resistance), Stormwatch Chowder (Water Breathing), Nightwatch Custard
   (Night Vision), Plague Doctor's Broth (cleanses poison/wither + Regeneration). Buffs run on a
   shared cooldown; eating returns the bowl.
+- **Raw and cooked cuts** — ten matched meat pairs, with furnace, smoker, and campfire recipes.
+  Existing prepared-cut recipes accept the cooked cuts too; the original raw item IDs are preserved.
+- **Serving dishes** — four distinct 3D feasts with matching hitboxes and four visible portions.
+  Eating removes a portion. Breaking an untouched feast returns it; breaking a partial feast returns
+  a bowl, so placing it again cannot refill the food. All food textures use a consistent 16×16 style.
 - **Diet & ecology bridges** — Farmer's Delight crops and meals become valid food for all ten
   Lycanites diets through auditable bridge tags, plus per-creature favorite-food tags.
 - **Advancements** — Field Dressing, Stockmaker, Elemental Palate, and Set the Table guide the loop.
@@ -68,24 +73,26 @@ content mod.
 
 1. Install Forge 47.2.20+ for Minecraft 1.20.1.
 2. Drop Lycanites Mobs (1.20.1) and Farmer's Delight `1.3.2` into your `mods/` folder.
-3. Drop `lycanitesdelight-1.20.1-0.3.0.jar` in alongside them.
+3. Drop `lycanitesdelight-1.20.1-0.4.0.jar` in alongside them.
 4. Launch. Recipes appear in JEI/EMI; server behavior is tunable in `config/lycanitesdelight-server.toml`.
 
 ## Status
 
-**This is an early (`0.3.0`) release.** The content and data layer is complete and verified,
-and every runtime mechanic the mod advertises now actually runs (`0.1.0` shipped several as
-non-functional scaffolding — see [`CHANGELOG.md`](CHANGELOG.md)). All item and registry ids are
-unchanged from `0.1.0`, so existing worlds are safe.
+**This is an early (`0.4.0`) release.** It refreshes all food art, adds ten cooked cuts, and reworks
+the four placeable feasts with visible portions. Existing item and registry IDs are preserved.
+See [`CHANGELOG.md`](CHANGELOG.md) for the gameplay fixes and earlier releases.
 
-Verified green on every build: `./gradlew build` (compile) + `./gradlew runData` (datagen) +
-`python3 tools/validate_recipe_ids.py` (no missing references — 71 data files, 89 item ids).
+Passed build and data checks: `./gradlew build`, `./gradlew runData`,
+`python3 tools/validate_recipe_ids.py`, and `python3 tools/validate_assets.py`.
+No in-game playtesting was run for this release.
+The asset checker verifies every texture's 16×16 dimensions, local model/texture references,
+UV and geometry bounds, and the four distinct serving states for each feast.
+See [the art notes and previews](docs/art/README.md) for the texture source map and visual review.
 
 **Known upstream limitation.** Lycanites Mobs `0.0.9-alpha` crashes during mod construction on
 a **dedicated server** (it loads a client-only class on the server dist). This aborts before our
-data loads, so dedicated-server playtesting is blocked until the alpha is patched; single-player
-and integrated-server behavior is unaffected. The data layer (recipes, tags, advancements) is
-schema-validated against Farmer's Delight's own working recipes.
+data loads, so dedicated-server playtesting is blocked until the alpha is patched. The data layer
+(recipes, tags, advancements) is schema-validated against Farmer's Delight's own working recipes.
 
 ## Building from source
 
@@ -97,6 +104,7 @@ Build them from the sibling repos first:
 ./gradlew build              # compiles + jars Lycanite Delight  -> build/libs/
 ./gradlew runData            # regenerates data/assets into src/generated/resources
 python3 tools/validate_recipe_ids.py   # asserts no recipe references a missing item
+python3 tools/validate_assets.py       # verifies 16x16 art, model references, UVs and serving states
 ```
 
 `build-deps.sh` checks out `LycanitesMobs@1.20.1-dev` and `FarmersDelight@1.20` into throwaway
@@ -149,5 +157,6 @@ redistributed in this repository.
 - **Farmer's Delight** by vectorwing — the cutting board, cooking pot, and culinary framework.
 
 Original code and assets in this repository © 2026 MythicModder. All rights reserved unless a
-`LICENSE` file states otherwise. Item textures are derived recolors/composites of the required
-mods' assets for in-development placeholder use.
+`LICENSE` file states otherwise. The current meat textures were supplied by the project owner;
+the remaining food art was generated with the built-in image generator using those sprites as
+the style reference. See [art provenance](docs/art/README.md) for the exact mappings and prompts.

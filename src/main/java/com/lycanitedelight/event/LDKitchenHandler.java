@@ -5,12 +5,15 @@ import com.lycanitedelight.config.LDConfig;
 import com.lycanitedelight.registry.LDEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -36,7 +39,7 @@ public final class LDKitchenHandler {
     private static final int RADIUS = 4;
     private static final int CACHE_TTL = 40; // ticks (~2s)
 
-    private record CacheEntry(long pos, long expiry, boolean kitchen) {}
+    private record CacheEntry(ResourceKey<Level> dimension, long pos, long expiry, boolean kitchen) {}
     private static final Map<UUID, CacheEntry> CACHE = new ConcurrentHashMap<>();
 
     @SubscribeEvent
@@ -53,11 +56,22 @@ public final class LDKitchenHandler {
         BlockPos center = p.blockPosition();
         CacheEntry cached = CACHE.get(p.getUUID());
         long now = p.level().getGameTime();
-        if (cached != null && cached.pos == center.asLong() && now < cached.expiry) return cached.kitchen;
+        if (cached != null && cached.dimension.equals(p.level().dimension())
+                && cached.pos == center.asLong() && now < cached.expiry) return cached.kitchen;
 
         boolean result = scan(p.level(), center);
-        CACHE.put(p.getUUID(), new CacheEntry(center.asLong(), now + CACHE_TTL, result));
+        CACHE.put(p.getUUID(), new CacheEntry(p.level().dimension(), center.asLong(), now + CACHE_TTL, result));
         return result;
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        CACHE.remove(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        CACHE.clear();
     }
 
     private static boolean scan(Level level, BlockPos center) {
@@ -75,8 +89,7 @@ public final class LDKitchenHandler {
                     switch (id.toString()) {
                         case "farmersdelight:cooking_pot" -> pot = true;
                         case "farmersdelight:cutting_board" -> board = true;
-                        case "farmersdelight:stove" -> heat = true;
-                        case "minecraft:campfire", "minecraft:soul_campfire" -> {
+                        case "farmersdelight:stove", "minecraft:campfire", "minecraft:soul_campfire" -> {
                             if (state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT)) heat = true;
                         }
                         case "minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel" -> storage = true;

@@ -44,6 +44,7 @@ public final class LDBlocks {
     private static RegistryObject<Block> feast(String name, EffectFamily family, boolean cleanse,
                                                Supplier<MobEffectInstance> buff, int nutrition, float saturation) {
         RegistryObject<Block> block = REGISTRY.register(name, () -> new LDFeastBlock(
+                name,
                 BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN)
                         .strength(0.5f).sound(SoundType.WOOL).noOcclusion(),
                 family, cleanse, buff, nutrition, saturation));
