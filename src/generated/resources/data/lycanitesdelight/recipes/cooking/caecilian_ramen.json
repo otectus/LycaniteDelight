@@ -14,10 +14,16 @@
     },
     [
       {
-        "item": "lycanitesdelight:silex_fillet"
+        "item": "lycanitesdelight:krake_steak"
       },
       {
-        "item": "lycanitesdelight:cooked_silex_fillet"
+        "item": "lycanitesdelight:cooked_krake_steak"
+      },
+      {
+        "item": "lycanitesmobs:raw_krake_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_krake_meat"
       }
     ],
     {

@@ -7,7 +7,7 @@
       "item": "lycanitesdelight:monster_stock"
     },
     {
-      "tag": "lycanitesdelight:foods/raw_insect_meat"
+      "tag": "lycanitesdelight:foods/insect_meats"
     },
     {
       "item": "minecraft:honey_bottle"
@@ -15,6 +15,7 @@
   ],
   "recipe_book_tab": "misc",
   "result": {
+    "count": 2,
     "item": "lycanitesmobs:treat_insect"
   }
 }

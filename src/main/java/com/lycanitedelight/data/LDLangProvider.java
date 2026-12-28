@@ -8,8 +8,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.LanguageProvider;
 
 /**
- * en_us strings (spec §12.4). Also emits the dark-culinary flavor lines (§3) that
- * the client tooltip handler renders — kept in lang so they stay translatable.
+ * en_us strings (spec §12.4). Also emits the dark-culinary flavor lines (§3), buff lines,
+ * diet labels, HUD labels, and advancements.
  */
 public final class LDLangProvider extends LanguageProvider {
     public LDLangProvider(PackOutput output) {
@@ -32,6 +32,8 @@ public final class LDLangProvider extends LanguageProvider {
         add(LDItems.KRAKE_STEAK.get(), "Raw Krake Steak");
         add(LDItems.CONCAPEDE_SEGMENT.get(), "Raw Concapede Segment");
         add(LDItems.ASPID_CUTLET.get(), "Raw Aspid Cutlet");
+        add(LDItems.CHUPACABRA_FLANK.get(), "Raw Chupacabra Flank");
+        add(LDItems.KATHOGA_LOIN.get(), "Raw Kathoga Loin");
         add(LDItems.COOKED_MAKA_RIBS.get(), "Cooked Maka Ribs");
         add(LDItems.COOKED_YALE_SHANK.get(), "Cooked Yale Shank");
         add(LDItems.COOKED_BOBEKO_CHOP.get(), "Cooked Bobeko Chop");
@@ -42,6 +44,9 @@ public final class LDLangProvider extends LanguageProvider {
         add(LDItems.COOKED_KRAKE_STEAK.get(), "Cooked Krake Steak");
         add(LDItems.COOKED_CONCAPEDE_SEGMENT.get(), "Cooked Concapede Segment");
         add(LDItems.COOKED_ASPID_CUTLET.get(), "Cooked Aspid Cutlet");
+        add(LDItems.COOKED_CHUPACABRA_FLANK.get(), "Cooked Chupacabra Flank");
+        add(LDItems.COOKED_KATHOGA_LOIN.get(), "Cooked Kathoga Loin");
+        add(LDItems.COOKED_CEPHIGNIS_FILLET.get(), "Cooked Cephignis Fillet");
         add(LDItems.MONSTER_STOCK.get(), "Monster Stock");
         add(LDItems.VENOM_REDUCTION.get(), "Venom Reduction");
         add(LDItems.VESHONEY_GLAZE.get(), "Veshoney Glaze");
@@ -58,6 +63,8 @@ public final class LDLangProvider extends LanguageProvider {
         flavor("krake_steak", "A slab from something the deep should have kept. Hearty, if you dare.");
         flavor("concapede_segment", "Chitin and meat in one. Crack it, skewer it, try not to think.");
         flavor("aspid_cutlet", "Venom pools in the marbling. Neutralize it, or it neutralizes you.");
+        flavor("chupacabra_flank", "Dark, iron-rich meat torn from a cave-stalker. Sear it well before the shadows stir.");
+        flavor("kathoga_loin", "Heavy demonic pork humming with wither. Only steady fire keeps the rot at bay.");
         flavor("cooked_maka_ribs", "Seared edges and a tender center. Nothing left to fear but the last bite.");
         flavor("cooked_yale_shank", "Slow heat softens the highland muscle. A hearty end to a hard climb.");
         flavor("cooked_bobeko_chop", "Golden fat over crisp meat. The frost finally gives way to the fire.");
@@ -68,6 +75,9 @@ public final class LDLangProvider extends LanguageProvider {
         flavor("cooked_krake_steak", "Thick, smoky, and surprisingly tender. A small victory over the deep.");
         flavor("cooked_concapede_segment", "Crack the toasted shell for the morsel within. Mind the crunch.");
         flavor("cooked_aspid_cutlet", "Sizzling marbling and a sharp, earthy bite. Best served straight from the fire.");
+        flavor("cooked_chupacabra_flank", "Charred lean strips with a coppery finish. Warmth drives the cave-chill out.");
+        flavor("cooked_kathoga_loin", "Smoked over fierce embers until rich and clean. Dense meat for a hard fight.");
+        flavor("cooked_cephignis_fillet", "Flaky magma-fish already seared by its own element. Spicy straight from the board.");
         flavor("monster_stock", "Rendered from bone and beast. The base of every brave kitchen.");
         flavor("venom_reduction", "Concentrated toxin, reduced to a bead. Not food. Not yet.");
         flavor("veshoney_glaze", "Hive-sweet and faintly wrong. It makes the monstrous palatable.");
@@ -100,17 +110,43 @@ public final class LDLangProvider extends LanguageProvider {
         add("tooltip.lycanitesdelight.palate.frost", "Builds Frost palate — resists freezing when attuned");
         add("tooltip.lycanitesdelight.palate.water", "Builds Tide palate — resists drowning when attuned");
         add("tooltip.lycanitesdelight.palate.shadow", "Builds Shade palate — resists withering when attuned");
-        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate — shrugs off poison when attuned");
+        add("tooltip.lycanitesdelight.palate.poison", "Builds Toxin palate — resists acid/ooze and shrugs off poison when attuned");
         add("tooltip.lycanitesdelight.palate.nature", "Builds Verdant palate — slowly mends wounds when attuned");
         add("tooltip.lycanitesdelight.palate.swarm", "Builds Hive palate — resists stings when attuned");
         add("tooltip.lycanitesdelight.quality.prime", "Prime cut");
         add("tooltip.lycanitesdelight.quality.pristine", "Pristine cut");
 
-        // Event-platter counter-buff hints (spec §5.2) — rendered when showEventFoodHints.
+        // Attunement HUD labels (rendered by LDAttunementOverlay).
+        add("hud.lycanitesdelight.palate.fire", "Fire");
+        add("hud.lycanitesdelight.palate.frost", "Frost");
+        add("hud.lycanitesdelight.palate.water", "Tide");
+        add("hud.lycanitesdelight.palate.shadow", "Shade");
+        add("hud.lycanitesdelight.palate.poison", "Toxin");
+        add("hud.lycanitesdelight.palate.nature", "Verdant");
+        add("hud.lycanitesdelight.palate.swarm", "Hive");
+
+        // Diet tooltip strings (rendered by LDTooltipHandler when showDietTooltips is true).
+        add("tooltip.lycanitesdelight.diets", "Creature diet: %s");
+        add("tooltip.lycanitesdelight.diet.carnivore", "Carnivore");
+        add("tooltip.lycanitesdelight.diet.piscivore", "Piscivore");
+        add("tooltip.lycanitesdelight.diet.herbivore", "Herbivore");
+        add("tooltip.lycanitesdelight.diet.fungivore", "Fungivore");
+        add("tooltip.lycanitesdelight.diet.frugivore", "Frugivore");
+        add("tooltip.lycanitesdelight.diet.exudativore", "Exudativore");
+        add("tooltip.lycanitesdelight.diet.detritivore", "Detritivore");
+        add("tooltip.lycanitesdelight.diet.venevore", "Venevore");
+        add("tooltip.lycanitesdelight.diet.geovore", "Geovore");
+        add("tooltip.lycanitesdelight.diet.insectivore", "Insectivore");
+
+        // Event-platter & feast counter-buff hints (spec §5.2) — rendered when showEventFoodHints.
         add("tooltip.lycanitesdelight.emberguard_roast.buff", "Feast buff: Fire Resistance (4:00)");
         add("tooltip.lycanitesdelight.stormwatch_chowder.buff", "Feast buff: Water Breathing (4:00)");
         add("tooltip.lycanitesdelight.nightwatch_custard.buff", "Feast buff: Night Vision (4:00)");
         add("tooltip.lycanitesdelight.plague_doctor_broth.buff", "Feast buff: cleanses poison and wither, brief Regeneration");
+        add("tooltip.lycanitesdelight.dragonfire_banquet.buff", "Feast buff: Fire Resistance (4:00) per serving");
+        add("tooltip.lycanitesdelight.abyssal_seafood_platter.buff", "Feast buff: Water Breathing (4:00) per serving");
+        add("tooltip.lycanitesdelight.shadow_supper.buff", "Feast buff: Night Vision (4:00) per serving");
+        add("tooltip.lycanitesdelight.lushstone_garden_pie.buff", "Feast buff: Absorption (2:00) per serving");
 
         // Favorite-food hints (spec §17.5) — rendered when showCreatureFoodHints.
         add("tooltip.lycanitesdelight.favorite.maka", "A favorite food of Makas");
@@ -123,7 +159,7 @@ public final class LDLangProvider extends LanguageProvider {
 
         // Advancements (spec §13).
         add("advancements.lycanitesdelight.field_dressing.title", "Field Dressing");
-        add("advancements.lycanitesdelight.field_dressing.description", "Butcher a monster's raw meat into a prepared cut on the cutting board");
+        add("advancements.lycanitesdelight.field_dressing.description", "Butcher a monster's meat into a prepared cut on the cutting board");
         add("advancements.lycanitesdelight.stockmaker.title", "Stockmaker");
         add("advancements.lycanitesdelight.stockmaker.description", "Render bone and beast into Monster Stock, the base of every brave kitchen");
         add("advancements.lycanitesdelight.elemental_palate.title", "Elemental Palate");
@@ -137,9 +173,13 @@ public final class LDLangProvider extends LanguageProvider {
 
         // Feast blocks (spec §6.3).
         add(LDBlocks.DRAGONFIRE_BANQUET.get(), "Dragonfire Banquet");
+        flavor("dragonfire_banquet", "Glazed roasts laid out in four. One table stands between the kitchen and the fire.");
         add(LDBlocks.ABYSSAL_SEAFOOD_PLATTER.get(), "Abyssal Seafood Platter");
+        flavor("abyssal_seafood_platter", "Silex, ika, and kelp arranged cold on ceramic. A feast for storm-tossed hands.");
         add(LDBlocks.SHADOW_SUPPER.get(), "Shadow Supper");
+        flavor("shadow_supper", "Dark mushrooms and glow-custard in four portions. Eat before the lights go out.");
         add(LDBlocks.LUSHSTONE_GARDEN_PIE.get(), "Lushstone Garden Pie");
+        flavor("lushstone_garden_pie", "Lattice crust over savory greens and roots. Four slices of quiet courage.");
     }
 
     private void flavor(String item, String text) {

@@ -6,6 +6,7 @@ import com.lycanitedelight.registry.LDElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
@@ -17,17 +18,12 @@ import java.util.List;
  * value and tier, reading the client cache pushed by the server ({@link PalateClientState}).
  * Tiers use the server thresholds, which Forge syncs to the client. Toggle + corner are client
  * config ({@code enableAttunementHud}, {@code attunementHudAnchor}).
- *
- * <p>Client-unverified in CI (no client runs here) — compile + review only.
  */
 public final class LDAttunementOverlay implements IGuiOverlay {
     public static final LDAttunementOverlay INSTANCE = new LDAttunementOverlay();
 
     private static final int PAD = 4;
     private static final int LINE = 10;
-
-    /** Short palate names matching the tooltip vocabulary, in LDElements order. */
-    private static final String[] LABELS = {"Fire", "Frost", "Tide", "Shade", "Toxin", "Verdant", "Hive"};
 
     private LDAttunementOverlay() {}
 
@@ -49,10 +45,11 @@ public final class LDAttunementOverlay implements IGuiOverlay {
         List<Integer> colors = new ArrayList<>();
         for (int i = 0; i < elements.length && i < palate.length; i++) {
             float v = palate[i];
-            if (v <= 0f) continue;
+            int display = Math.round(v);
+            if (display <= 0) continue;
             int tier = v >= t2 ? 2 : v >= t1 ? 1 : 0;
-            String label = i < LABELS.length ? LABELS[i] : elements[i].id;
-            lines.add(label + " " + (int) v + (tier > 0 ? " (T" + tier + ")" : ""));
+            String label = I18n.get("hud.lycanitesdelight.palate." + elements[i].id);
+            lines.add(label + " " + display + (tier > 0 ? " (T" + tier + ")" : ""));
             colors.add(tier >= 2 ? 0xFFD700 : tier == 1 ? 0xFFFF55 : 0xAAAAAA);
         }
         if (lines.isEmpty()) return;

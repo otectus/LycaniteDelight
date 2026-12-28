@@ -1,19 +1,95 @@
 {
   "values": [
     {
-      "id": "lycanitesmobs:jouste",
+      "id": "lycanitesmobs:barghest",
       "required": false
     },
     {
-      "id": "lycanitesmobs:yale",
+      "id": "lycanitesmobs:cockatrice",
       "required": false
     },
     {
-      "id": "lycanitesmobs:serpix",
+      "id": "lycanitesmobs:epion",
       "required": false
     },
     {
-      "id": "lycanitesmobs:tremor",
+      "id": "lycanitesmobs:erepede",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:eyewig",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:feradon",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:grell",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:ignibus",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:ioray",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:kathoga",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:malwrath",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:maug",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:morock",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:naxiris",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:quetzodracl",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raiko",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:roa",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:roc",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:salamander",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:shade",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:stryder",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:thresher",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:uvaraptor",
       "required": false
     },
     {
@@ -21,7 +97,7 @@
       "required": false
     },
     {
-      "id": "lycanitesmobs:uvaraptor",
+      "id": "lycanitesmobs:warg",
       "required": false
     },
     {

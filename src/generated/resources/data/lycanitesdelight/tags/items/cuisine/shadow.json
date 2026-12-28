@@ -9,7 +9,27 @@
       "required": false
     },
     {
-      "id": "lycanitesmobs:pale_soup",
+      "id": "lycanitesdelight:shadow_supper",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:krake_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_krake_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:caecilian_ramen",
       "required": false
     }
   ]

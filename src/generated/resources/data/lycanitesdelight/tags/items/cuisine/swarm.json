@@ -1,6 +1,26 @@
 {
   "values": [
     {
+      "id": "lycanitesdelight:concapede_segment",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_concapede_segment",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:amber_cake",
+      "required": false
+    },
+    {
       "id": "farmersdelight:honey_cookie",
       "required": false
     },

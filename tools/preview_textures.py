@@ -6,27 +6,37 @@ import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXTURES = ROOT / "src/main/resources/assets/lycanitesdelight/textures/item"
-CUTS = ["arisaur_steak", "aspid_cutlet", "bobeko_chop", "concapede_segment", "ika_tentacle",
-        "jouste_haunch", "krake_steak", "maka_ribs", "silex_fillet", "yale_shank"]
+RAW_CUTS = [
+    "arisaur_steak", "aspid_cutlet", "bobeko_chop", "chupacabra_flank",
+    "concapede_segment", "ika_tentacle", "jouste_haunch", "kathoga_loin",
+    "krake_steak", "maka_ribs", "silex_fillet", "yale_shank",
+]
+COOKED_CUTS = ["cooked_" + name for name in RAW_CUTS] + ["cooked_cephignis_fillet"]
 GROUPS = [
-    ("RAW CUTS  /  supplied artwork", CUTS),
-    ("COOKED CUTS  /  supplied artwork", ["cooked_" + name for name in CUTS]),
-    ("INGREDIENTS & MARINADES  /  new artwork", ["monster_stock", "venom_reduction", "veshoney_glaze",
-        "elemental_spice", "fire_marinated_cut", "frost_marinated_cut", "water_marinated_cut",
-        "shadow_marinated_cut", "venom_cured_cut"]),
-    ("EVENT DISHES  /  new artwork", ["emberguard_roast", "stormwatch_chowder", "nightwatch_custard", "plague_doctor_broth"]),
+    ("RAW CUTS  /  12 species", RAW_CUTS),
+    ("COOKED CUTS  /  12 pairs + cephignis", COOKED_CUTS),
+    ("INGREDIENTS & MARINADES", [
+        "monster_stock", "venom_reduction", "veshoney_glaze", "elemental_spice",
+        "fire_marinated_cut", "frost_marinated_cut", "water_marinated_cut",
+        "shadow_marinated_cut", "venom_cured_cut",
+    ]),
+    ("EVENT DISHES", [
+        "emberguard_roast", "stormwatch_chowder", "nightwatch_custard", "plague_doctor_broth",
+    ]),
 ]
 
 
 def render():
-    canvas = Image.new("RGB", (1080, 730), "#272223")
+    max_cols = max(len(names) for _, names in GROUPS)
+    width = 48 + max_cols * 104
+    canvas = Image.new("RGB", (width, 730), "#272223")
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.load_default()
     draw.text((24, 19), "LYCANITE DELIGHT  /  FOOD TEXTURES", fill="#efdfbd", font=font)
     draw.text((24, 38), "Actual 16 x 16 assets, enlarged 5x without smoothing", fill="#bda98b", font=font)
     for row, (heading, names) in enumerate(GROUPS):
         top = 74 + row * 160
-        draw.line((24, top, 1056, top), fill="#4a3931")
+        draw.line((24, top, width - 24, top), fill="#4a3931")
         draw.text((24, top + 10), heading, fill="#d6ad77", font=font)
         for col, name in enumerate(names):
             x = 24 + col * 104

@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_silex_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_silex_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_ika_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_ika_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_cephignis_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:ika_tentacle",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_ika_tentacle",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_cephignis_fillet",
+      "required": false
+    }
+  ]
+}

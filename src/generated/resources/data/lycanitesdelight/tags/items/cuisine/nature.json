@@ -1,7 +1,27 @@
 {
   "values": [
     {
+      "id": "lycanitesdelight:lushstone_garden_pie",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:arisaur_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_arisaur_steak",
+      "required": false
+    },
+    {
       "id": "lycanitesmobs:moss_pie",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:paleo_salad",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tropical_curry",
       "required": false
     },
     {

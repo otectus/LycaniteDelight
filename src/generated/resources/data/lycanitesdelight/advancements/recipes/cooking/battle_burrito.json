@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_key_ingredient": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lycanitesdelight:kathoga_loin",
+              "lycanitesdelight:cooked_kathoga_loin",
+              "lycanitesmobs:raw_kathoga_meat",
+              "lycanitesmobs:cooked_kathoga_meat"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lycanitesdelight:cooking/battle_burrito"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_key_ingredient",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lycanitesdelight:cooking/battle_burrito"
+    ]
+  }
+}

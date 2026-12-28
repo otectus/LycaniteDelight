@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "minecraft:blaze_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_cream",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:embercharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:scorchfireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:magmacharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:hellfireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:primeembercharge",
+      "required": false
+    }
+  ]
+}

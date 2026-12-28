@@ -11,10 +11,14 @@
     },
     {
       "item": "farmersdelight:onion"
+    },
+    {
+      "item": "minecraft:sugar_cane"
     }
   ],
   "recipe_book_tab": "misc",
   "result": {
+    "count": 2,
     "item": "lycanitesmobs:treat_plant"
   }
 }

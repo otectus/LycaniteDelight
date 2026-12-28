@@ -30,6 +30,8 @@ public final class LDGlobalLootModifierProvider extends GlobalLootModifierProvid
         // Desert / jungle larders.
         pantry("pantry_desert_haunch", "chests/desert_pyramid",      LDItems.JOUSTE_HAUNCH.get(),        0.40f, 0);
         pantry("pantry_jungle_steak",  "chests/jungle_temple",       LDItems.ARISAUR_STEAK.get(),        0.40f, 0);
+        // Ruined portals / elemental caches.
+        pantry("pantry_portal_spice",  "chests/ruined_portal",       LDItems.ELEMENTAL_SPICE.get(),      0.40f, 2);
         // Shadow / aberrant strongholds.
         pantry("pantry_stronghold_shadow", "chests/stronghold_corridor", LDItems.SHADOW_MARINATED_CUT.get(), 0.35f, 0);
         pantry("pantry_stronghold_custard", "chests/stronghold_crossing", LDItems.NIGHTWATCH_CUSTARD.get(),   0.15f, 0);

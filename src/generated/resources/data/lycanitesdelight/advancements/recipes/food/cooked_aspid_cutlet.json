@@ -12,11 +12,18 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lycanitesdelight:smelting/cooked_aspid_cutlet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_raw_cut"
+      "has_raw_cut",
+      "has_the_recipe"
     ]
   ],
   "rewards": {

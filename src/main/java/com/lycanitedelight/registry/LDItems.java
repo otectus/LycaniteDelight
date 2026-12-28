@@ -11,13 +11,14 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
 /**
- * Ingredient and food items (spec §6.1). First-release set. Broad equivalence is
- * carried by tags (LDTags), with one prepared cut per meat family in raw and cooked
- * form rather than a unique slice for every meat (§6.1).
+ * Ingredient and food items (spec §6.1). Dedicated cut pairs cover the 12 raw Lycanites
+ * meats plus a pre-cooked Cephignis fillet for cooked-only lava fish, with raw cuts
+ * carrying mild food-safety hazards so cooking and marinades stay meaningful.
  */
 public final class LDItems {
     private LDItems() {}
@@ -25,29 +26,34 @@ public final class LDItems {
     public static final DeferredRegister<Item> REGISTRY =
             DeferredRegister.create(ForgeRegistries.ITEMS, LycaniteDelight.MOD_ID);
 
-    // ---- Prepared cuts (Tier 0, simple cuts: nutrition 2-6, low saturation; §14) ----
-    public static final RegistryObject<Item> MAKA_RIBS         = cut("maka_ribs", 4, 0.3f);
-    public static final RegistryObject<Item> YALE_SHANK        = cut("yale_shank", 4, 0.3f);
-    public static final RegistryObject<Item> BOBEKO_CHOP       = cut("bobeko_chop", 4, 0.3f);
-    public static final RegistryObject<Item> ARISAUR_STEAK     = cut("arisaur_steak", 5, 0.3f);
-    public static final RegistryObject<Item> JOUSTE_HAUNCH     = cut("jouste_haunch", 4, 0.3f);
-    public static final RegistryObject<Item> SILEX_FILLET      = cut("silex_fillet", 4, 0.3f);
-    public static final RegistryObject<Item> IKA_TENTACLE      = cut("ika_tentacle", 3, 0.3f);
-    public static final RegistryObject<Item> KRAKE_STEAK       = cut("krake_steak", 5, 0.3f);
-    public static final RegistryObject<Item> CONCAPEDE_SEGMENT = cut("concapede_segment", 3, 0.2f);
-    public static final RegistryObject<Item> ASPID_CUTLET      = cut("aspid_cutlet", 4, 0.3f);
+    // ---- Raw prepared cuts (Tier 0, simple cuts; §14) ----
+    public static final RegistryObject<Item> MAKA_RIBS         = rawCut("maka_ribs", 2, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> YALE_SHANK        = rawCut("yale_shank", 2, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> BOBEKO_CHOP       = rawCut("bobeko_chop", 2, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> ARISAUR_STEAK     = rawCut("arisaur_steak", 3, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> JOUSTE_HAUNCH     = rawCut("jouste_haunch", 2, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> SILEX_FILLET      = rawCut("silex_fillet", 2, 0.3f, null, 0f);
+    public static final RegistryObject<Item> IKA_TENTACLE      = rawCut("ika_tentacle", 2, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> KRAKE_STEAK       = rawCut("krake_steak", 3, 0.3f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> CONCAPEDE_SEGMENT = rawCut("concapede_segment", 2, 0.2f, () -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.30f);
+    public static final RegistryObject<Item> ASPID_CUTLET      = rawCut("aspid_cutlet", 2, 0.3f, () -> new MobEffectInstance(MobEffects.POISON, 100, 0), 0.50f);
+    public static final RegistryObject<Item> CHUPACABRA_FLANK  = rawCut("chupacabra_flank", 2, 0.3f, () -> new MobEffectInstance(MobEffects.DARKNESS, 100, 0), 0.50f);
+    public static final RegistryObject<Item> KATHOGA_LOIN      = rawCut("kathoga_loin", 2, 0.3f, () -> new MobEffectInstance(MobEffects.WITHER, 100, 0), 0.50f);
 
     // Simple cooked cuts: vanilla-scale meals, also usable in prepared-meat recipes.
-    public static final RegistryObject<Item> COOKED_MAKA_RIBS         = cut("cooked_maka_ribs", 8, 0.8f);
-    public static final RegistryObject<Item> COOKED_YALE_SHANK        = cut("cooked_yale_shank", 6, 0.8f);
-    public static final RegistryObject<Item> COOKED_BOBEKO_CHOP       = cut("cooked_bobeko_chop", 8, 0.8f);
-    public static final RegistryObject<Item> COOKED_ARISAUR_STEAK     = cut("cooked_arisaur_steak", 8, 0.8f);
-    public static final RegistryObject<Item> COOKED_JOUSTE_HAUNCH     = cut("cooked_jouste_haunch", 6, 0.6f);
-    public static final RegistryObject<Item> COOKED_SILEX_FILLET      = cut("cooked_silex_fillet", 6, 0.8f);
-    public static final RegistryObject<Item> COOKED_IKA_TENTACLE      = cut("cooked_ika_tentacle", 6, 0.6f);
-    public static final RegistryObject<Item> COOKED_KRAKE_STEAK       = cut("cooked_krake_steak", 8, 0.8f);
-    public static final RegistryObject<Item> COOKED_CONCAPEDE_SEGMENT = cut("cooked_concapede_segment", 5, 0.6f);
-    public static final RegistryObject<Item> COOKED_ASPID_CUTLET      = cut("cooked_aspid_cutlet", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_MAKA_RIBS         = cookedCut("cooked_maka_ribs", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_YALE_SHANK        = cookedCut("cooked_yale_shank", 6, 0.8f);
+    public static final RegistryObject<Item> COOKED_BOBEKO_CHOP       = cookedCut("cooked_bobeko_chop", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_ARISAUR_STEAK     = cookedCut("cooked_arisaur_steak", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_JOUSTE_HAUNCH     = cookedCut("cooked_jouste_haunch", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_SILEX_FILLET      = cookedCut("cooked_silex_fillet", 6, 0.8f);
+    public static final RegistryObject<Item> COOKED_IKA_TENTACLE      = cookedCut("cooked_ika_tentacle", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_KRAKE_STEAK       = cookedCut("cooked_krake_steak", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_CONCAPEDE_SEGMENT = cookedCut("cooked_concapede_segment", 5, 0.6f);
+    public static final RegistryObject<Item> COOKED_ASPID_CUTLET      = cookedCut("cooked_aspid_cutlet", 6, 0.6f);
+    public static final RegistryObject<Item> COOKED_CHUPACABRA_FLANK  = cookedCut("cooked_chupacabra_flank", 7, 0.8f);
+    public static final RegistryObject<Item> COOKED_KATHOGA_LOIN      = cookedCut("cooked_kathoga_loin", 8, 0.8f);
+    public static final RegistryObject<Item> COOKED_CEPHIGNIS_FILLET  = cookedCut("cooked_cephignis_fillet", 7, 0.8f);
 
     // ---- Base culinary ingredients ----
     /** Keystone ingredient (§6.1, §17.1): base for soups, ramen, treats, platters, antidotes. */
@@ -82,7 +88,7 @@ public final class LDItems {
 
     private static RegistryObject<Item> marinade(String name) {
         return REGISTRY.register(name, () -> new Item(new Item.Properties().food(
-                new FoodProperties.Builder().nutrition(6).saturationMod(0.6f).build())));
+                new FoodProperties.Builder().nutrition(6).saturationMod(0.6f).meat().build())));
     }
 
     private static RegistryObject<Item> platter(String name, EffectFamily family, boolean cleanse,
@@ -91,9 +97,18 @@ public final class LDItems {
                 new FoodProperties.Builder().nutrition(8).saturationMod(0.8f).build()), family, cleanse, buff));
     }
 
-    private static RegistryObject<Item> cut(String name, int nutrition, float sat) {
+    private static RegistryObject<Item> rawCut(String name, int nutrition, float sat,
+                                               @Nullable Supplier<MobEffectInstance> hazard, float hazardChance) {
+        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationMod(sat).meat();
+        if (hazard != null && hazardChance > 0f) {
+            food.effect(hazard, hazardChance);
+        }
+        return REGISTRY.register(name, () -> new Item(new Item.Properties().food(food.build())));
+    }
+
+    private static RegistryObject<Item> cookedCut(String name, int nutrition, float sat) {
         return REGISTRY.register(name, () -> new Item(new Item.Properties().food(
-                new FoodProperties.Builder().nutrition(nutrition).saturationMod(sat).build())));
+                new FoodProperties.Builder().nutrition(nutrition).saturationMod(sat).meat().build())));
     }
 
     private static RegistryObject<Item> ingredient(String name) {
@@ -101,11 +116,14 @@ public final class LDItems {
     }
 
     /** Every item, in registration order — used to drive creative tab + datagen. */
+    @SuppressWarnings("unchecked")
     public static final Supplier<RegistryObject<Item>[]> ALL = () -> new RegistryObject[]{
             MAKA_RIBS, YALE_SHANK, BOBEKO_CHOP, ARISAUR_STEAK, JOUSTE_HAUNCH,
             SILEX_FILLET, IKA_TENTACLE, KRAKE_STEAK, CONCAPEDE_SEGMENT, ASPID_CUTLET,
+            CHUPACABRA_FLANK, KATHOGA_LOIN,
             COOKED_MAKA_RIBS, COOKED_YALE_SHANK, COOKED_BOBEKO_CHOP, COOKED_ARISAUR_STEAK, COOKED_JOUSTE_HAUNCH,
             COOKED_SILEX_FILLET, COOKED_IKA_TENTACLE, COOKED_KRAKE_STEAK, COOKED_CONCAPEDE_SEGMENT, COOKED_ASPID_CUTLET,
+            COOKED_CHUPACABRA_FLANK, COOKED_KATHOGA_LOIN, COOKED_CEPHIGNIS_FILLET,
             MONSTER_STOCK, VENOM_REDUCTION, VESHONEY_GLAZE, ELEMENTAL_SPICE,
             FIRE_MARINATED_CUT, FROST_MARINATED_CUT, WATER_MARINATED_CUT, SHADOW_MARINATED_CUT, VENOM_CURED_CUT,
             EMBERGUARD_ROAST, STORMWATCH_CHOWDER, NIGHTWATCH_CUSTARD, PLAGUE_DOCTOR_BROTH

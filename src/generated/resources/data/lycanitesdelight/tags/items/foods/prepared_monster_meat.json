@@ -41,6 +41,14 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:kathoga_loin",
+      "required": false
+    },
+    {
       "id": "lycanitesdelight:cooked_maka_ribs",
       "required": false
     },
@@ -78,6 +86,18 @@
     },
     {
       "id": "lycanitesdelight:cooked_aspid_cutlet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_kathoga_loin",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_cephignis_fillet",
       "required": false
     },
     {

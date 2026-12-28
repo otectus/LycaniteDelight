@@ -26,6 +26,7 @@ public final class LDTags {
         public static final TagKey<Item> GEOVORE_FD = item("diets/geovore_fd");
         public static final TagKey<Item> INSECTIVORE_FD = item("diets/insectivore_fd");
 
+        @SuppressWarnings("unchecked")
         public static final TagKey<Item>[] ALL = new TagKey[]{
                 CARNIVORE_FD, PISCIVORE_FD, HERBIVORE_FD, FUNGIVORE_FD,
                 FRUGIVORE_FD, EXUDATIVORE_FD, DETRITIVORE_FD, VENEVORE_FD,
@@ -34,7 +35,7 @@ public final class LDTags {
     }
 
     public static final class Foods {
-        /** Conservative new meat categories — avoids polluting forge:foods/raw_beef (spec §7.1). */
+        /** Conservative meat categories — avoids polluting forge:foods/raw_beef (spec §7.1). */
         public static final TagKey<Item> RAW_RED_MEAT = item("foods/raw_red_meat");
         public static final TagKey<Item> RAW_REPTILE_MEAT = item("foods/raw_reptile_meat");
         public static final TagKey<Item> RAW_SEAFOOD = item("foods/raw_seafood");
@@ -42,10 +43,24 @@ public final class LDTags {
         public static final TagKey<Item> RAW_PREDATOR_MEAT = item("foods/raw_predator_meat");
         public static final TagKey<Item> PREPARED_MONSTER_MEAT = item("foods/prepared_monster_meat");
 
+        /** Taxonomic meat families (whole raw/cooked LM meats + LD raw/cooked cuts) for treats. */
+        public static final TagKey<Item> BEAST_MEATS = item("foods/beast_meats");
+        public static final TagKey<Item> REPTILE_MEATS = item("foods/reptile_meats");
+        public static final TagKey<Item> AQUATIC_MEATS = item("foods/aquatic_meats");
+        public static final TagKey<Item> INSECT_MEATS = item("foods/insect_meats");
+
+        @SuppressWarnings("unchecked")
         public static final TagKey<Item>[] ALL = new TagKey[]{
                 RAW_RED_MEAT, RAW_REPTILE_MEAT, RAW_SEAFOOD, RAW_INSECT_MEAT,
-                RAW_PREDATOR_MEAT, PREPARED_MONSTER_MEAT
+                RAW_PREDATOR_MEAT, PREPARED_MONSTER_MEAT,
+                BEAST_MEATS, REPTILE_MEATS, AQUATIC_MEATS, INSECT_MEATS
         };
+    }
+
+    public static final class Ingredients {
+        public static final TagKey<Item> FIRE_ESSENCES = item("ingredients/fire_essences");
+        public static final TagKey<Item> FROST_ESSENCES = item("ingredients/frost_essences");
+        public static final TagKey<Item> ELEMENTAL_CHARGES = item("ingredients/elemental_charges");
     }
 
     public static final class Cuisine {
@@ -71,6 +86,7 @@ public final class LDTags {
         public static final TagKey<Item> JOUSTE = item("favorites/jouste");
         public static final TagKey<Item> VESPID = item("favorites/vespid");
 
+        @SuppressWarnings("unchecked")
         public static final TagKey<Item>[] ALL = new TagKey[]{
                 MAKA, ASPID, SILEX, IKA, BOBEKO, JOUSTE, VESPID
         };

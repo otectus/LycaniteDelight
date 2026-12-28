@@ -1,12 +1,15 @@
 package com.lycanitedelight.registry;
 
 import com.lycanitedelight.LycaniteDelight;
+import com.lycanitedelight.config.LDConfig;
 import com.lycanitedelight.content.block.LDFeastBlock;
 import com.lycanitedelight.content.food.EffectFamily;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -48,7 +51,13 @@ public final class LDBlocks {
                 BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN)
                         .strength(0.5f).sound(SoundType.WOOL).noOcclusion(),
                 family, cleanse, buff, nutrition, saturation));
-        ITEMS.add(LDItems.REGISTRY.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
+        ITEMS.add(LDItems.REGISTRY.register(name, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(1)) {
+            @Override
+            public InteractionResult place(BlockPlaceContext context) {
+                if (!LDConfig.SERVER.enableFeastBlocks.get()) return InteractionResult.FAIL;
+                return super.place(context);
+            }
+        }));
         return block;
     }
 

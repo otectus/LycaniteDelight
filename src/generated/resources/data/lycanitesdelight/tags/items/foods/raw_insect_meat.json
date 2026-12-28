@@ -3,6 +3,18 @@
     {
       "id": "lycanitesmobs:raw_concapede_meat",
       "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_jouste_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:concapede_segment",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:jouste_haunch",
+      "required": false
     }
   ]
 }

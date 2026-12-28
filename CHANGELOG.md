@@ -5,6 +5,36 @@ All notable changes to **Lycanite Delight** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-04
+
+Compatibility, progression, and gameplay correctness release (including Lycanites Butchery support).
+Build, data generation, recipe/tag/entity/loot validation, asset validation, and Python unit tests passed; no in-game playtesting was run.
+
+### Added
+
+- Dedicated cut pairs for **Chupacabra** (`chupacabra_flank` / `cooked_chupacabra_flank`) and **Kathoga** (`kathoga_loin` / `cooked_kathoga_loin`), plus **`cooked_cephignis_fillet`** for cooked-only Cephignis meat, with five new 16×16 RGBA textures and updated art previews (42 textures total).
+- Thirteen cutting-board recipes for **all cooked Lycanites meats** (`cooked_*_meat` → `2× cooked_<cut>`, plus a 35% `beef_patty` byproduct on `cooked_maka_meat`).
+- Survival sources for **`elemental_spice`**: shapeless crafting from `#ingredients/fire_essences` + `#ingredients/frost_essences` + sugar (yields 4), cutting `#ingredients/elemental_charges` on the cutting board, and ruined portal chest loot (`pantry_portal_spice`).
+- Recipe-book unlock advancements for all **28 Cooking Pot** recipes and **`crafting/elemental_spice`**, plus `has_the_recipe` fallback criteria on all cut-cooking unlocks.
+- Diet labels (`Creature diet: ...`) and localized HUD element labels in tooltips and the attunement overlay, plus missing `.flavor` and `.buff` tooltips for all four Feast blocks.
+
+### Changed
+
+- Knife-kill butchery loot is still decided and rolled on death, and is now handed over through `LivingDropsEvent` at `HIGH` priority so drop-handling mods (Lycanites Butchery, Immersive Tanning, loot collectors) see it normally; higher-priority cancelled events discard pending drops cleanly, `ServerStoppedEvent` clears pending state, and builds that never fire `LivingDropsEvent` (`0.0.9-alpha`) fall back to end-of-tick spawning.
+- Butchery drops now cover `makaalpha`, `joustealpha`, `concapedesegment`, `chupacabra`, `kathoga`, `cephignis`, and `vespidqueen`, yield `veshoney_glaze` directly on vespids, accept `knife_dig` tool actions, and only stamp `ld_quality` onto edible items.
+- Raw cuts now carry `.meat()` and mild food-safety hazards so cooking and elemental marinades retain their intended progression role.
+- `LDFeedingHandler` now supports owned pets/mounts, farmable livestock (preserving native breeding while returning containers and applying favorite bonuses), and vespids without blocking Shift-click Pet GUIs or healthy mounts, and returns bowls on vanilla/Lycanites bowl meals.
+- `dog_food_users` and `horse_feed_users` entity-type tags now contain verified tameable/mountable Lycanites creatures; `foods/*`, `diets/*`, `cuisine/*`, and `farmersdelight:meals` tags reflect true monster taxonomy.
+
+### Fixed
+
+- **Chupacabra / Kathoga cutting transmutation & hero-food recycle exploits:** `raw_chupacabra_meat` and `raw_kathoga_meat` no longer cut into `aspid_cutlet` and `arisaur_steak`, and all 7 hero-food cooking recipes require their canonical creature meats so Lycanites' 1-item uncrafting recipes cannot transmute meats.
+- **Treat recipes:** Beast/Reptile/Aquatic/Insect treats accept prepared LD cuts alongside whole meats, while Dragon/Demon treats preserve their vanilla Emerald/Nether Wart costs.
+- **Rich Soil Spriggan reduction (`LDCropHandler`):** switched from `FinalizeSpawn` (bypassed by `crop.json`) to `EntityJoinLevelEvent` and added `farmersdelight:rich_soil_farmland` detection.
+- **Feast blocks:** fixed free bowl minting (returns 1 bowl only on the last serving, matching the new `minecraft:bowl` recipe container), prevented eating at full hunger, added `canSurvive`/`updateShape` support checks, stacked feast items to 1, enforced `enableFeastBlocks` on placement, and wired feasts into Elemental Attunement and Kitchen Warmth.
+- **Platter harmonizer, kitchens & tooltips:** `PlatterBuffs` checks active effects so milk/death no longer leave phantom family locks; `LDKitchenHandler` detects FD cabinets, baskets, Forge chests/barrels, and heat sources and extends Nourishment; `LDTooltipHandler` shows Elemental Palate lines on cross-mod foods and suppresses `ld_quality <= 0`; `PalateClientState` no longer references client-only Forge events for dedicated-server safety; `LDAttunementOverlay` hides `0`-rounded decaying elements; `LDAttunementHandler` syncs only on change/login/respawn/dimension change.
+- **Advancements & metadata:** `dungeon_pantry` uses a dedicated `lycanitesdelight:pantry_loot_found` trigger, `feast_before_fury` requires placing a feast block, `MythicModder` repository URLs are restored in `mods.toml`/docs/changelog, and `.gitattributes` standardizes LF/CRLF line endings.
+
 ## [0.4.0] - 2026-09-08
 
 Food art and feast refresh, cooked prepared cuts, and gameplay correctness fixes.
@@ -67,7 +97,7 @@ their config comments.
 - **Crop / Spriggan tuning** (§9.4, EXPERIMENTAL): Lycanites Spriggan nuisance spawns on Farmer's
   Delight Rich Soil are thinned by `richSoilSprigganChanceMultiplier`. Gated by
   `enableCropSpawnerCompatibility`.
-- **Dungeon pantry loot** (§8.2, EXPERIMENTAL): themed low-count food injected into vanilla
+- **Dungeon pantry loot** (§8.2, EXPERIMENTAL): themed food injected into vanilla
   dungeon-family chests (Lycanites ships no dungeon loot tables yet — datapacks can retarget onto its
   tables once they exist). New "Dungeon Pantry" advancement. Gated by `enableDungeonFoodLoot`.
 - **Attunement HUD** (§4): an optional overlay lists palate and tier per element, driven by a new
@@ -259,8 +289,9 @@ First release. Targets Minecraft 1.20.1 / Forge 47.2.20 / Java 17, against Lycan
 - Lycanites loot-table paths used by the butchery loot modifiers are a best guess against the
   alpha; a mismatch is non-fatal (the modifier simply does not fire for that creature).
 
-[0.4.0]: https://github.com/otectus/LycaniteDelight/compare/v0.3.0...main
-[0.3.0]: https://github.com/otectus/LycaniteDelight/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/otectus/LycaniteDelight/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/otectus/LycaniteDelight/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/otectus/LycaniteDelight/releases/tag/v0.1.0
+[0.4.1]: https://github.com/MythicModder/LycaniteDelight/compare/v0.4.0...main
+[0.4.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/MythicModder/LycaniteDelight/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/MythicModder/LycaniteDelight/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/MythicModder/LycaniteDelight/releases/tag/v0.1.0

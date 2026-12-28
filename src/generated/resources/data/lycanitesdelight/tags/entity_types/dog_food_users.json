@@ -1,14 +1,6 @@
 {
   "values": [
     {
-      "id": "lycanitesmobs:maka",
-      "required": false
-    },
-    {
-      "id": "lycanitesmobs:aspid",
-      "required": false
-    },
-    {
       "id": "lycanitesmobs:warg",
       "required": false
     },
@@ -17,15 +9,55 @@
       "required": false
     },
     {
-      "id": "lycanitesmobs:kobold",
+      "id": "lycanitesmobs:chupacabra",
       "required": false
     },
     {
-      "id": "lycanitesmobs:cinder",
+      "id": "lycanitesmobs:feradon",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:maug",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:dawon",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:balayang",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:brucha",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:epion",
       "required": false
     },
     {
       "id": "lycanitesmobs:gnekk",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:shade",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:serpix",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:crusk",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:shambler",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:necrovore",
       "required": false
     }
   ]

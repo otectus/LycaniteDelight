@@ -11,6 +11,18 @@
     {
       "id": "lycanitesmobs:raw_bobeko_meat",
       "required": false
+    },
+    {
+      "id": "lycanitesdelight:maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:bobeko_chop",
+      "required": false
     }
   ]
 }

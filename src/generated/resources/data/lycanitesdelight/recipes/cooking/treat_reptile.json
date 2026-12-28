@@ -7,7 +7,7 @@
       "item": "lycanitesdelight:monster_stock"
     },
     {
-      "tag": "lycanitesdelight:foods/raw_reptile_meat"
+      "tag": "lycanitesdelight:foods/reptile_meats"
     },
     {
       "item": "minecraft:egg"
@@ -15,6 +15,7 @@
   ],
   "recipe_book_tab": "misc",
   "result": {
+    "count": 2,
     "item": "lycanitesmobs:treat_reptile"
   }
 }

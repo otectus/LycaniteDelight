@@ -12,9 +12,20 @@
     {
       "item": "minecraft:sweet_berries"
     },
-    {
-      "tag": "lycanitesdelight:foods/prepared_monster_meat"
-    },
+    [
+      {
+        "item": "lycanitesdelight:concapede_segment"
+      },
+      {
+        "item": "lycanitesdelight:cooked_concapede_segment"
+      },
+      {
+        "item": "lycanitesmobs:raw_concapede_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_concapede_meat"
+      }
+    ],
     {
       "item": "lycanitesdelight:elemental_spice"
     }

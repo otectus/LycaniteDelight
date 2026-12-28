@@ -6,6 +6,20 @@
     {
       "item": "farmersdelight:pie_crust"
     },
+    [
+      {
+        "item": "lycanitesdelight:aspid_cutlet"
+      },
+      {
+        "item": "lycanitesdelight:cooked_aspid_cutlet"
+      },
+      {
+        "item": "lycanitesmobs:raw_aspid_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_aspid_meat"
+      }
+    ],
     {
       "item": "minecraft:brown_mushroom"
     },

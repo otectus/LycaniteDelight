@@ -5,22 +5,20 @@ import com.lycanitedelight.config.LDConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Crop / compost / Spriggan tuning (spec §5.6, §9.4). Farmer's Delight Rich Soil should be
- * a calmer place to farm: when a Lycanites Spriggan (its {@code crop} spawner's nuisance mob)
- * finalizes a spawn on or just above Rich Soil, a share of those spawns are cancelled per
- * {@code richSoilSprigganChanceMultiplier}. Matched purely by entity/block {@link ResourceLocation}
- * — no Lycanites class imported. Server-side, config-gated.
- *
- * <p>EXPERIMENTAL: runtime-unverified (no client/dedicated server here) and dependent on the
- * alpha's spawner internals — compile + review only. The spec's "protective Spriggan after
- * composting" flourish is left to a later pass; this ships the core nuisance reduction.
+ * Crop / compost / Spriggan tuning (spec §5.6, §9.4). Farmer's Delight Rich Soil and Rich
+ * Soil Farmland should be calmer places to farm: when a newly spawned Lycanites Spriggan
+ * (from its {@code crop} spawner, which bypasses Forge's {@code FinalizeSpawn} hook via
+ * {@code ignoreForgeCanSpawnEvent: true}) joins the world on or adjacent to Rich Soil or
+ * Rich Soil Farmland, a share of spawns are cancelled per {@code richSoilSprigganChanceMultiplier}.
+ * Matched purely by entity/block {@link ResourceLocation} — no Lycanites class imported.
+ * Server-side, config-gated.
  */
 @Mod.EventBusSubscriber(modid = LycaniteDelight.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class LDCropHandler {
@@ -28,29 +26,39 @@ public final class LDCropHandler {
 
     private static final ResourceLocation SPRIGGAN = new ResourceLocation("lycanitesmobs", "spriggan");
     private static final ResourceLocation RICH_SOIL = new ResourceLocation("farmersdelight", "rich_soil");
+    private static final ResourceLocation RICH_SOIL_FARMLAND = new ResourceLocation("farmersdelight", "rich_soil_farmland");
 
     @SubscribeEvent
-    public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
+    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || event.loadedFromDisk()) return;
         if (!LDConfig.SERVER.enableCropSpawnerCompatibility.get()) return;
-        Mob mob = event.getEntity();
+        if (!(event.getEntity() instanceof Mob mob)) return;
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (id == null || !id.equals(SPRIGGAN)) return;
+        if (!SPRIGGAN.equals(id)) return;
 
-        ServerLevelAccessor level = event.getLevel();
-        BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+        LevelAccessor level = event.getLevel();
+        BlockPos pos = mob.blockPosition();
         if (!isRichSoilNear(level, pos)) return;
 
         // multiplier < 1 thins nuisance spawns; cancel with probability (1 - multiplier).
         double mult = LDConfig.SERVER.richSoilSprigganChanceMultiplier.get();
         if (mob.getRandom().nextDouble() >= mult) {
-            event.setSpawnCancelled(true);
+            event.setCanceled(true);
         }
     }
 
-    private static boolean isRichSoilNear(ServerLevelAccessor level, BlockPos pos) {
-        for (BlockPos p : new BlockPos[]{pos.below(), pos, pos.below().below()}) {
-            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(level.getBlockState(p).getBlock());
-            if (RICH_SOIL.equals(id)) return true;
+    private static boolean isRichSoilNear(LevelAccessor level, BlockPos pos) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dy = 0; dy >= -2; dy--) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    ResourceLocation id = ForgeRegistries.BLOCKS.getKey(level.getBlockState(cursor).getBlock());
+                    if (RICH_SOIL.equals(id) || RICH_SOIL_FARMLAND.equals(id)) {
+                        return true;
+                    }
+                }
+            }
         }
         return false;
     }

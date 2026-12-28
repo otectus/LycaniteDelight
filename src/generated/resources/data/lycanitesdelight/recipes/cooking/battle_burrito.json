@@ -3,6 +3,20 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
+    [
+      {
+        "item": "lycanitesdelight:kathoga_loin"
+      },
+      {
+        "item": "lycanitesdelight:cooked_kathoga_loin"
+      },
+      {
+        "item": "lycanitesmobs:raw_kathoga_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_kathoga_meat"
+      }
+    ],
     {
       "tag": "lycanitesdelight:foods/prepared_monster_meat"
     },

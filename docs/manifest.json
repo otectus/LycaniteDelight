@@ -1,0 +1,91 @@
+{
+  "project_slug": "lycanite-delight",
+  "project_title": "Lycanite Delight",
+  "mod_id": "lycanitesdelight",
+  "publish_to_site": true,
+  "versions": ["1.20.1"],
+  "loaders": ["Forge"],
+  "guides": [
+    {
+      "file": "GETTING_STARTED.md",
+      "slug": "lycanite-delight-getting-started",
+      "title": "Lycanite Delight: Getting Started",
+      "nav_title": "Getting Started",
+      "section": "players",
+      "order": 1,
+      "summary": "Installing Lycanite Delight with Lycanites Mobs and Farmer's Delight, the hunt-to-feast survival loop, your first 10 minutes, and advancements."
+    },
+    {
+      "file": "BUTCHERY_AND_CUTS.md",
+      "slug": "lycanite-delight-butchery-and-cuts",
+      "title": "Lycanite Delight: Butchery & Cuts",
+      "nav_title": "Butchery & Cuts",
+      "section": "players",
+      "order": 2,
+      "summary": "Cutting board recipes for raw and cooked Lycanites meats, direct knife-kill field dressing, Prime/Pristine quality grading, and Well Fed nutrition."
+    },
+    {
+      "file": "COOKING_AND_FEASTS.md",
+      "slug": "lycanite-delight-cooking-and-feasts",
+      "title": "Lycanite Delight: Cooking & Feasts",
+      "nav_title": "Cooking & Feasts",
+      "section": "players",
+      "order": 3,
+      "summary": "Monster Stock, Elemental Spice, five marinades, seven Lycanites hero recipes, diet treats, Event Platters, 4-serving Feasts, and Effect Harmonization."
+    },
+    {
+      "file": "ELEMENTAL_ATTUNEMENT.md",
+      "slug": "lycanite-delight-elemental-attunement",
+      "title": "Lycanite Delight: Elemental Attunement",
+      "nav_title": "Elemental Attunement",
+      "section": "players",
+      "order": 4,
+      "summary": "Building Elemental Palate points across all seven cuisines, Tier 1 and Tier 2 damage resistances, Fire/Frost vulnerability, and the attunement HUD."
+    },
+    {
+      "file": "DIETS_AND_ECOLOGY.md",
+      "slug": "lycanite-delight-diets-and-ecology",
+      "title": "Lycanite Delight: Diets, Feeding & Ecology",
+      "nav_title": "Diets, Feeding & Ecology",
+      "section": "players",
+      "order": 5,
+      "summary": "All ten Lycanites diet bridges, creature favorite foods, pet and mount feeding, Kitchen Warmth, Rich Soil Spriggan thinning, and dungeon pantry loot."
+    },
+    {
+      "file": "CONFIGURATION.md",
+      "slug": "lycanite-delight-configuration",
+      "title": "Lycanite Delight: Configuration",
+      "nav_title": "Configuration",
+      "section": "pack-makers",
+      "order": 6,
+      "summary": "Locations, reload rules, and every server and client configuration option for butchery, attunement, platters, feeding, ecology, tooltips, and the HUD."
+    },
+    {
+      "file": "COMPATIBILITY.md",
+      "slug": "lycanite-delight-compatibility",
+      "title": "Lycanite Delight: Compatibility",
+      "nav_title": "Compatibility",
+      "section": "pack-makers",
+      "order": 7,
+      "summary": "Required dependencies, CraftTweaker Butchery ZenScript API, JEI/EMI/AppleSkin and drop-handler support, networking, and upstream alpha limitations."
+    },
+    {
+      "file": "PACK_AUTHORS.md",
+      "slug": "lycanite-delight-pack-authors",
+      "title": "Lycanite Delight: Pack Author Guide",
+      "nav_title": "Pack Authors",
+      "section": "pack-makers",
+      "order": 8,
+      "summary": "Overriding recipes, bridge tags, damage types, entity feed lists, and pantry loot modifiers via datapacks, plus world upgrade and removal notes."
+    },
+    {
+      "file": "FAQ.md",
+      "slug": "lycanite-delight-faq",
+      "title": "Lycanite Delight: FAQ & Troubleshooting",
+      "nav_title": "FAQ & Troubleshooting",
+      "section": "players",
+      "order": 9,
+      "summary": "Troubleshooting knife butchery, cooking pot containers, platter buff cooldowns, attunement decay, pet feeding, Rich Soil Spriggans, and bug reports."
+    }
+  ]
+}

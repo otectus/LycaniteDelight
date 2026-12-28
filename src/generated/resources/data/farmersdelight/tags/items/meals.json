@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "lycanitesdelight:emberguard_roast",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:stormwatch_chowder",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:nightwatch_custard",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:plague_doctor_broth",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:battle_burrito",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:seashell_maki",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:caecilian_ramen",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:blood_chili",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tropical_curry",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:moss_pie",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:pale_soup",
+      "required": false
+    }
+  ]
+}

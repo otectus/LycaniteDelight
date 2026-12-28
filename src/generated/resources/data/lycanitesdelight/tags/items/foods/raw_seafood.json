@@ -9,7 +9,11 @@
       "required": false
     },
     {
-      "id": "lycanitesmobs:raw_krake_meat",
+      "id": "lycanitesdelight:silex_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:ika_tentacle",
       "required": false
     }
   ]

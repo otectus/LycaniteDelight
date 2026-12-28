@@ -1,5 +1,8 @@
 {
   "type": "farmersdelight:cooking",
+  "container": {
+    "item": "minecraft:bowl"
+  },
   "cookingtime": 600,
   "experience": 3.0,
   "ingredients": [
@@ -12,14 +15,32 @@
       },
       {
         "item": "lycanitesdelight:cooked_ika_tentacle"
+      },
+      {
+        "item": "lycanitesmobs:raw_ika_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_ika_meat"
       }
     ],
     [
       {
-        "item": "lycanitesdelight:krake_steak"
+        "item": "lycanitesdelight:silex_fillet"
       },
       {
-        "item": "lycanitesdelight:cooked_krake_steak"
+        "item": "lycanitesdelight:cooked_silex_fillet"
+      },
+      {
+        "item": "lycanitesdelight:cooked_cephignis_fillet"
+      },
+      {
+        "item": "lycanitesmobs:raw_silex_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_silex_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_cephignis_meat"
       }
     ],
     {

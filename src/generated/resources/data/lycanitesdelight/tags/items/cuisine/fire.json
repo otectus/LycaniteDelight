@@ -9,11 +9,35 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:dragonfire_banquet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_cephignis_fillet",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:kathoga_loin",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_kathoga_loin",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_cephignis_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:searing_taco",
+      "required": false
+    },
+    {
       "id": "lycanitesmobs:blood_chili",
       "required": false
     },
     {
-      "id": "lycanitesmobs:tropical_curry",
+      "id": "lycanitesmobs:devil_lasagna",
       "required": false
     }
   ]

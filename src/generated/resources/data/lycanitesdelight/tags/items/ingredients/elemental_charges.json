@@ -1,0 +1,80 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:embercharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:scorchfireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:magmacharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:hellfireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:primeembercharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:icefireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:frostboltcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:blizzardcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tundracharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:frostwebcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:aquapulsecharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:waterjetcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:chaosorbcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:spectralboltcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:poisonraycharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:acidglobcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:faeboltcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:whirlwindcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:arcanelaserstormcharge",
+      "required": false
+    }
+  ]
+}

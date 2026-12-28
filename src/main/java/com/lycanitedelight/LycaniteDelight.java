@@ -7,8 +7,10 @@ import com.lycanitedelight.registry.LDCreativeTabs;
 import com.lycanitedelight.registry.LDEffects;
 import com.lycanitedelight.registry.LDItems;
 import com.lycanitedelight.registry.LDLoot;
+import com.lycanitedelight.registry.LDTriggers;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
@@ -44,6 +46,8 @@ public final class LycaniteDelight {
         // Networking for the attunement HUD (server → client palate sync).
         LDNetwork.register();
 
-        LOG.info("[Lycanite Delight] Bridge initialising — pinned to Lycanites 0.0.9-alpha + Farmer's Delight 1.3.2 (MC 1.20.1).");
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(LDTriggers::register));
+
+        LOG.info("[Lycanite Delight] Bridge initialising — targeting Lycanites Mobs 0.0.9-alpha+ & Farmer's Delight 1.3.2 (MC 1.20.1).");
     }
 }

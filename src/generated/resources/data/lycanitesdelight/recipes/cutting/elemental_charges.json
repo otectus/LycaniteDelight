@@ -1,0 +1,26 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "lycanitesdelight:ingredients/elemental_charges"
+    }
+  ],
+  "result": [
+    {
+      "item": "lycanitesdelight:elemental_spice"
+    },
+    {
+      "chance": 0.5,
+      "item": "lycanitesdelight:elemental_spice"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:tool_action",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "forge:tools/knives"
+    }
+  ]
+}

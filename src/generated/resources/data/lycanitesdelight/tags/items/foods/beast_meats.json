@@ -1,0 +1,68 @@
+{
+  "values": [
+    {
+      "id": "lycanitesmobs:raw_maka_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_maka_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_yale_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_yale_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_bobeko_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_bobeko_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_chupacabra_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:cooked_chupacabra_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_maka_ribs",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_yale_shank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:bobeko_chop",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_bobeko_chop",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_chupacabra_flank",
+      "required": false
+    }
+  ]
+}

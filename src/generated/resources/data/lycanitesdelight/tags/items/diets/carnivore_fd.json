@@ -33,6 +33,26 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:arisaur_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:krake_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:kathoga_loin",
+      "required": false
+    },
+    {
       "id": "lycanitesdelight:cooked_maka_ribs",
       "required": false
     },
@@ -42,6 +62,26 @@
     },
     {
       "id": "lycanitesdelight:cooked_bobeko_chop",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_arisaur_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_jouste_haunch",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_krake_steak",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:cooked_kathoga_loin",
       "required": false
     }
   ]

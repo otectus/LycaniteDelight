@@ -3,10 +3,13 @@ package com.lycanitedelight.content.food;
 import com.lycanitedelight.LycaniteDelight;
 import com.lycanitedelight.config.LDConfig;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -23,6 +26,7 @@ public final class PlatterBuffs {
 
     private static final String COOLDOWN_KEY = LycaniteDelight.MOD_ID + ":platter_cooldown_until";
     private static final String FAMILIES_KEY = LycaniteDelight.MOD_ID + ":platter_families";
+    private static final String EFFECT_SUFFIX = "_effect";
 
     /** @return true if the buff was applied; false if disabled, on cooldown, or harmonizer-blocked. */
     public static boolean serve(ServerPlayer p, EffectFamily family, boolean cleanse,
@@ -33,7 +37,7 @@ public final class PlatterBuffs {
         CompoundTag data = root.getCompound(Player.PERSISTED_NBT_TAG);
         root.put(Player.PERSISTED_NBT_TAG, data); // attach if freshly created; survives death/clone
         if (now < data.getLong(COOLDOWN_KEY)) return false;
-        if (!FoodEffectHarmonizer.allows(activeFamilies(data, now), family)) return false;
+        if (!FoodEffectHarmonizer.allows(activeFamilies(p, data, now), family)) return false;
 
         if (cleanse) {
             p.removeEffect(MobEffects.POISON);
@@ -45,15 +49,26 @@ public final class PlatterBuffs {
         data.putLong(COOLDOWN_KEY, now + LDConfig.SERVER.bossFoodCooldownSeconds.get() * 20L);
         CompoundTag families = data.getCompound(FAMILIES_KEY);
         families.putLong(family.name(), now + instance.getDuration());
+        ResourceLocation effKey = ForgeRegistries.MOB_EFFECTS.getKey(instance.getEffect());
+        if (effKey != null) {
+            families.putString(family.name() + EFFECT_SUFFIX, effKey.toString());
+        }
         data.put(FAMILIES_KEY, families);
         return true;
     }
 
-    private static Set<EffectFamily> activeFamilies(CompoundTag data, long now) {
+    private static Set<EffectFamily> activeFamilies(ServerPlayer p, CompoundTag data, long now) {
         Set<EffectFamily> active = FoodEffectHarmonizer.newBudget();
         CompoundTag families = data.getCompound(FAMILIES_KEY);
         for (EffectFamily f : EffectFamily.values()) {
-            if (families.getLong(f.name()) > now) active.add(f);
+            if (families.getLong(f.name()) <= now) continue;
+            String effId = families.getString(f.name() + EFFECT_SUFFIX);
+            if (!effId.isEmpty()) {
+                ResourceLocation rl = ResourceLocation.tryParse(effId);
+                MobEffect eff = rl != null ? ForgeRegistries.MOB_EFFECTS.getValue(rl) : null;
+                if (eff != null && !p.hasEffect(eff)) continue; // cleansed via milk or lost on death
+            }
+            active.add(f);
         }
         return active;
     }

@@ -1,20 +1,49 @@
 {
   "parent": "lycanitesdelight:main/field_dressing",
   "criteria": {
-    "has_feast": {
+    "placed_abyssal_seafood_platter": {
       "conditions": {
-        "items": [
+        "location": [
           {
-            "items": [
-              "lycanitesdelight:dragonfire_banquet",
-              "lycanitesdelight:abyssal_seafood_platter",
-              "lycanitesdelight:shadow_supper",
-              "lycanitesdelight:lushstone_garden_pie"
-            ]
+            "block": "lycanitesdelight:abyssal_seafood_platter",
+            "condition": "minecraft:block_state_property"
           }
         ]
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:placed_block"
+    },
+    "placed_dragonfire_banquet": {
+      "conditions": {
+        "location": [
+          {
+            "block": "lycanitesdelight:dragonfire_banquet",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "placed_lushstone_garden_pie": {
+      "conditions": {
+        "location": [
+          {
+            "block": "lycanitesdelight:lushstone_garden_pie",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "placed_shadow_supper": {
+      "conditions": {
+        "location": [
+          {
+            "block": "lycanitesdelight:shadow_supper",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
     }
   },
   "display": {
@@ -34,7 +63,10 @@
   },
   "requirements": [
     [
-      "has_feast"
+      "placed_dragonfire_banquet",
+      "placed_abyssal_seafood_platter",
+      "placed_shadow_supper",
+      "placed_lushstone_garden_pie"
     ]
   ],
   "sends_telemetry_event": true

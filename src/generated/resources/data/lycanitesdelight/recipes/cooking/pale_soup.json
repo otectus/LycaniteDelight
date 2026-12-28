@@ -9,12 +9,28 @@
     {
       "item": "lycanitesdelight:monster_stock"
     },
-    {
-      "item": "minecraft:bone"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    },
+    [
+      {
+        "item": "lycanitesdelight:bobeko_chop"
+      },
+      {
+        "item": "lycanitesdelight:cooked_bobeko_chop"
+      },
+      {
+        "item": "lycanitesmobs:raw_bobeko_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_bobeko_meat"
+      }
+    ],
+    [
+      {
+        "item": "minecraft:milk_bucket"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      }
+    ],
     {
       "item": "farmersdelight:onion"
     }

@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    },
+    {
+      "id": "minecraft:packed_ice",
+      "required": false
+    },
+    {
+      "id": "minecraft:blue_ice",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:frostyfur",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:icefireballcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:frostboltcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:blizzardcharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:tundracharge",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:frostwebcharge",
+      "required": false
+    }
+  ]
+}

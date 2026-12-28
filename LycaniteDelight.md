@@ -6,10 +6,10 @@ Working title: **Lycanite Delight**
 Recommended mod id: `lycanitesdelight`  
 Recommended namespace: `lycanitesdelight`
 
-> **Implementation status (as of `0.3.0`).** This is the design ground-truth — it describes the
+> **Implementation status (as of `0.4.1`).** This is the design ground-truth — it describes the
 > *full envisioned* mod, most of which is still deferred. For what has actually shipped, see
 > [`CHANGELOG.md`](CHANGELOG.md); the shipped mod targets Forge 1.20.1 (not the 1.16.5/1.21.1
-> tracks discussed in §1) against Lycanites Mobs `0.0.9-alpha` and Farmer's Delight `1.3.2`.
+> tracks discussed in §1) against Lycanites Mobs `0.0.9-alpha`+ and Farmer's Delight `1.3.2`.
 > Roadmap status markers are in §16. Where this document and the CHANGELOG disagree on what is
 > built, the CHANGELOG wins.
 

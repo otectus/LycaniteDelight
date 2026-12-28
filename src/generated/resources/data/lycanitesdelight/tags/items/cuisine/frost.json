@@ -11,6 +11,10 @@
     {
       "id": "lycanitesdelight:cooked_bobeko_chop",
       "required": false
+    },
+    {
+      "id": "lycanitesmobs:pale_soup",
+      "required": false
     }
   ]
 }

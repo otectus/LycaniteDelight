@@ -5,7 +5,23 @@
       "required": false
     },
     {
-      "id": "lycanitesmobs:raw_aspid_meat",
+      "id": "lycanitesmobs:raw_kathoga_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesmobs:raw_krake_meat",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:chupacabra_flank",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:kathoga_loin",
+      "required": false
+    },
+    {
+      "id": "lycanitesdelight:krake_steak",
       "required": false
     }
   ]

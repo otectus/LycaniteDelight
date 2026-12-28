@@ -10,11 +10,18 @@
       "item": "minecraft:blaze_powder"
     },
     {
-      "item": "minecraft:rotten_flesh"
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:nether_wart"
     }
   ],
   "recipe_book_tab": "misc",
   "result": {
+    "count": 2,
     "item": "lycanitesmobs:treat_demon"
   }
 }

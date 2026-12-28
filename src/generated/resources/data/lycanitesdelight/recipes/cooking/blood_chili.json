@@ -15,9 +15,20 @@
     {
       "item": "lycanitesdelight:monster_stock"
     },
-    {
-      "tag": "lycanitesdelight:foods/prepared_monster_meat"
-    }
+    [
+      {
+        "item": "lycanitesdelight:chupacabra_flank"
+      },
+      {
+        "item": "lycanitesdelight:cooked_chupacabra_flank"
+      },
+      {
+        "item": "lycanitesmobs:raw_chupacabra_meat"
+      },
+      {
+        "item": "lycanitesmobs:cooked_chupacabra_meat"
+      }
+    ]
   ],
   "recipe_book_tab": "meals",
   "result": {

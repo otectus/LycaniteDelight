@@ -1,22 +1,9 @@
 {
   "parent": "lycanitesdelight:main/field_dressing",
   "criteria": {
-    "has_pantry_food": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "lycanitesdelight:monster_stock",
-              "lycanitesdelight:jouste_haunch",
-              "lycanitesdelight:shadow_marinated_cut",
-              "lycanitesdelight:nightwatch_custard",
-              "lycanitesdelight:venom_cured_cut",
-              "lycanitesdelight:emberguard_roast"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
+    "found_pantry_loot": {
+      "conditions": {},
+      "trigger": "lycanitesdelight:pantry_loot_found"
     }
   },
   "display": {
@@ -36,7 +23,7 @@
   },
   "requirements": [
     [
-      "has_pantry_food"
+      "found_pantry_loot"
     ]
   ],
   "sends_telemetry_event": true

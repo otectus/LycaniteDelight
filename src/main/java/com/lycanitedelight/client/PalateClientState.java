@@ -1,17 +1,11 @@
 package com.lycanitedelight.client;
 
-import com.lycanitedelight.LycaniteDelight;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-
 /**
- * Client-only cache of the local player's elemental palate, updated by
- * {@link com.lycanitedelight.net.PalateSyncPacket}. Read by the attunement HUD overlay.
- * Values are in {@code LDElements} enum order.
+ * Pure-Java client cache of the local player's elemental palate, updated by
+ * {@link com.lycanitedelight.net.PalateSyncPacket} and cleared on disconnect from
+ * {@link com.lycanitedelight.client.tooltip.LDTooltipHandler}. Keeps zero client/Forge
+ * event imports so dedicated-server classloading of {@code PalateSyncPacket} stays safe.
  */
-@Mod.EventBusSubscriber(modid = LycaniteDelight.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PalateClientState {
     private PalateClientState() {}
 
@@ -21,8 +15,7 @@ public final class PalateClientState {
         palate = values.clone();
     }
 
-    @SubscribeEvent
-    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void clear() {
         palate = new float[0];
     }
 

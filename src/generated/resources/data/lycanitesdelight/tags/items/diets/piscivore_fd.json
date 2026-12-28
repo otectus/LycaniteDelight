@@ -13,15 +13,31 @@
       "required": false
     },
     {
+      "id": "farmersdelight:cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:salmon_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_salmon_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:grilled_salmon",
+      "required": false
+    },
+    {
       "id": "lycanitesdelight:silex_fillet",
       "required": false
     },
     {
       "id": "lycanitesdelight:ika_tentacle",
-      "required": false
-    },
-    {
-      "id": "lycanitesdelight:krake_steak",
       "required": false
     },
     {
@@ -33,7 +49,7 @@
       "required": false
     },
     {
-      "id": "lycanitesdelight:cooked_krake_steak",
+      "id": "lycanitesdelight:cooked_cephignis_fillet",
       "required": false
     }
   ]

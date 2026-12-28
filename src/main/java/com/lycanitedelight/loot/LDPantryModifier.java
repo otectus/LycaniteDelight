@@ -1,12 +1,15 @@
 package com.lycanitedelight.loot;
 
 import com.lycanitedelight.config.LDConfig;
+import com.lycanitedelight.registry.LDTriggers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
@@ -47,6 +50,9 @@ public class LDPantryModifier extends LootModifier {
         if (ctx.getRandom().nextFloat() >= chance) return loot;
         int count = 1 + (maxExtra > 0 ? ctx.getRandom().nextInt(maxExtra + 1) : 0);
         loot.add(new ItemStack(food, count));
+        if (ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer sp) {
+            LDTriggers.PANTRY_LOOT_FOUND.trigger(sp);
+        }
         return loot;
     }
 

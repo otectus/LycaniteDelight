@@ -9,11 +9,15 @@
       "required": false
     },
     {
+      "id": "lycanitesdelight:abyssal_seafood_platter",
+      "required": false
+    },
+    {
       "id": "lycanitesmobs:seashell_maki",
       "required": false
     },
     {
-      "id": "lycanitesmobs:caecilian_ramen",
+      "id": "lycanitesmobs:lapis_fish_and_chips",
       "required": false
     },
     {
@@ -25,19 +29,11 @@
       "required": false
     },
     {
-      "id": "lycanitesdelight:krake_steak",
-      "required": false
-    },
-    {
       "id": "lycanitesdelight:cooked_silex_fillet",
       "required": false
     },
     {
       "id": "lycanitesdelight:cooked_ika_tentacle",
-      "required": false
-    },
-    {
-      "id": "lycanitesdelight:cooked_krake_steak",
       "required": false
     }
   ]
